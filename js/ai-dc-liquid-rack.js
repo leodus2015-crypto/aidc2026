@@ -7,7 +7,7 @@ const loading = document.getElementById('loading');
 const fallback = document.getElementById('fallback');
 
 let renderer;
-window.AidcI18nBootstrap.bootstrap('ai-dc-liquid-rack', {
+const localeReady = window.AidcI18nBootstrap.bootstrap('ai-dc-liquid-rack', {
   onReady() {
     if (!renderer) return;
     applyCanvasAria();
@@ -34,7 +34,8 @@ window.AidcI18nBootstrap.bootstrap('ai-dc-liquid-rack', {
 });
 
 if (window.AidcLocaleBridge) {
-  window.AidcLocaleBridge.initIframeListener((locale) => {
+  window.AidcLocaleBridge.initIframeListener(async (locale) => {
+    await localeReady;
     if (window.AidcI18n && window.AidcI18n.getLocale() !== locale) {
       window.AidcI18n.setLocale(locale, { page: 'ai-dc-liquid-rack', common: true, basePath: 'i18n/' });
     }

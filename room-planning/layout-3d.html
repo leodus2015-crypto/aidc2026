@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="3D 数据中心布局：供冷、IT、供电与备电按功能分层。" />
+  <meta name="theme-color" content="#eef4fb" />
+  <link rel="canonical" href="https://www.aidc2026.cn/room-planning/layout-3d.html" />
+  <title>3D数据中心布局 · AI Data Center</title>
+  <script src="../js/aidc-theme.js?v=104"></script>
+  <script src="../js/embed-mode.js?v=104"></script>
+  <script src="../js/theme-switch.js?v=104"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/aidc-asset-version.js?v=104"></script>
+  <script src="../js/aidc-locale-bridge.js?v=104"></script>
+  <link rel="stylesheet" href="../css/theme.css?v=104" />
+  <link rel="stylesheet" href="../css/embed.css?v=104" />
+  <link rel="stylesheet" href="../css/room-planning/shared.css?v=104&amp;rev=stack-two-cards" />
+  <link rel="stylesheet" href="../css/room-planning/layout-3d.css?v=104&amp;rev=building-reveal-11" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-i18n-page="room-planning-layout-3d">
+  <noscript>
+  <p class="aidc-noscript" role="status">当前浏览器未启用 JavaScript。导航与静态正文仍可阅读；语言切换、主题与互动功能需要启用脚本。 JavaScript is off: navigation and static copy remain readable; language, theme, and interactive tools need scripts.</p>
+</noscript>
+  <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <nav
+      class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6 lg:px-8 xl:max-w-7xl"
+      data-i18n-aria-label="nav.aria"
+      aria-label="主导航"
+    >
+      <a href="../ai-dc-design.html" class="flex min-w-0 shrink-0 items-center" data-i18n-aria-label="nav.homeAria" aria-label="AIDC 2026 · 首页">
+        <img
+          src="../aidc2026-logo.svg"
+          alt="AIDC 2026 · AI Data Center"
+          width="593"
+          height="118"
+          class="h-8 w-auto max-h-10 object-contain object-left sm:h-9 md:h-10"
+        />
+      </a>
+      <div class="ml-auto flex flex-wrap items-center gap-4">
+        <ul class="flex flex-wrap items-center gap-6 text-sm font-semibold">
+          <li>
+            <a
+              href="../ai-dc-design.html"
+              class="inline-block border-b-2 border-blue-600 pb-1 text-blue-700"
+              aria-current="page"
+              data-i18n="nav.aiDcLayout"
+            >AI DC规划</a>
+          </li>
+          <li>
+            <a href="../index.html#inference" class="inline-block border-b-2 border-transparent pb-1 text-slate-600 transition hover:border-slate-300 hover:text-slate-950" data-i18n="nav.inference">Agentic推理</a>
+          </li>
+          <li>
+            <a href="../post-training.html" class="inline-block border-b-2 border-transparent pb-1 text-slate-600 transition hover:border-slate-300 hover:text-slate-950" data-i18n="nav.postTraining">后训练</a>
+          </li>
+          <li>
+            <a href="../topic.html" class="inline-block border-b-2 border-transparent pb-1 text-slate-600 transition hover:border-slate-300 hover:text-slate-950" data-i18n="nav.whitePaper">Topic</a>
+          </li>
+          <li>
+            <a href="../about-us.html" class="inline-block border-b-2 border-transparent pb-1 text-slate-600 transition hover:border-slate-300 hover:text-slate-950" data-i18n="nav.aboutUs">About US</a>
+          </li>
+        </ul>
+        <div id="lang-switch-root" class="shrink-0"></div>
+        <div id="theme-switch-root" class="shrink-0"></div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="rp-waterfall">
+
+    <div data-rp-layout-root>
+    <section class="rp-section rp-hero" id="hero">
+      <span class="rp-section__eyebrow" data-i18n="hero.eyebrow">LAYOUT · 3D DATA CENTER</span>
+      <h1 class="rp-section__title" data-i18n="hero.title">3D 数据中心布局</h1>
+      <p class="rp-section__lead" data-i18n="hero.subtitle">供冷、IT、供电与备电按功能分层</p>
+    </section>
+
+    <section class="rp-section rp-layout-stack" id="viewport">
+      <section class="rp-floor-plans" aria-labelledby="floor-plans-title">
+        <h2 id="floor-plans-title" data-i18n="plan.floorTitle">单层详细平面图</h2>
+        <div class="rp-floor-list">
+          <article class="rp-card rp-floor-card" id="floor-rf" aria-labelledby="floor-rf-title">
+            <h3 id="floor-rf-title" class="rp-floor-card-title">RF <span data-i18n="floors.rf.name">屋面层</span></h3>
+            <div class="rp-floor-diagram" data-floor-plan></div>
+          </article>
+          <article class="rp-card rp-floor-card" id="floor-f3" aria-labelledby="floor-f3-title">
+            <h3 id="floor-f3-title" class="rp-floor-card-title">3F <span data-i18n="floors.f3.name">供电层</span></h3>
+            <div class="rp-floor-diagram" data-floor-plan></div>
+          </article>
+          <article class="rp-card rp-floor-card" id="floor-f2" aria-labelledby="floor-f2-title">
+            <h3 id="floor-f2-title" class="rp-floor-card-title">2F <span data-i18n="floors.f2.name">IT 层</span></h3>
+            <div class="rp-floor-diagram" data-floor-plan></div>
+          </article>
+          <article class="rp-card rp-floor-card" id="floor-f1" aria-labelledby="floor-f1-title">
+            <h3 id="floor-f1-title" class="rp-floor-card-title">1F <span data-i18n="floors.f1.name">供冷层</span></h3>
+            <div class="rp-floor-diagram" data-floor-plan></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="model" class="rp-model-stack scroll-mt-24" aria-labelledby="layout-3d-model-title">
+        <h2 id="layout-3d-model-title" class="mb-2 font-semibold" data-i18n="view.model">立体模型</h2>
+
+        <section class="rp-card min-w-0 overflow-hidden" id="model-building" aria-labelledby="model-building-title">
+          <h3 id="model-building-title" class="mb-2 font-semibold" data-i18n="model.all">全部楼层</h3>
+          <div
+            class="rp-viewport rp-renderer rp-stack-model"
+            data-renderer="three-wuhu-stack"
+            data-stack-mode="building"
+          >
+            <div class="rp-placeholder" role="status">
+              <span data-model-loading data-i18n="model.loading">正在加载立体模型…</span>
+              <span data-model-error data-i18n="model.error" hidden>立体模型加载失败，可查看上方各层平面图。</span>
+            </div>
+            <div class="rp-stack-toolbar" data-stack-toolbar hidden>
+              <div class="rp-floor-buttons" data-model-floors hidden></div>
+              <div class="rp-floor-buttons">
+                <button type="button" class="rp-floor-button" data-stack-reset data-i18n="model.reset">重置视角</button>
+              </div>
+            </div>
+            <div class="rp-stack-stage" data-stack-stage role="img" aria-label="四层立体模型" hidden></div>
+            <p class="rp-stack-building-capacity" data-building-capacity hidden>整栋标称 168 MW · 4 个 Data Hall · 14 个 12 MW POD</p>
+            <p class="rp-stack-hint" data-stack-hint>拖动旋转，右键平移，滚轮或双指缩放。</p>
+          </div>
+        </section>
+
+        <section class="rp-card min-w-0 overflow-hidden" id="model-pod" aria-labelledby="model-pod-title">
+          <h3 id="model-pod-title" class="mb-2 font-semibold" data-i18n="model.podCard">12 MW PoD</h3>
+          <div
+            class="rp-viewport rp-renderer rp-stack-model"
+            data-renderer="three-wuhu-stack"
+            data-stack-mode="pod"
+          >
+            <div class="rp-placeholder" role="status">
+              <span data-model-loading data-i18n="model.loading">正在加载立体模型…</span>
+              <span data-model-error data-i18n="model.error" hidden>立体模型加载失败，可查看上方各层平面图。</span>
+            </div>
+            <div class="rp-stack-toolbar" data-stack-toolbar hidden>
+              <div class="rp-floor-buttons" data-model-floors hidden></div>
+              <div class="rp-floor-buttons">
+                <button type="button" class="rp-floor-button" data-pod-air-cycle aria-pressed="false" hidden>启动 IT 层气流循环</button>
+                <button type="button" class="rp-floor-button" data-pod-aisle data-i18n="model.podAisle" aria-pressed="false" hidden>微模块内部</button>
+                <button type="button" class="rp-floor-button" data-pod-door hidden></button>
+                <button type="button" class="rp-floor-button" data-stack-reset data-i18n="model.reset">重置视角</button>
+              </div>
+            </div>
+            <p class="rp-air-phase" data-pod-air-phase hidden></p>
+            <div class="rp-stack-stage" data-stack-stage role="img" aria-label="12 MW PoD 立体模型" hidden></div>
+            <p class="rp-stack-hint" data-stack-hint>拖动旋转，右键平移，滚轮或双指缩放。</p>
+            <div class="rp-stack-pod-key" data-stack-pod-key hidden>
+              <p class="rp-stack-pod-capacity" data-pod-capacity></p>
+              <div class="rp-pod-inspect-actions">
+                <button type="button" class="rp-floor-button" data-inspect-rack="compute" data-i18n="rack.computeAction">查看计算柜</button>
+                <button type="button" class="rp-floor-button" data-inspect-rack="interconnect" data-i18n="rack.interconnectAction">查看灵衢互联柜</button>
+              </div>
+              <ul>
+                <li data-pod-route="powerA" data-i18n="model.podPowerA">A 路供电</li>
+                <li data-pod-route="powerB" data-i18n="model.podPowerB">B 路供电</li>
+                <li data-pod-route="supply" data-i18n="model.podSupply">供液</li>
+                <li data-pod-route="return" data-i18n="model.podReturn">回液</li>
+              </ul>
+              <dl class="rp-pod-topology" id="rp-pod-topology">
+                <div><dt data-i18n="model.podPowerPathTitle">供电架构</dt><dd data-i18n="model.podPowerPath"></dd></div>
+                <div><dt data-i18n="model.podCoolingPathTitle">供冷架构</dt><dd data-i18n="model.podCoolingPath"></dd></div>
+              </dl>
+              <dl class="rp-pod-it-summary" id="rp-pod-it-summary" data-pod-it-summary></dl>
+              <p class="rp-pod-it-levels" id="rp-pod-it-levels" data-pod-it-levels></p>
+              <p class="rp-pod-power-note" data-i18n="model.podPowerNote"></p>
+            </div>
+            <dialog class="rp-rack-dialog" data-rack-dialog aria-labelledby="rp-rack-title">
+              <div class="rp-rack-header">
+                <div>
+                  <h2 id="rp-rack-title" data-rack-title></h2>
+                  <p data-rack-location></p>
+                </div>
+                <form method="dialog">
+                  <button type="submit" class="rp-floor-button" data-i18n="rack.close" autofocus>关闭</button>
+                </form>
+              </div>
+              <div class="rp-rack-body">
+                <div class="rp-rack-preview">
+                  <div class="rp-rack-view" data-rack-view role="img"></div>
+                  <p class="rp-rack-status" data-rack-status role="status" hidden></p>
+                  <div class="rp-rack-power" data-rack-power></div>
+                  <button type="button" class="rp-floor-button rp-rack-reset" data-rack-reset data-i18n="model.reset">重置视角</button>
+                </div>
+                <div class="rp-rack-information">
+                  <dl class="rp-rack-specs" data-rack-specs></dl>
+                  <p class="rp-rack-note" data-rack-note></p>
+                  <div class="rp-rack-sources" data-rack-sources></div>
+                </div>
+              </div>
+            </dialog>
+          </div>
+        </section>
+      </section>
+
+      <p class="rp-layout-source">
+        <span id="plan-dimension-note" data-i18n="plan.note">长宽沿用 2D 参考图的示意值。分区、设备间距和数量仅供示意。</span>
+        <a href="https://www.huawei.com/cn/news/2026/9/aidc-data-center" data-i18n="plan.huawei">华为发布稿</a>
+        <a href="https://www.aidc2026.cn/topic/ai-dc-white-paper-2026-cn.pdf" data-i18n="plan.whitepaper">《AI DC 白皮书 2026》</a>
+      </p>
+    </section>
+
+    <section class="rp-section" id="related">
+      <h2 class="rp-section__title" data-i18n="related.title">相关入口</h2>
+      <div class="rp-actions">
+        <a class="rp-btn rp-btn--ghost" href="overview.html" data-i18n="related.overview">园区总览</a>
+        <a class="rp-btn rp-btn--ghost" href="layout-2d.html" data-i18n="related.layout2d">2D 布局</a>
+        <a class="rp-btn rp-btn--ghost" href="clearances.html" data-i18n="related.clearances">层高承重</a>
+        <a class="rp-btn rp-btn--ghost" href="../ai-dc-liquid-rack.html" data-i18n="related.liquid">液冷微模块（侧链）</a>
+      </div>
+    </section>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6">
+    <p class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-slate-500">
+      <span><span data-i18n="footer.miit">工信部备案号：</span>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="transition hover:text-slate-700">苏ICP备2026026790号-3</a>
+      </span>
+      <span class="hidden sm:inline" aria-hidden="true">|</span>
+      <span><span data-i18n="footer.publicSecurity">公安备案号：</span>
+        <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=32010602012455" target="_blank" rel="noopener noreferrer" class="transition hover:text-slate-700">苏公网安备32010602012455号</a>
+      </span>
+    </p>
+  </footer>
+
+  <script src="../js/i18n.js?v=104"></script>
+  <script src="../js/lang-switch.js?v=104&amp;rev=pod-door-picking"></script>
+  <script src="../js/aidc-mega-nav.js?v=104"></script>
+  <script src="../js/i18n-bootstrap.js?v=104"></script>
+  <script src="../js/room-planning/shared/site-prefix.js?v=104"></script>
+  <script src="../js/room-planning/shared/renderer-host.js?v=104&amp;rev=building-reveal-11"></script>
+
+  <script type="module" src="../js/room-planning/layout-3d-page.js?v=104&amp;rev=building-reveal-11"></script>
+</body>
+</html>

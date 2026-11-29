@@ -57,3 +57,20 @@ svg { display: block; width: 100%; min-width: 850px; height: auto; } svg text { 
 .comparison-grid .diagram-note { flex: 1; }
 .fire-line { stroke: #cf8268; stroke-width: 1.6; fill: none; }
 .comparison-scroll:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+html.aidc-embed,
+html.aidc-embed body { overflow: hidden; }
+html.aidc-embed body { background: transparent; }
+html.aidc-embed .requirements { max-width: none; padding: 0; }
+html.aidc-embed .page-heading { display: none; }
+html.aidc-embed .comparison-scroll { margin-top: 0; padding-bottom: 0; }
+html.aidc-embed .comparison-grid { min-width: 0; gap: 14px; }
+html.aidc-embed .comparison-metrics strong { white-space: normal; }
+html.aidc-embed .diagram-heading-actions { flex-wrap: wrap; justify-content: flex-end; }
+
+@media (max-width: 760px) {
+  html.aidc-embed .comparison-grid { grid-template-columns: minmax(0, 1fr); }
+  html.aidc-embed .comparison-grid .diagram-scroll { overflow-x: auto; }
+  html.aidc-embed .comparison-grid .diagram-scroll svg { min-width: 500px; }
+  html.aidc-embed .comparison-metrics { margin-inline: 16px; }
+}

@@ -18,8 +18,9 @@ AIDC 由两部分组成：
 ```text
 aidc/
 ├── *.html                  主入口、AI DC 容器及其 iframe 子页
+├── room-planning/          机房规划五栏目独立入口与 renderers/
 ├── inference/              推理原理与服务数据流 iframe 子页
-├── js/                     共享能力和页面专属逻辑
+├── js/                     共享能力和页面专属逻辑（含 js/room-planning/）
 ├── css/                    全站主题、embed、动画控件及页面补充样式
 ├── i18n/                   页面中英文文案；名称与 data-i18n-page 对齐
 ├── data/                   公开静态数据、配置回退、版本及页面注册表
@@ -32,6 +33,7 @@ aidc/
 └── .github/workflows/      CI 与部署工作流
 ```
 
+机房规划目录约定见 `docs/ROOM-PLANNING-DIRECTORY.md`。
 ## 3. 顶层入口
 
 - `ai-dc-design.html`：AI DC 规划容器，也是站点 Logo 的默认入口。供电、液冷、层高承重、工期造价为独立 HTML，不再作为本页 `?tab=`。
@@ -65,6 +67,15 @@ ai-dc-design.html
 ├── ai-dc-liquid-requirements.html
 ├── ai-dc-liquid-rack.html
 └── ai-dc-schedule-budget.html
+
+机房规划（主导航「机房规划」列；与 design Tab 解耦）
+room-planning/
+├── overview.html      园区与方案总览（默认）
+├── layout-2d.html     2D数据中心布局（页内平面图|立体模型）
+├── layout-3d.html     3D数据中心布局（分层平面图与立体堆叠）
+├── power.html         机房供电
+├── clearances.html    机房层高承重
+└── renderers/         可替换 3D 模块（registry + stubs）
 ```
 
 第一层 iframe 关系由 `js/ai-dc-design-page.js` 管理。机房布局的第二层 iframe 由 `js/ai-dc-room-layout-page.js` 管理。父页负责选择 Tab、拼接 `embed=1` 和语言参数；子页负责响应主题及语言同步。`aidc-layout-Card2Power.html` 仍可在 `tab=plan` 内嵌，同时作为独立入口。

@@ -139,14 +139,18 @@
 
   async function loadBundles(nextLocale, options) {
     const base = options.basePath || 'i18n/';
-    const common = options.common ? await loadJson(`${base}common.${nextLocale}.json`) : {};
-    const page = options.page ? await loadJson(`${base}${options.page}.${nextLocale}.json`, options.bundleRev) : {};
-    return deepMerge(common, page);
+    const [common, shared, page] = await Promise.all([
+      options.common ? loadJson(`${base}common.${nextLocale}.json`) : {},
+      options.sharedPage ? loadJson(`${base}${options.sharedPage}.${nextLocale}.json`, options.bundleRev) : {},
+      options.page ? loadJson(`${base}${options.page}.${nextLocale}.json`, options.bundleRev) : {},
+    ]);
+    return deepMerge(deepMerge(common, shared), page);
   }
 
   async function init(options) {
     initOptions = {
       page: options.page || null,
+      sharedPage: options.sharedPage || null,
       common: options.common !== false,
       basePath: options.basePath || 'i18n/',
       bundleRev: options.bundleRev || null,

@@ -1,0 +1,1539 @@
+{
+  "source": "AIDC-MDES-demo-v1.0-win-x64.zip",
+  "note": "3D 数据中心布局的全部楼层视图和 2F IT 层默认使用 42U 开架机柜的轻量版，放大 2F 可查看原始模型。3MW PoD 的 IT 层使用 Atlas 950 SuperPoD 计算柜和灵衢互联柜。glTF/GLB 可直接给 Three.js 加载。source/objN.bin 是原查看器的逐部件网格，柜内 glTF 没有收进全部部件。",
+  "products": [
+    {
+      "id": "rack-42u",
+      "name": "42U 开架机柜",
+      "role": "cabinet",
+      "format": "glb",
+      "file": "rack-42u/rack-42u-open.glb",
+      "overviewFile": "rack-42u/rack-42u-open-lod.glb",
+      "planPreview": "rack-42u/rack-42u-open-top.png",
+      "meshes": 3,
+      "nodes": [
+        {
+          "name": "server-rack-42u-open",
+          "mesh": null
+        },
+        {
+          "name": "server-rack-42u-open_0",
+          "mesh": 0
+        },
+        {
+          "name": "server-rack-42u-open_1",
+          "mesh": 1
+        },
+        {
+          "name": "server-rack-42u-open_2",
+          "mesh": 2
+        }
+      ],
+      "files": [
+        {
+          "path": "rack-42u-open.glb",
+          "bytes": 280876
+        },
+        {
+          "path": "rack-42u-open-lod.glb",
+          "bytes": 66544
+        },
+        {
+          "path": "rack-42u-open-top.png",
+          "bytes": 1239
+        }
+      ]
+    },
+    {
+      "id": "atlas950-superpod",
+      "name": "Atlas 950 SuperPoD 机柜",
+      "role": "cabinet",
+      "format": "glb",
+      "file": "atlas950-superpod/atlas950-compute.glb",
+      "interconnectFile": "atlas950-superpod/atlas950-interconnect.glb",
+      "preview": "atlas950-superpod/atlas-950-superpod-rack-render.png",
+      "dimensionsM": { "width": 0.60, "height": 2.25, "depth": 1.40 },
+      "referenceVideo": "https://www.youtube.com/watch?v=qrm55a1Gq6Q",
+      "note": "基于 WAIC 2026 展示样机的外观重建。计算柜含 CPU/NPU 托盘、灵衢刀片及光纤束，互联柜含侧面液冷冷板剖视。接口与管路位置为示意。"
+    },
+    {
+      "id": "sdec-micro-module-door",
+      "name": "SDEC 微模块双扇玻璃滑门",
+      "role": "aisle-door",
+      "format": "glb",
+      "file": "sdec/micro-module-sliding-door.glb",
+      "source": "SDEC-Intelligence-Hub/dist/models/racks.glb · MODULE 1 left portal",
+      "note": "沿用源模型的门扇、门框、通风门楣和滑轨。门扇原始行程为每侧 0.60 m，装配时横向适配当前 PoD 通道。"
+    },
+    {
+      "id": "atlas850e",
+      "name": "Atlas 850E 超节点服务器",
+      "role": "compute",
+      "rackFile": "atlas850e/atlas850e-rack.gltf",
+      "rackNodes": [
+        "chassis",
+        "NPU_1",
+        "CPU",
+        "NPU_2"
+      ],
+      "parts": [
+        {
+          "id": "chassis",
+          "label": "机框",
+          "count": 1,
+          "objects": [
+            0
+          ],
+          "sourceBins": [
+            "source/obj0.bin"
+          ]
+        },
+        {
+          "id": "Disc",
+          "label": "盘位标记",
+          "count": 15,
+          "objects": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ],
+          "sourceBins": [
+            "source/obj1.bin",
+            "source/obj2.bin",
+            "source/obj3.bin",
+            "source/obj1.bin",
+            "source/obj2.bin",
+            "source/obj3.bin",
+            "source/obj1.bin",
+            "source/obj2.bin",
+            "source/obj3.bin",
+            "source/obj1.bin",
+            "source/obj2.bin",
+            "source/obj3.bin",
+            "source/obj1.bin",
+            "source/obj2.bin",
+            "source/obj3.bin"
+          ],
+          "note": "柜内 glTF 未收入，只留在 source/obj*.bin"
+        },
+        {
+          "id": "NPU_1",
+          "label": "NPU抽屉1",
+          "count": 1,
+          "objects": [
+            4
+          ],
+          "sourceBins": [
+            "source/obj4.bin"
+          ]
+        },
+        {
+          "id": "CPU",
+          "label": "CPU抽屉",
+          "count": 1,
+          "objects": [
+            5
+          ],
+          "sourceBins": [
+            "source/obj5.bin"
+          ]
+        },
+        {
+          "id": "NPU_2",
+          "label": "NPU抽屉2",
+          "count": 1,
+          "objects": [
+            6
+          ],
+          "sourceBins": [
+            "source/obj6.bin"
+          ]
+        }
+      ],
+      "droppedFromRackGltf": [
+        "Disc"
+      ],
+      "files": [
+        {
+          "path": "CPU_jiedian.jpg",
+          "bytes": 4351556
+        },
+        {
+          "path": "NPU_jiedian.jpg",
+          "bytes": 3805677
+        },
+        {
+          "path": "atlas850e-rack.bin",
+          "bytes": 5839284
+        },
+        {
+          "path": "atlas850e-rack.gltf",
+          "bytes": 3825
+        },
+        {
+          "path": "zhengjijixiang.jpg",
+          "bytes": 3540527
+        },
+        {
+          "path": "source/obj0.bin",
+          "bytes": 278401
+        },
+        {
+          "path": "source/obj1.bin",
+          "bytes": 608
+        },
+        {
+          "path": "source/obj2.bin",
+          "bytes": 326
+        },
+        {
+          "path": "source/obj3.bin",
+          "bytes": 326
+        },
+        {
+          "path": "source/obj4.bin",
+          "bytes": 586107
+        },
+        {
+          "path": "source/obj5.bin",
+          "bytes": 385388
+        },
+        {
+          "path": "source/obj6.bin",
+          "bytes": 583963
+        },
+        {
+          "path": "source/tree.json",
+          "bytes": 38697
+        }
+      ],
+      "groups": [
+        {
+          "id": "JCBS_xian_01",
+          "label": "6×PSU电源模组",
+          "kind": "markup",
+          "note": "原模型里的部件热点，几何挂在 Disc 标记网格上，没有单独机身网格"
+        },
+        {
+          "id": "JCBS_xian_02",
+          "label": "30×风扇模组",
+          "kind": "markup",
+          "note": "原模型里的部件热点，几何挂在 Disc 标记网格上，没有单独机身网格"
+        },
+        {
+          "id": "JCBS_xian_03",
+          "label": "NPU抽屉",
+          "kind": "markup",
+          "note": "原模型里的部件热点，几何挂在 Disc 标记网格上，没有单独机身网格"
+        },
+        {
+          "id": "JCBS_xian_04",
+          "label": "CPU抽屉",
+          "kind": "markup",
+          "note": "原模型里的部件热点，几何挂在 Disc 标记网格上，没有单独机身网格"
+        },
+        {
+          "id": "JCBS_xian_05",
+          "label": "NPU抽屉",
+          "kind": "markup",
+          "note": "原模型里的部件热点，几何挂在 Disc 标记网格上，没有单独机身网格"
+        }
+      ]
+    },
+    {
+      "id": "ce8865",
+      "name": "CloudEngine 8865-4C",
+      "role": "switch",
+      "format": "glb",
+      "file": "ce8865/CE8865-4C_Web_AR.glb",
+      "meshes": 557,
+      "nodes": 674,
+      "animations": 68,
+      "images": 114,
+      "partFamilies": [
+        {
+          "id": "Sprite",
+          "count": 19
+        },
+        {
+          "id": "14191794_3D",
+          "count": 6
+        },
+        {
+          "id": "GB819-85_M3X6",
+          "count": 18
+        },
+        {
+          "id": "DKBA80183237",
+          "count": 3
+        },
+        {
+          "id": "GB819-85_M2_5X4",
+          "count": 6
+        },
+        {
+          "id": "DKBA80289776",
+          "count": 3
+        },
+        {
+          "id": "DKBA61074369",
+          "count": 3
+        },
+        {
+          "id": "DKBA81071264",
+          "count": 3
+        },
+        {
+          "id": "DKBA80838848",
+          "count": 3
+        },
+        {
+          "id": "DKBA80837480",
+          "count": 24
+        },
+        {
+          "id": "GB819-85_M2X4",
+          "count": 9
+        },
+        {
+          "id": "DKBA04801006-A-3_2X2",
+          "count": 16
+        },
+        {
+          "id": "DKBA04801456_V02_76_5X76_7X3",
+          "count": 3
+        },
+        {
+          "id": "DKBA80838898",
+          "count": 3
+        },
+        {
+          "id": "DKBA82996326",
+          "count": 3
+        },
+        {
+          "id": "DKBA04800052_2X70X70",
+          "count": 3
+        },
+        {
+          "id": "DKBA80876805",
+          "count": 3
+        },
+        {
+          "id": "DKBA04800019_D16",
+          "count": 7
+        },
+        {
+          "id": "DKBA04801712_3X6",
+          "count": 12
+        },
+        {
+          "id": "DKBA04800020_H13",
+          "count": 9
+        },
+        {
+          "id": "14100369_body1",
+          "count": 6
+        },
+        {
+          "id": "14100369_body11",
+          "count": 6
+        },
+        {
+          "id": "15020344",
+          "count": 3
+        },
+        {
+          "id": "GPRFCBA",
+          "count": 3
+        },
+        {
+          "id": "DKBA82054829",
+          "count": 3
+        },
+        {
+          "id": "GB9074_8-88_M3X8",
+          "count": 22
+        },
+        {
+          "id": "3D_Texture",
+          "count": 53
+        },
+        {
+          "id": "空白",
+          "count": 2
+        },
+        {
+          "id": "14192271_ZH_body25(1)",
+          "count": 2
+        },
+        {
+          "id": "DKBA81293233",
+          "count": 2
+        },
+        {
+          "id": "圆柱体",
+          "count": 2
+        },
+        {
+          "id": "球体",
+          "count": 2
+        },
+        {
+          "id": "DKBA86131123_ASM",
+          "count": 2
+        },
+        {
+          "id": "DKBA80272121_body1",
+          "count": 2
+        },
+        {
+          "id": "平面",
+          "count": 4
+        },
+        {
+          "id": "DKBA81252230",
+          "count": 2
+        },
+        {
+          "id": "SO-3_5M3-4-ZC",
+          "count": 4
+        },
+        {
+          "id": "GB846-85_ST2_9X6_5F",
+          "count": 6
+        },
+        {
+          "id": "DKBA78409650",
+          "count": 2
+        },
+        {
+          "id": "DKBA82102327",
+          "count": 10
+        },
+        {
+          "id": "B32030122",
+          "count": 2
+        },
+        {
+          "id": "DKBA80549788",
+          "count": 6
+        },
+        {
+          "id": "DKBA83128726",
+          "count": 2
+        },
+        {
+          "id": "GB819-85_M2_5X8",
+          "count": 2
+        },
+        {
+          "id": "GB9074_4-88_M3X10",
+          "count": 4
+        },
+        {
+          "id": "DKBA80902381",
+          "count": 2
+        },
+        {
+          "id": "DKBA80895318",
+          "count": 2
+        },
+        {
+          "id": "DKBA04800086_5X30X75",
+          "count": 2
+        },
+        {
+          "id": "POE600W_90-PCB",
+          "count": 2
+        },
+        {
+          "id": "DKBA80971880",
+          "count": 2
+        },
+        {
+          "id": "15020166-001",
+          "count": 2
+        },
+        {
+          "id": "DKBA80452729",
+          "count": 6
+        },
+        {
+          "id": "DKBA80367148",
+          "count": 2
+        },
+        {
+          "id": "DKBA83136226",
+          "count": 2
+        },
+        {
+          "id": "交流电源接口",
+          "count": 2
+        },
+        {
+          "id": "14220875",
+          "count": 8
+        },
+        {
+          "id": "DKBA83822131",
+          "count": 6
+        },
+        {
+          "id": "DKBA80947989",
+          "count": 6
+        },
+        {
+          "id": "J11",
+          "count": 9
+        },
+        {
+          "id": "J618",
+          "count": 1
+        },
+        {
+          "id": "21165247_DRAEN",
+          "count": 3
+        },
+        {
+          "id": "CE88-D16CQ-H_PCB",
+          "count": 1
+        },
+        {
+          "id": "SO-3_5M3-5-ZC",
+          "count": 4
+        },
+        {
+          "id": "DKBA89600245",
+          "count": 8
+        },
+        {
+          "id": "DKBA83346620",
+          "count": 1
+        },
+        {
+          "id": "DKBA89600437",
+          "count": 8
+        },
+        {
+          "id": "DKBA89600483",
+          "count": 8
+        },
+        {
+          "id": "DKBA89270358",
+          "count": 16
+        },
+        {
+          "id": "DKBA89270357",
+          "count": 16
+        },
+        {
+          "id": "DKBA83336798",
+          "count": 4
+        },
+        {
+          "id": "DKBA80196007",
+          "count": 4
+        },
+        {
+          "id": "DKBA83336797",
+          "count": 4
+        },
+        {
+          "id": "DKBA80197700",
+          "count": 4
+        },
+        {
+          "id": "DKBA88082169",
+          "count": 2
+        },
+        {
+          "id": "DKBA81815567",
+          "count": 5
+        },
+        {
+          "id": "DKBA89270950",
+          "count": 29
+        },
+        {
+          "id": "optical_ports_12-40GE",
+          "count": 9
+        },
+        {
+          "id": "Optical_ports_2_100GE",
+          "count": 1
+        },
+        {
+          "id": "14221001",
+          "count": 3
+        },
+        {
+          "id": "21126518_DRAEN",
+          "count": 1
+        },
+        {
+          "id": "CE88-D10CQ-H_PCB",
+          "count": 1
+        },
+        {
+          "id": "SO-3_5M3-5_4-ZC",
+          "count": 12
+        },
+        {
+          "id": "DKBA83346677",
+          "count": 1
+        },
+        {
+          "id": "J523",
+          "count": 1
+        },
+        {
+          "id": "CE88-D24YS2CQ-H-PCB",
+          "count": 1
+        },
+        {
+          "id": "DKBA83346698",
+          "count": 1
+        },
+        {
+          "id": "optical_interface",
+          "count": 4
+        },
+        {
+          "id": "J622",
+          "count": 1
+        },
+        {
+          "id": "CE88-D8YS4DQ-H-PCB",
+          "count": 1
+        },
+        {
+          "id": "DKBA83346647",
+          "count": 1
+        },
+        {
+          "id": "DKBA88082170",
+          "count": 1
+        },
+        {
+          "id": "optical_interface_1_100GE",
+          "count": 4
+        },
+        {
+          "id": "DKBA81778397",
+          "count": 1
+        },
+        {
+          "id": "DKBA81296702",
+          "count": 1
+        },
+        {
+          "id": "DKBA83108220",
+          "count": 3
+        },
+        {
+          "id": "DKBA64258378",
+          "count": 1
+        },
+        {
+          "id": "DKBA61720052",
+          "count": 1
+        },
+        {
+          "id": "DKBA81076681",
+          "count": 1
+        },
+        {
+          "id": "DKBA81204798",
+          "count": 1
+        },
+        {
+          "id": "DKBA81204608",
+          "count": 1
+        },
+        {
+          "id": "DKBA04800019_D13",
+          "count": 10
+        },
+        {
+          "id": "DKBA81296701",
+          "count": 1
+        },
+        {
+          "id": "leftll",
+          "count": 1
+        },
+        {
+          "id": "DKBA81147836",
+          "count": 1
+        },
+        {
+          "id": "rrrrrrr",
+          "count": 1
+        },
+        {
+          "id": "middle",
+          "count": 1
+        },
+        {
+          "id": "DKBA81142183",
+          "count": 1
+        },
+        {
+          "id": "GN-M6-0",
+          "count": 1
+        },
+        {
+          "id": "DKBA81917508",
+          "count": 1
+        },
+        {
+          "id": "GB9074_4-88_M6X12",
+          "count": 1
+        },
+        {
+          "id": "DKBA88069573",
+          "count": 1
+        },
+        {
+          "id": "ETH_Console",
+          "count": 2
+        },
+        {
+          "id": "USB",
+          "count": 1
+        }
+      ],
+      "files": [
+        {
+          "path": "CE8865-4C_Web_AR.glb",
+          "bytes": 28252468
+        }
+      ],
+      "nodeList": "ce8865/nodes.json"
+    },
+    {
+      "id": "oceanstor-a600",
+      "name": "OceanStor A600",
+      "role": "storage",
+      "rackFile": "oceanstor-a600/oceanstor-a600-rack.gltf",
+      "rackNodeCount": 89,
+      "parts": [
+        {
+          "id": "panel_a",
+          "label": "前面板",
+          "count": 1,
+          "objects": [
+            0
+          ],
+          "sourceBins": [
+            "source/obj0.bin"
+          ]
+        },
+        {
+          "id": "chassis",
+          "label": "系统插框",
+          "count": 2,
+          "objects": [
+            1,
+            2
+          ],
+          "sourceBins": [
+            "source/obj1.bin",
+            "source/obj2.bin"
+          ]
+        },
+        {
+          "id": "air",
+          "label": "导风罩",
+          "count": 2,
+          "objects": [
+            3,
+            4
+          ],
+          "sourceBins": [
+            "source/obj3.bin",
+            "source/obj4.bin"
+          ]
+        },
+        {
+          "id": "dimm",
+          "label": "内存模块",
+          "count": 2,
+          "objects": [
+            5,
+            6
+          ],
+          "sourceBins": [
+            "source/obj5.bin",
+            "source/obj6.bin"
+          ]
+        },
+        {
+          "id": "heat",
+          "label": "散热器",
+          "count": 4,
+          "objects": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "sourceBins": [
+            "source/obj7.bin",
+            "source/obj8.bin",
+            "source/obj9.bin",
+            "source/obj10.bin"
+          ]
+        },
+        {
+          "id": "system_disk",
+          "label": "系统盘",
+          "count": 2,
+          "objects": [
+            11,
+            12
+          ],
+          "sourceBins": [
+            "source/obj11.bin",
+            "source/obj12.bin"
+          ]
+        },
+        {
+          "id": "power_bbu",
+          "label": "电源-BBU模块",
+          "count": 4,
+          "objects": [
+            13,
+            14,
+            15,
+            16
+          ],
+          "sourceBins": [
+            "source/obj13.bin",
+            "source/obj14.bin",
+            "source/obj15.bin",
+            "source/obj16.bin"
+          ]
+        },
+        {
+          "id": "node",
+          "label": "控制器",
+          "count": 10,
+          "objects": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "sourceBins": [
+            "source/obj17.bin",
+            "source/obj18.bin",
+            "source/obj19.bin",
+            "source/obj20.bin",
+            "source/obj21.bin",
+            "source/obj22.bin",
+            "source/obj23.bin",
+            "source/obj24.bin",
+            "source/obj25.bin",
+            "source/obj26.bin"
+          ]
+        },
+        {
+          "id": "fan",
+          "label": "风扇模块",
+          "count": 14,
+          "objects": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "sourceBins": [
+            "source/obj27.bin",
+            "source/obj28.bin",
+            "source/obj29.bin",
+            "source/obj30.bin",
+            "source/obj31.bin",
+            "source/obj32.bin",
+            "source/obj33.bin",
+            "source/obj34.bin",
+            "source/obj35.bin",
+            "source/obj36.bin",
+            "source/obj37.bin",
+            "source/obj38.bin",
+            "source/obj39.bin",
+            "source/obj40.bin"
+          ]
+        },
+        {
+          "id": "palm",
+          "label": "硬盘模块",
+          "count": 36,
+          "objects": [
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76
+          ],
+          "sourceBins": [
+            "source/obj41.bin",
+            "source/obj42.bin",
+            "source/obj43.bin",
+            "source/obj44.bin",
+            "source/obj45.bin",
+            "source/obj46.bin",
+            "source/obj47.bin",
+            "source/obj48.bin",
+            "source/obj49.bin",
+            "source/obj50.bin",
+            "source/obj51.bin",
+            "source/obj52.bin",
+            "source/obj53.bin",
+            "source/obj54.bin",
+            "source/obj55.bin",
+            "source/obj56.bin",
+            "source/obj57.bin",
+            "source/obj58.bin",
+            "source/obj59.bin",
+            "source/obj60.bin",
+            "source/obj61.bin",
+            "source/obj62.bin",
+            "source/obj63.bin",
+            "source/obj64.bin",
+            "source/obj65.bin",
+            "source/obj66.bin",
+            "source/obj67.bin",
+            "source/obj68.bin",
+            "source/obj69.bin",
+            "source/obj70.bin",
+            "source/obj71.bin",
+            "source/obj72.bin",
+            "source/obj73.bin",
+            "source/obj74.bin",
+            "source/obj75.bin",
+            "source/obj76.bin"
+          ]
+        },
+        {
+          "id": "fe_100gb_a600",
+          "label": "前端接口模块",
+          "count": 12,
+          "objects": [
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88
+          ],
+          "sourceBins": [
+            "source/obj77.bin",
+            "source/obj78.bin",
+            "source/obj79.bin",
+            "source/obj80.bin",
+            "source/obj81.bin",
+            "source/obj82.bin",
+            "source/obj83.bin",
+            "source/obj84.bin",
+            "source/obj85.bin",
+            "source/obj86.bin",
+            "source/obj87.bin",
+            "source/obj88.bin"
+          ]
+        },
+        {
+          "id": "obj",
+          "label": "其余网格",
+          "count": 45,
+          "objects": [
+            89,
+            90,
+            91,
+            89,
+            90,
+            91,
+            89,
+            90,
+            91,
+            89,
+            90,
+            91,
+            89,
+            90,
+            91,
+            89,
+            90,
+            91,
+            89,
+            90,
+            91,
+            89,
+            90,
+            91,
+            89,
+            90,
+            91,
+            89,
+            90,
+            91,
+            89,
+            90,
+            91,
+            89,
+            90,
+            91,
+            89,
+            90,
+            91,
+            89,
+            90,
+            91,
+            89,
+            90,
+            91
+          ],
+          "sourceBins": [
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin",
+            "source/obj89.bin",
+            "source/obj90.bin",
+            "source/obj91.bin"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "2u_bbu.jpg",
+          "bytes": 86518
+        },
+        {
+          "path": "2u_cte_connector.jpg",
+          "bytes": 156502
+        },
+        {
+          "path": "air.jpg",
+          "bytes": 127466
+        },
+        {
+          "path": "chassis.jpg",
+          "bytes": 100361
+        },
+        {
+          "path": "fe_100g_eth.jpg",
+          "bytes": 137610
+        },
+        {
+          "path": "mgmt.jpg",
+          "bytes": 136048
+        },
+        {
+          "path": "node.jpg",
+          "bytes": 205926
+        },
+        {
+          "path": "none.jpg",
+          "bytes": 128421
+        },
+        {
+          "path": "oceanstor-a600-rack.bin",
+          "bytes": 18518400
+        },
+        {
+          "path": "oceanstor-a600-rack.gltf",
+          "bytes": 70965
+        },
+        {
+          "path": "palm_disk.jpg",
+          "bytes": 75659
+        },
+        {
+          "path": "panel0.jpg",
+          "bytes": 167281
+        },
+        {
+          "path": "power.jpg",
+          "bytes": 91217
+        },
+        {
+          "path": "source/obj0.bin",
+          "bytes": 91015
+        },
+        {
+          "path": "source/obj1.bin",
+          "bytes": 262763
+        },
+        {
+          "path": "source/obj10.bin",
+          "bytes": 76461
+        },
+        {
+          "path": "source/obj11.bin",
+          "bytes": 5671
+        },
+        {
+          "path": "source/obj12.bin",
+          "bytes": 5671
+        },
+        {
+          "path": "source/obj13.bin",
+          "bytes": 57204
+        },
+        {
+          "path": "source/obj14.bin",
+          "bytes": 57186
+        },
+        {
+          "path": "source/obj15.bin",
+          "bytes": 29665
+        },
+        {
+          "path": "source/obj16.bin",
+          "bytes": 29665
+        },
+        {
+          "path": "source/obj17.bin",
+          "bytes": 72699
+        },
+        {
+          "path": "source/obj18.bin",
+          "bytes": 72699
+        },
+        {
+          "path": "source/obj19.bin",
+          "bytes": 74355
+        },
+        {
+          "path": "source/obj2.bin",
+          "bytes": 277613
+        },
+        {
+          "path": "source/obj20.bin",
+          "bytes": 74355
+        },
+        {
+          "path": "source/obj21.bin",
+          "bytes": 390711
+        },
+        {
+          "path": "source/obj22.bin",
+          "bytes": 343260
+        },
+        {
+          "path": "source/obj23.bin",
+          "bytes": 541171
+        },
+        {
+          "path": "source/obj24.bin",
+          "bytes": 343302
+        },
+        {
+          "path": "source/obj25.bin",
+          "bytes": 541177
+        },
+        {
+          "path": "source/obj26.bin",
+          "bytes": 390711
+        },
+        {
+          "path": "source/obj27.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj28.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj29.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj3.bin",
+          "bytes": 79368
+        },
+        {
+          "path": "source/obj30.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj31.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj32.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj33.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj34.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj35.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj36.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj37.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj38.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj39.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj4.bin",
+          "bytes": 79368
+        },
+        {
+          "path": "source/obj40.bin",
+          "bytes": 15722
+        },
+        {
+          "path": "source/obj41.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj42.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj43.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj44.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj45.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj46.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj47.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj48.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj49.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj5.bin",
+          "bytes": 71156
+        },
+        {
+          "path": "source/obj50.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj51.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj52.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj53.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj54.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj55.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj56.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj57.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj58.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj59.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj6.bin",
+          "bytes": 70772
+        },
+        {
+          "path": "source/obj60.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj61.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj62.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj63.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj64.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj65.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj66.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj67.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj68.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj69.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj7.bin",
+          "bytes": 76467
+        },
+        {
+          "path": "source/obj70.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj71.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj72.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj73.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj74.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj75.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj76.bin",
+          "bytes": 8364
+        },
+        {
+          "path": "source/obj77.bin",
+          "bytes": 91178
+        },
+        {
+          "path": "source/obj78.bin",
+          "bytes": 91178
+        },
+        {
+          "path": "source/obj79.bin",
+          "bytes": 91178
+        },
+        {
+          "path": "source/obj8.bin",
+          "bytes": 76467
+        },
+        {
+          "path": "source/obj80.bin",
+          "bytes": 91178
+        },
+        {
+          "path": "source/obj81.bin",
+          "bytes": 91178
+        },
+        {
+          "path": "source/obj82.bin",
+          "bytes": 91178
+        },
+        {
+          "path": "source/obj83.bin",
+          "bytes": 91178
+        },
+        {
+          "path": "source/obj84.bin",
+          "bytes": 91178
+        },
+        {
+          "path": "source/obj85.bin",
+          "bytes": 91178
+        },
+        {
+          "path": "source/obj86.bin",
+          "bytes": 91178
+        },
+        {
+          "path": "source/obj87.bin",
+          "bytes": 91178
+        },
+        {
+          "path": "source/obj88.bin",
+          "bytes": 91178
+        },
+        {
+          "path": "source/obj89.bin",
+          "bytes": 608
+        },
+        {
+          "path": "source/obj9.bin",
+          "bytes": 76461
+        },
+        {
+          "path": "source/obj90.bin",
+          "bytes": 326
+        },
+        {
+          "path": "source/obj91.bin",
+          "bytes": 326
+        },
+        {
+          "path": "source/tree.json",
+          "bytes": 20933
+        }
+      ]
+    }
+  ]
+}

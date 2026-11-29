@@ -1,0 +1,39 @@
+{
+  "note": "Procedural / asset 3D parts for room-planning. Prefer stable ids for reuse across campus, stack reveal, and PoD cutaways. Mesh GLBs stay under assets/mdes-3d/; this catalog indexes both code modules and product assets.",
+  "parts": [
+    {
+      "id": "a02-facade-shell",
+      "name": "A02 数据中心楼外壳（可左右裂开）",
+      "kind": "procedural",
+      "module": "./a02-facade.js",
+      "export": "buildA02FacadeShell",
+      "usedBy": ["three-wuhu-stack", "campus-model (palette)"],
+      "groups": ["a02-facade-shell", "a02-facade-shell-left", "a02-facade-shell-right"]
+    },
+    {
+      "id": "a02-palette",
+      "name": "A02 立面/屋面配色",
+      "kind": "tokens",
+      "module": "./a02-facade.js",
+      "export": "A02_COLORS"
+    },
+    {
+      "id": "rack-42u",
+      "name": "42U 开架机柜",
+      "kind": "glb",
+      "catalog": "../../assets/mdes-3d/catalog.json"
+    },
+    {
+      "id": "atlas950-superpod",
+      "name": "Atlas 950 SuperPoD 机柜",
+      "kind": "glb",
+      "catalog": "../../assets/mdes-3d/catalog.json"
+    },
+    {
+      "id": "sdec-micro-module-door",
+      "name": "SDEC 微模块滑门",
+      "kind": "glb",
+      "catalog": "../../assets/mdes-3d/catalog.json"
+    }
+  ]
+}

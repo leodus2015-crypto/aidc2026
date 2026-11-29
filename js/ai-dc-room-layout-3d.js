@@ -30,10 +30,13 @@ if (referenceImage) {
 }
 const overlayPanels = [...document.querySelectorAll('.hud-collapsible')];
 
-const urlView = new URLSearchParams(window.location.search).get('view');
-const urlFloor = new URLSearchParams(window.location.search).get('floor');
+const params = new URLSearchParams(window.location.search);
+const buildingOnly = params.get('embed') === '1' && params.get('scope') === 'building';
+const urlView = params.get('view');
+const urlFloor = params.get('floor');
+if (buildingOnly) document.documentElement.dataset.roomLayoutScope = 'building';
 const state = {
-  view: urlView === 'floor' || urlView === 'building' ? urlView : 'campus',
+  view: urlView === 'floor' || urlView === 'building' ? urlView : buildingOnly ? 'building' : 'campus',
   floor: urlFloor || 'IT',
   initialized: false,
 };
@@ -1328,7 +1331,7 @@ function updateBreadcrumbs() {
   const campus = crumbs.find((button) => button.dataset.view === 'campus');
   const building = crumbs.find((button) => button.dataset.view === 'building');
   const floor = crumbs.find((button) => button.dataset.view === 'floor');
-  campus.disabled = false;
+  campus.disabled = buildingOnly;
   building.disabled = state.view === 'campus';
   floor.disabled = state.view !== 'floor';
   floorCrumb.textContent = t('breadcrumb.floor', { floor: state.floor });
@@ -1340,7 +1343,7 @@ function updateBreadcrumbs() {
 
 function updateCopy() {
   updateBreadcrumbs();
-  backButton.hidden = state.view === 'campus';
+  backButton.hidden = buildingOnly ? state.view !== 'floor' : state.view === 'campus';
   if (referenceImage) referenceImage.hidden = !(referenceImageReady && state.view === 'campus');
 
   if (state.view === 'campus') {
@@ -1401,7 +1404,8 @@ function runAction(action) {
 
 function goBack() {
   if (state.view === 'floor') state.view = 'building';
-  else if (state.view === 'building') state.view = 'campus';
+  else if (state.view === 'building' && !buildingOnly) state.view = 'campus';
+  else return;
   renderView();
 }
 
@@ -1447,6 +1451,7 @@ function onResize() {
   const width = host.clientWidth || window.innerWidth;
   const height = host.clientHeight || window.innerHeight;
   camera.aspect = width / Math.max(1, height);
+  if (buildingOnly) camera.zoom = Math.min(1, camera.aspect / 1.15);
   camera.updateProjectionMatrix();
   renderer.setSize(width, height, false);
   labelRenderer.setSize(width, height);

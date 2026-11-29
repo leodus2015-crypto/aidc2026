@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "title": "3D数据中心布局 · AI Data Center",
+    "description": "3D 数据中心布局：供冷、IT、供电与备电按功能分层。"
+  },
+  "hero": {
+    "eyebrow": "布局 · 3D 数据中心",
+    "title": "3D 数据中心布局",
+    "subtitle": "供冷、IT、供电与备电按功能分层"
+  },
+  "view": {
+    "aria": "展现形式",
+    "plan": "平面图",
+    "model": "立体模型"
+  },
+  "plan": {
+    "floorTitle": "单层详细平面图",
+    "choose": "选择楼层",
+    "hallKey": "一个 Data Hall 对应范围（3 个完整 POD + ½ POD）",
+    "podKey": "12 MW POD（4 组微模块）",
+    "halfPodKey": "½ POD（1 组微模块，靠中轴辅助区）",
+    "colorKey": "功能区颜色图例",
+    "note": "长宽沿用 2D 参考图的示意值。分区、设备间距和数量仅供示意。",
+    "huawei": "华为发布稿",
+    "whitepaper": "《AI DC 白皮书 2026》"
+  },
+  "model": {
+    "loading": "正在加载立体模型…",
+    "error": "立体模型加载失败，可查看上方各层平面图。",
+    "all": "全部楼层",
+    "podCard": "12 MW PoD",
+    "buildingCapacity": "整栋标称 {nominalMW} MW · {halls} 个 Data Hall · {pods} 个 12 MW POD（每 Hall {fullPodsPerHall} 个完整 POD + {halfPodsPerHall} 个 ½ POD，½ POD 靠中轴辅助区）。",
+    "buildingHint": "拖动旋转，右键平移，滚轮或双指缩放。全部楼层按 14×12 MW POD 阵列示意。层高 1F {f1} m / 2F {f2} m / 3F {f3} m。下方另有单舱细模。",
+    "choose": "选择立体视图",
+    "aria": "整栋四层立体模型，含 {halls} 个 Data Hall、{pods} 个 POD，标称 {nominalMW} MW",
+    "height": "{height}米",
+    "pod": "{mw} MW PoD",
+    "podAria": "{mw} MW PoD 四层立体模型，含 {modules} 组 {moduleMW} MW 单元、{rows} 排机柜，展示双路供电和供回水管线",
+    "podCapacity": "{mw} MW PoD · {modules} 组 × {moduleMW} MW · {rows} 排 / {cabinets} 柜 · 排布容量 {npu} 颗 NPU。每排 {cabinetsPerRow} 台（{computePerSide} 计算＋{interconnect} 灵衢互联＋{computePerSide} 计算）。",
+    "podPowerA": "A 路供电",
+    "podPowerB": "B 路供电",
+    "podSupply": "供水 / 供液",
+    "podReturn": "回水 / 回液",
+    "podPowerPathTitle": "供电架构",
+    "podPowerPath": "浅灰色中压柜列接入 10 kV A/B 双路及室外柴发。黑色电力模块按参考图展示 3,150 kVA 变压器、5 台 600 kVA UPS 并机及旁路柜。每个 3 MW 单元通过 A/B 双路向两排机柜供电，屋面电池模块为 UPS 备电。",
+    "podCoolingPathTitle": "供冷架构",
+    "podCoolingPath": "三座屋面冷却塔经公共供回水管连接共享的 12 MW 水力模块（三组冷却泵、换热器与冷冻泵）。每个 3 MW 单元由一组 N+1 华为 TMU 向两排机柜供冷。2F / 3F 在冷通道两端使用与单舱细模相同的冷冻水风墙元素（单台 2.35×1.10×2.45 米）。整栋楼层视图中每个 POD 整体旋转 90°、机柜列沿 Hall 进深排布；平面外侧白色列间空调条带不再建模，改由 PoD 风墙送风。",
+    "itDimensions": {
+      "raisedFloor": "架空地板",
+      "cabinet": "机柜高度",
+      "trays": "走线架区",
+      "fireReturn": "消防与回风",
+      "beam": "梁下净高",
+      "storey": "建筑层高",
+      "trayLevels": "以 2F 结构楼面为 ±{zero}，光缆桥架底 +{fiber}，下层电力桥架底 +{lower}，上层电力桥架底 +{upper}。消防与回风区顶部距梁底 {buffer}。"
+    },
+    "podHint": "点击机柜查看单柜，选择「微模块内部」查看线束、桥架与热通道顶封。橙色箭头表示热风向上进入回风风管。",
+    "airCycle": {
+      "start": "启动 IT 层气流循环",
+      "stop": "停止气流循环",
+      "supply": "风墙送出冷风，沿冷通道流向机柜进风面",
+      "rack": "冷风穿过机柜，吸热升温",
+      "rise": "热风排入封闭热通道，向上进入回风管",
+      "return": "热风沿顶部回风管返回风墙",
+      "wait": "本轮回风完成，2 秒后再次送风",
+      "hint": "2F 气流示意。蓝色为送风，橙色为回风。箭头沿一组机柜的送回风路径移动。"
+    },
+    "podAisle": "微模块内部",
+    "podAisleAria": "2F 微模块热通道，含半透明顶封、上方回风口、机柜光纤与架空地板",
+    "podAisleHint": "半透明顶封将热风集中导入上方回风风管。点击门扇或对应的半边门洞可开关单扇。再次点击「微模块内部」返回整体模型。",
+    "openAisleDoor": "打开滑门",
+    "closeAisleDoor": "关闭滑门",
+    "podPowerNote": "12 MW 为参考拓扑的标称容量。按 100 kW/柜的规划参考，128 台计算柜约需 12.8 MW，尚未计入互联柜。",
+    "podLayers": { "rf": "冷源与备电", "f3": "供电层", "f2": "IT 层", "f1": "供冷层" },
+    "reset": "重置视角",
+    "hint": "拖动旋转，右键平移，滚轮或双指缩放。2F 机柜按 Atlas 950 SuperPoD 尺寸绘制，放大可查看机柜细节。"
+  },
+  "building": {
+    "title": "整栋容量"
+  },
+  "rack": {
+    "computeAction": "查看计算柜",
+    "interconnectAction": "查看灵衢互联柜",
+    "computeTitle": "Atlas 950 SuperPoD · 计算柜",
+    "interconnectTitle": "Atlas 950 SuperPoD · 灵衢互联柜",
+    "location": "2F IT 层 · 第 {row} 排，第 {column} 柜",
+    "viewLabel": "{title}单柜立体模型，标注宽度、深度和高度",
+    "close": "关闭",
+    "loading": "正在加载单柜模型…",
+    "error": "单柜模型加载失败。关闭后可重新打开。",
+    "computePower": "供电参考 100 kW",
+    "interconnectPower": "最大输入参考 20.6 kW",
+    "computeNote": "100 kW 为华为设备间规划参考值。液冷比例随设备配置变化。",
+    "interconnectNote": "20.6 kW 来自公开拆解资料，参考条件为环境温度与集管供水温度均为 40 °C。24 kW 指机柜供电能力。",
+    "axes": {
+      "width": "宽 {mm} mm",
+      "depth": "深 {mm} mm",
+      "height": "高 {mm} mm"
+    },
+    "fields": {
+      "dimensions": {
+        "label": "外形尺寸（宽 × 深 × 高）",
+        "value": "{width} × {depth} × {height} mm"
+      },
+      "heightUnits": {
+        "label": "机柜规格",
+        "value": "44 OU"
+      },
+      "computeDevices": {
+        "label": "处理器配置",
+        "value": "{npus} × 昇腾 950DT NPU · 16 × 鲲鹏 950 CPU"
+      },
+      "computeBandwidth": {
+        "label": "单柜互联带宽",
+        "value": "最高 64 × 1.68 TB/s（双向）"
+      },
+      "computeInput": {
+        "label": "输入电压选项",
+        "value": "380 V AC / 336 V DC / 240 V DC"
+      },
+      "computeCooling": {
+        "label": "散热",
+        "value": "液冷，比例最高 83.6%"
+      },
+      "interconnectDevices": {
+        "label": "互联设备",
+        "value": "4 台灵衢互联设备"
+      },
+      "opticalPorts": {
+        "label": "光接口",
+        "value": "512 × 800G OSFP-RHS"
+      },
+      "interconnectSupply": {
+        "label": "供电能力",
+        "value": "最高 24 kW · 双路三相 380 V AC"
+      },
+      "interconnectCooling": {
+        "label": "散热",
+        "value": "风液混合，液冷比例 61%（拆解配置）"
+      },
+      "internalPower": {
+        "label": "柜内设备供电",
+        "value": "54 V DC"
+      }
+    },
+    "sources": {
+      "ascendspec": "昇腾产品规格",
+      "cloud": "华为云硬件说明",
+      "computePower": "华为供电规划资料（PDF）",
+      "interconnectReport": "灵衢互联柜拆解"
+    }
+  },
+  "floors": {
+    "rf": {
+      "name": "屋面层",
+      "description": "按附图：单个 Data Hall 对应外侧室外冷源与内侧电池区。屋面冷却塔、电池舱与电池柜均复用 12 MW PoD 的 3D 元素，并按 3 个完整 POD + ½ POD（靠中轴）阵列对齐；整栋 14 个 POD、标称 168 MW。"
+    },
+    "f3": {
+      "name": "供电层",
+      "description": "外侧为 IT 配电间 A，内侧为 IT 配电间 B，空调带夹在其间。柜列按每个 Hall 的 3 个完整 POD + ½ POD（靠中轴）排布，整栋对应 14 个 12 MW POD；图中标出单个 Data Hall 与其中一个 12 MW POD。"
+    },
+    "f2": {
+      "name": "IT 层",
+      "description": "四个 Data Hall 围绕十字辅助功能区布置。每个 Hall 含 3 个完整 12 MW POD（各 4 组微模块）和 1 个 ½ POD（1 组微模块，靠中轴）；整栋 14 个 POD，标称 168 MW。图中蓝色框为其中一个完整 POD。",
+      "cabinetRow": "计算柜与灵衢互联柜均为 600 × 1,400 × 2,250 mm（宽 × 深 × 高）。每排为 8 台计算柜、4 台灵衢互联柜、8 台计算柜。"
+    },
+    "f1": {
+      "name": "供冷层",
+      "description": "水力模块和华为 TMU 按 POD 阵列对齐：每个完整 POD 对应一组水力模块，½ POD（靠中轴）对应较窄模块。整栋按 14 个 POD 标称容量布置；红色虚线框标出其中一个 12 MW POD 对应供冷区。"
+    }
+  },
+  "zone": {
+    "outdoor": "室外冷源",
+    "battery": "电池区",
+    "support": "辅助功能区",
+    "air": "空调区",
+    "powerA": "IT 配电间 A",
+    "powerB": "IT 配电间 B",
+    "it": "IT 机房",
+    "hydraulic": "水力模块",
+    "cdu": "华为 TMU",
+    "mechanical": "动力配电区"
+  },
+  "related": {
+    "title": "相关入口",
+    "overview": "园区总览",
+    "layout2d": "2D 布局",
+    "clearances": "层高承重",
+    "liquid": "液冷微模块（侧链）"
+  }
+}

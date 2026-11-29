@@ -1,0 +1,100 @@
+.rp-campus {
+  min-height: 0;
+  height: clamp(370px, 62vh, 620px);
+  isolation: isolate;
+  background: #aab8ad;
+  border-style: solid;
+}
+
+.rp-campus [hidden] {
+  display: none;
+}
+
+.rp-campus-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.rp-campus-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.rp-campus-stage canvas:active {
+  cursor: grabbing;
+}
+
+.rp-campus .rp-placeholder {
+  height: 100%;
+  align-content: center;
+  background: var(--aidc-surface-2, #f8fafc);
+}
+
+.rp-campus-marker,
+.rp-campus-tools button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.rp-campus-marker {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  color: #fff;
+  background: #155986;
+  border: 1px solid #fff;
+  box-shadow: 0 2px 6px #17293660;
+  cursor: pointer;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.rp-campus-marker:hover,
+.rp-campus-marker:focus-visible {
+  filter: brightness(1.08);
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.rp-campus-marker--3d {
+  background: #125d4c;
+}
+
+.rp-campus-tools {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  left: 0.75rem;
+  pointer-events: none;
+}
+
+.rp-campus-tools button {
+  pointer-events: auto;
+  background: #f8fafc;
+  color: #182c3d;
+  border: 1px solid #cbd5e1;
+}
+
+@media (max-width: 768px) {
+  .rp-campus {
+    height: clamp(340px, 55vh, 460px);
+  }
+
+  .rp-campus-marker {
+    padding-inline: 0.45rem;
+    font-size: 0.75rem;
+  }
+}

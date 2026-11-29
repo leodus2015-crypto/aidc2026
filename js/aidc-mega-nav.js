@@ -9,11 +9,11 @@
           titleKey: 'nav.menu.roomPlanning',
           title: '机房规划',
           links: [
-            ['nav.menu.roomLayout', '机房布局', 'ai-dc-design.html?tab=roomLayout'],
-            ['nav.menu.roomLayout3d', '机房布局（立体）', 'ai-dc-design.html?tab=roomLayout3d'],
-            ['nav.menu.power', '机房供电', 'ai-dc-power.html'],
-            ['nav.menu.liquidRequirements', '机房液冷层高承重', 'ai-dc-liquid-requirements.html'],
-            ['nav.menu.liquidRack', '机房液冷（立体）', 'ai-dc-liquid-rack.html'],
+            ['nav.menu.campusOverview', '园区与方案总览', 'room-planning/overview.html'],
+            ['nav.menu.layout2d', '2D数据中心布局', 'room-planning/layout-2d.html'],
+            ['nav.menu.layout3d', '3D数据中心布局', 'room-planning/layout-3d.html'],
+            ['nav.menu.campusPower', '机房供电', 'room-planning/power.html'],
+            ['nav.menu.clearances', '机房层高承重', 'room-planning/clearances.html'],
           ],
         },
         {
@@ -86,6 +86,17 @@
     return parts.length ? parts[parts.length - 1] : '';
   }
 
+  /** 相对 aidc 根的菜单链接：根页原样，子目录页自动加 ../ */
+  function resolveMenuHref(href) {
+    if (!href || /^(https?:|mailto:|\/|#)/i.test(href)) return href;
+    const parts = global.location.pathname.split('/').filter(Boolean);
+    if (parts.length && parts[parts.length - 1].includes('.')) parts.pop();
+    let depth = parts.length;
+    if (parts[0] === 'aidc') depth -= 1;
+    const prefix = depth > 0 ? '../'.repeat(depth) : '';
+    return prefix + href.replace(/^\//, '');
+  }
+
   function isIndexPage() {
     const path = global.location.pathname;
     const file = pageFileFromPath(path);
@@ -116,7 +127,7 @@
 
     if (page === 'ai-dc-design.html' && isDesignPage()) {
       event.preventDefault();
-      const tab = target.searchParams.get('tab') || 'roomLayout';
+      const tab = target.searchParams.get('tab') || 'tcp';
       global.AidcAiDcDesignPage?.navigateToTab?.(tab, { reload: true });
       closeAllNavigation();
     }
@@ -141,10 +152,11 @@
       const list = document.createElement('div');
       list.className = 'aidc-mega-links';
       column.links.forEach(([key, fallback, href]) => {
+        const resolved = resolveMenuHref(href);
         const link = document.createElement('a');
-        link.href = href;
+        link.href = resolved;
         link.className = 'aidc-mega-link';
-        link.dataset.aidcMegaHref = href;
+        link.dataset.aidcMegaHref = resolved;
         link.appendChild(translatedSpan(key, fallback));
         list.appendChild(link);
       });

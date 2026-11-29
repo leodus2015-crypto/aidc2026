@@ -52,7 +52,7 @@
   "comparison": {
     "current": "Current-generation requirements",
     "future": "Future multi-generation requirements",
-    "demo3d": "Spatial",
+    "demo3d": "View 3D model",
     "air": "Fire / return air",
     "futureAir": "Fire protection & return air",
     "water": "Liquid supply / return pipes",

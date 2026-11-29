@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "title": "Data Hall Power · AI Data Center",
+    "shortTitle": "Data Hall Power",
+    "description": "Interactive 3D power path from the campus grid to AI server racks, with an outage drill and feed points for both buildings."
+  },
+  "hero": {
+    "eyebrow": "DATA HALL POWER",
+    "title": "Data Hall Power",
+    "lead": "Both representative buildings share the campus power supply. Explore the 3D path from the utility feed to the AI server racks and see where each building connects."
+  },
+  "topology": {
+    "title": "Campus-to-rack power path",
+    "controls": "Power scene controls"
+  },
+  "taps": {
+    "title": "Hall tap points",
+    "a01Title": "A01 · 2D layout hall",
+    "a01Body": "Shares the campus power supply with A02.",
+    "a01Link": "View 2D layout",
+    "a02Title": "A02 · 3D layout hall",
+    "a02Body": "Shares the campus power supply with A01.",
+    "a02Link": "View 3D layout",
+    "note": "The 3D scene shows a representative power path. Each building layout shows its own distribution and equipment placement."
+  }
+}

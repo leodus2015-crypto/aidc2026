@@ -1,0 +1,18 @@
+.rp-liquid-section {
+  min-width: 0;
+  scroll-margin-top: 5rem;
+}
+
+.rp-liquid-frame {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.rp-liquid-drawings { height: 42rem; }
+
+.rp-liquid-model {
+  height: clamp(38rem, 75vh, 50rem);
+  border-radius: 0.8rem;
+  background: var(--aidc-surface-muted, #eef4fb);
+}

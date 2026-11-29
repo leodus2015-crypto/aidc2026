@@ -15,6 +15,7 @@
     }
     await global.AidcI18n.init({
       page: pageId,
+      sharedPage: opts.sharedPage,
       common: true,
       basePath: opts.basePath || 'i18n/',
       bundleRev: opts.bundleRev || null,

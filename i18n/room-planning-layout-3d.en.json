@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "title": "3D Data-Center Layout · AI Data Center",
+    "description": "3D layout: cooling, IT, power and backup stacked by function."
+  },
+  "hero": {
+    "eyebrow": "LAYOUT · 3D DATA CENTER",
+    "title": "3D Data-Center Layout",
+    "subtitle": "Cooling, IT, power and backup stacked by function"
+  },
+  "view": {
+    "aria": "Presentation",
+    "plan": "Plan",
+    "model": "3D model"
+  },
+  "plan": {
+    "floorTitle": "Detailed single-floor plans",
+    "choose": "Select a floor",
+    "hallKey": "One Data Hall (3 full PoDs + ½ PoD)",
+    "podKey": "12 MW POD (4 micromodules)",
+    "halfPodKey": "½ PoD (1 micromodule, against the center core)",
+    "colorKey": "Zone color legend",
+    "note": "Length and width use illustrative values from the 2D reference plan. Zones, equipment spacing and quantities are illustrative.",
+    "huawei": "Huawei announcement",
+    "whitepaper": "AI DC White Paper 2026"
+  },
+  "model": {
+    "loading": "Loading the 3D model…",
+    "error": "The 3D model could not load. You can still view the floor plans above.",
+    "all": "All floors",
+    "podCard": "12 MW PoD",
+    "buildingCapacity": "Building nominal {nominalMW} MW · {halls} Data Halls · {pods} × 12 MW PoDs ({fullPodsPerHall} full + {halfPodsPerHall} half PoD per hall; half PoD against the center core).",
+    "buildingHint": "Drag to rotate, right-drag to pan, scroll or pinch to zoom. All floors show the 14 × 12 MW PoD array. Storey heights: 1F {f1} m / 2F {f2} m / 3F {f3} m. The single-PoD cutaway is below.",
+    "choose": "Choose a 3D view",
+    "aria": "Four-floor building model with {halls} Data Halls, {pods} PoDs, nominal {nominalMW} MW",
+    "height": "{height} m",
+    "pod": "{mw} MW PoD",
+    "podAria": "Four-floor model of a {mw} MW PoD with {modules} {moduleMW} MW modules, {rows} cabinet rows, dual power feeds, and cooling routes",
+    "podCapacity": "{mw} MW PoD · {modules} × {moduleMW} MW · {rows} rows / {cabinets} cabinets · layout capacity of {npu} NPUs. {cabinetsPerRow} cabinets per row ({computePerSide} compute + {interconnect} LingQu + {computePerSide} compute).",
+    "podPowerA": "Power feed A",
+    "podPowerB": "Power feed B",
+    "podSupply": "Cooling supply",
+    "podReturn": "Cooling return",
+    "podPowerPathTitle": "Power",
+    "podPowerPath": "The light-gray medium-voltage switchgear receives dual 10 kV feeds and outdoor diesel backup. The black power modules depict the reference design’s 3,150 kVA transformer, five parallel 600 kVA UPS units, and bypass cabinet. Each 3 MW module feeds two cabinet rows via A/B paths. Rooftop batteries back up the UPS units.",
+    "podCoolingPathTitle": "Cooling",
+    "podCoolingPath": "Three rooftop cooling towers connect via shared headers to the 12 MW hydraulic module, which contains three sets of condenser-water pumps, heat exchangers and chilled-water pumps. Each 3 MW module has an N+1 Huawei TMU group serving two cabinet rows. On the IT and power floors, the same chilled-water fan wall units as the 12 MW PoD cutaway (2.35 × 1.10 × 2.45 m each) sit at both cold-aisle ends. In the all-floors view each PoD is rotated 90° so cabinet rows run along hall depth; the plan-edge white in-row CRV strips are not modeled and are replaced by those PoD fan walls.",
+    "itDimensions": {
+      "raisedFloor": "Raised floor",
+      "cabinet": "Cabinet height",
+      "trays": "Cable tray zone",
+      "fireReturn": "Fire & return air",
+      "beam": "Below-beam clearance",
+      "storey": "Floor-to-floor height",
+      "trayLevels": "Tray undersides are measured from the 2F structural floor (±{zero}). Fiber +{fiber}, lower power +{lower}, upper power +{upper}. The fire and return-air zone ends {buffer} below the beams."
+    },
+    "podHint": "Select a cabinet to inspect it, or open Aisle view to see the cabling, trays, and hot-aisle canopy. Orange arrows show hot air rising into the return duct.",
+    "airCycle": {
+      "start": "Start IT airflow cycle",
+      "stop": "Stop airflow cycle",
+      "supply": "The fan wall supplies cool air along the cold aisle to the rack intake",
+      "rack": "Air passes through the rack and absorbs heat",
+      "rise": "Warm air rises from the enclosed hot aisle into the return duct",
+      "return": "The overhead duct carries warm air back to the fan wall",
+      "wait": "Return complete. The next cycle starts in 2 seconds.",
+      "hint": "2F airflow. Blue indicates cool supply air and orange indicates warm return air. The arrows trace one rack’s supply and return path."
+    },
+    "podAisle": "Aisle view",
+    "podAisleAria": "2F hot aisle with a translucent canopy, overhead return openings, cabinet fiber, and a raised floor",
+    "podAisleHint": "The translucent canopy directs hot air into the overhead return duct. Click either glass leaf or its half of the doorway to open or close it. Select Aisle view again to return to the full model.",
+    "openAisleDoor": "Open sliding doors",
+    "closeAisleDoor": "Close sliding doors",
+    "podPowerNote": "The reference topology has a nominal capacity of 12 MW. At the planning reference of 100 kW per cabinet, the 128 compute cabinets would require about 12.8 MW before counting the interconnect cabinets.",
+    "podLayers": { "rf": "Cooling and backup power", "f3": "Power", "f2": "IT", "f1": "Cooling" },
+    "reset": "Reset view",
+    "hint": "Drag to rotate, right-drag to pan, and scroll or pinch to zoom. 2F cabinet dimensions follow the Atlas 950 SuperPoD specification. Zoom in on 2F to inspect the cabinet details."
+  },
+  "building": {
+    "title": "Building capacity"
+  },
+  "rack": {
+    "computeAction": "Inspect compute cabinet",
+    "interconnectAction": "Inspect LingQu interconnect cabinet",
+    "computeTitle": "Atlas 950 SuperPoD · Compute cabinet",
+    "interconnectTitle": "Atlas 950 SuperPoD · LingQu interconnect cabinet",
+    "location": "2F IT floor · Row {row}, cabinet {column}",
+    "viewLabel": "{title} 3D model with width, depth and height",
+    "close": "Close",
+    "loading": "Loading cabinet model…",
+    "error": "The cabinet model could not load. Close and reopen to retry.",
+    "computePower": "Supply planning value 100 kW",
+    "interconnectPower": "Maximum input reference 20.6 kW",
+    "computeNote": "100 kW is Huawei’s equipment-room planning value. The share of heat removed by liquid cooling varies by configuration.",
+    "interconnectNote": "The teardown reports a maximum input of 20.6 kW at 40 °C ambient and 40 °C manifold supply temperature. The 24 kW figure describes supply capacity.",
+    "axes": {
+      "width": "W {mm} mm",
+      "depth": "D {mm} mm",
+      "height": "H {mm} mm"
+    },
+    "fields": {
+      "dimensions": {
+        "label": "Dimensions (W × D × H)",
+        "value": "{width} × {depth} × {height} mm"
+      },
+      "heightUnits": {
+        "label": "Rack format",
+        "value": "44 OU"
+      },
+      "computeDevices": {
+        "label": "Processors",
+        "value": "{npus} × Ascend 950DT NPU · 16 × Kunpeng 950 CPU"
+      },
+      "computeBandwidth": {
+        "label": "Cabinet interconnect",
+        "value": "Up to 64 × 1.68 TB/s (bidirectional)"
+      },
+      "computeInput": {
+        "label": "Input voltage options",
+        "value": "380 V AC / 336 V DC / 240 V DC"
+      },
+      "computeCooling": {
+        "label": "Cooling",
+        "value": "Liquid cooling, up to 83.6% of heat load"
+      },
+      "interconnectDevices": {
+        "label": "Interconnect devices",
+        "value": "4 LingQu interconnect devices"
+      },
+      "opticalPorts": {
+        "label": "Optical ports",
+        "value": "512 × 800G OSFP-RHS"
+      },
+      "interconnectSupply": {
+        "label": "Supply capacity",
+        "value": "Up to 24 kW · dual-feed, three-phase 380 V AC"
+      },
+      "interconnectCooling": {
+        "label": "Cooling",
+        "value": "Hybrid air and liquid, 61% liquid (teardown configuration)"
+      },
+      "internalPower": {
+        "label": "Internal device power",
+        "value": "54 V DC"
+      }
+    },
+    "sources": {
+      "ascendspec": "Ascend specifications",
+      "cloud": "Huawei Cloud hardware documentation",
+      "computePower": "Huawei power planning (PDF)",
+      "interconnectReport": "LingQu cabinet teardown"
+    }
+  },
+  "floors": {
+    "rf": {
+      "name": "Rooftop",
+      "description": "Per the plan: each Data Hall maps to an outer outdoor cooling strip and an inner battery quadrant. Cooling towers, battery rooms and cabinets reuse the 12 MW PoD 3D meshes, arrayed as 3 full PoDs + ½ PoD against the center core—14 PoDs and 168 MW nominal."
+    },
+    "f3": {
+      "name": "Power",
+      "description": "IT power room A is on the outer side and room B on the inner side, with air-conditioning strips between them. Switchgear lineups follow 3 full PoDs + ½ PoD per hall (half PoD against the center core)—14 × 12 MW PoDs building-wide. Outlines mark one Data Hall and one 12 MW POD."
+    },
+    "f2": {
+      "name": "IT",
+      "description": "Four Data Halls face the cross-shaped service corridors. Each hall has three full 12 MW PoDs (four micromodules each) plus one half PoD (one micromodule against the center core)—14 PoDs and 168 MW nominal for the building. The blue outline marks one full PoD.",
+      "cabinetRow": "Both cabinet types measure 600 × 1,400 × 2,250 mm (W × D × H). Each row shows eight compute cabinets on either side of four LingQu interconnect cabinets."
+    },
+    "f1": {
+      "name": "Cooling",
+      "description": "Hydraulic modules and Huawei TMUs align with the PoD array: one hydraulic group per full PoD, and a narrower bay for the half PoD at the center core. The building is laid out for 14 PoDs at 168 MW nominal; the red outline marks one 12 MW PoD’s cooling footprint."
+    }
+  },
+  "zone": {
+    "outdoor": "Outdoor cooling",
+    "battery": "Battery zone",
+    "support": "Service area",
+    "air": "Air conditioning",
+    "powerA": "IT power room A",
+    "powerB": "IT power room B",
+    "it": "Data hall",
+    "hydraulic": "Hydraulic modules",
+    "cdu": "Huawei TMU",
+    "mechanical": "Mechanical power"
+  },
+  "related": {
+    "title": "Related",
+    "overview": "Campus overview",
+    "layout2d": "2D layout",
+    "clearances": "Clearances",
+    "liquid": "Liquid module (side link)"
+  }
+}

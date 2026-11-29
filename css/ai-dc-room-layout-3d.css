@@ -169,6 +169,8 @@ html[data-theme="light"] .overlay-toggle { color: #075985; border-color: rgba(14
   letter-spacing: 0.24em;
 }
 .breadcrumbs { display: flex; align-items: center; gap: 7px; min-height: 25px; }
+html[data-room-layout-scope="building"] .breadcrumbs button[data-view="campus"],
+html[data-room-layout-scope="building"] .breadcrumbs button[data-view="campus"] + span { display: none; }
 .breadcrumbs span { color: #4e6a82; }
 .breadcrumbs button {
   margin: 0;

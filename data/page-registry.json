@@ -124,6 +124,11 @@
           "path": "ai-dc-design.html",
           "relation": "iframe",
           "tab": "roomLayout3d"
+        },
+        {
+          "path": "room-planning/layout-2d.html",
+          "relation": "iframe",
+          "slot": "model"
         }
       ],
       "embeds": [],
@@ -132,6 +137,123 @@
         "css/ai-dc-room-layout-3d.css",
         "i18n/ai-dc-room-layout-3d.zh.json",
         "i18n/ai-dc-room-layout-3d.en.json"
+      ],
+      "dataSources": []
+    },
+    {
+      "path": "room-planning/overview.html",
+      "id": "room-planning-overview",
+      "title": "园区与方案总览",
+      "kind": "entry",
+      "visibility": "public",
+      "parents": [],
+      "embeds": [],
+      "assets": [
+        "js/room-planning/overview-page.js",
+        "js/room-planning/section-projection.js",
+        "js/room-planning/standard-floor-layout.js",
+        "js/room-planning/standard-floor-rows.js",
+        "js/room-planning/wuhu-floor-diagrams.js",
+        "js/room-planning/wuhu-floor-layout.js",
+        "js/room-planning/shared/site-prefix.js",
+        "js/room-planning/shared/renderer-host.js",
+        "css/room-planning/shared.css",
+        "i18n/room-planning-overview.zh.json",
+        "i18n/room-planning-overview.en.json",
+        "room-planning/renderers/registry.js",
+        "room-planning/renderers/three-campus.js",
+        "room-planning/renderers/campus-model.js",
+        "css/room-planning/campus.css"
+      ],
+      "dataSources": []
+    },
+    {
+      "path": "room-planning/layout-2d.html",
+      "id": "room-planning-layout-2d",
+      "title": "2D数据中心布局",
+      "kind": "entry",
+      "visibility": "public",
+      "parents": [],
+      "embeds": [
+        "ai-dc-floor-detail.html",
+        "ai-dc-room-layout-3d.html"
+      ],
+      "assets": [
+        "js/room-planning/layout-2d-page.js",
+        "js/room-planning/shared/view-toggle.js",
+        "css/room-planning/shared.css",
+        "i18n/room-planning-layout-2d.zh.json",
+        "i18n/room-planning-layout-2d.en.json"
+      ],
+      "dataSources": []
+    },
+    {
+      "path": "room-planning/layout-3d.html",
+      "id": "room-planning-layout-3d",
+      "title": "3D数据中心布局",
+      "kind": "entry",
+      "visibility": "public",
+      "parents": [],
+      "embeds": [],
+      "assets": [
+        "js/room-planning/layout-3d-page.js",
+        "js/room-planning/wuhu-floor-diagrams.js",
+        "js/room-planning/wuhu-floor-layout.js",
+        "js/room-planning/shared/site-prefix.js",
+        "js/room-planning/shared/view-toggle.js",
+        "js/room-planning/shared/renderer-host.js",
+        "css/room-planning/shared.css",
+        "i18n/room-planning-layout-3d.zh.json",
+        "i18n/room-planning-layout-3d.en.json",
+        "css/room-planning/layout-3d.css",
+        "room-planning/renderers/registry.js",
+        "room-planning/renderers/three-wuhu-stack.js",
+        "room-planning/renderers/wuhu-equipment.js",
+        "js/ai-dc-power-equipment.js"
+      ],
+      "dataSources": []
+    },
+    {
+      "path": "room-planning/power.html",
+      "id": "room-planning-power",
+      "title": "机房供电",
+      "kind": "entry",
+      "visibility": "public",
+      "parents": [],
+      "embeds": [],
+      "assets": [
+        "js/room-planning/power-page.js",
+        "js/room-planning/shared/site-prefix.js",
+        "js/room-planning/shared/renderer-host.js",
+        "css/room-planning/shared.css",
+        "css/ai-dc-power.css",
+        "i18n/room-planning-power.zh.json",
+        "i18n/room-planning-power.en.json",
+        "i18n/ai-dc-power.zh.json",
+        "i18n/ai-dc-power.en.json",
+        "room-planning/renderers/registry.js",
+        "js/ai-dc-power.js",
+        "js/ai-dc-power-equipment.js"
+      ],
+      "dataSources": []
+    },
+    {
+      "path": "room-planning/clearances.html",
+      "id": "room-planning-clearances",
+      "title": "机房层高承重",
+      "kind": "entry",
+      "visibility": "public",
+      "parents": [],
+      "embeds": [
+        "ai-dc-liquid-requirements.html",
+        "ai-dc-liquid-rack.html"
+      ],
+      "assets": [
+        "js/room-planning/clearances-page.js",
+        "css/room-planning/shared.css",
+        "css/room-planning/clearances.css",
+        "i18n/room-planning-clearances.zh.json",
+        "i18n/room-planning-clearances.en.json"
       ],
       "dataSources": []
     },
@@ -145,6 +267,7 @@
       "embeds": [],
       "assets": [
         "js/ai-dc-power.js",
+        "js/ai-dc-power-equipment.js",
         "css/ai-dc-power.css",
         "i18n/ai-dc-power.zh.json",
         "i18n/ai-dc-power.en.json"
@@ -157,7 +280,13 @@
       "title": "机房液冷（立体）",
       "kind": "entry",
       "visibility": "public",
-      "parents": [],
+      "parents": [
+        {
+          "path": "room-planning/clearances.html",
+          "relation": "iframe",
+          "slot": "liquid-3d"
+        }
+      ],
       "embeds": [],
       "assets": [
         "js/ai-dc-liquid-rack.js",
@@ -173,7 +302,13 @@
       "title": "机房液冷层高承重",
       "kind": "entry",
       "visibility": "public",
-      "parents": [],
+      "parents": [
+        {
+          "path": "room-planning/clearances.html",
+          "relation": "iframe",
+          "slot": "compare"
+        }
+      ],
       "embeds": [],
       "assets": [
         "js/ai-dc-liquid-requirements.js",
@@ -215,6 +350,8 @@
       ],
       "embeds": [],
       "assets": [
+        "js/room-planning/section-projection.js",
+        "js/room-planning/standard-floor-rows.js",
         "i18n/ai-dc-four-layer.zh.json",
         "i18n/ai-dc-four-layer.en.json"
       ],
@@ -229,6 +366,11 @@
       "parents": [
         {
           "path": "ai-dc-room-layout.html",
+          "relation": "iframe",
+          "slot": "floorDetail"
+        },
+        {
+          "path": "room-planning/layout-2d.html",
           "relation": "iframe",
           "slot": "floorDetail"
         }

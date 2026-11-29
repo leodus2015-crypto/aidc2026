@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "title": "Campus & Scheme Overview · AI Data Center",
+    "description": "Campus overview and comparison of 2D/3D data-center layout schemes."
+  },
+  "campus": {
+    "title": "AI DC Schematic",
+    "fallback": "View the public campus aerial rendering",
+    "reset": "Reset view",
+    "controls": "Drag to orbit. Scroll or pinch to zoom. Select a building label to open its 3D model.",
+    "focus": "Zoom to buildings",
+    "marker2dAria": "A01 · 2D data-center building 3D model",
+    "marker3dAria": "A02 · 3D data-center building 3D model"
+  },
+  "sections": {
+    "title": "Layout Sections",
+    "lead": "Side-by-side logic: repeated standard floors vs functional stacking.",
+    "card2dTitle": "2D data-center layout",
+    "card2dBody": "Repeated standard IT floors with IT and MEP on the same floor.",
+    "card3dTitle": "3D data-center layout",
+    "card3dBody": "Cooling, IT, power and backup stacked by function, with cross-floor paths.",
+    "diagram2d": "Four-floor 2D data-center schematic",
+    "diagram3d": "Four-floor 3D data-center schematic",
+    "heightNote": "Floor heights are labeled on the right of each diagram. The gaps are illustrative.",
+    "sameFloorLegend": "2D same-floor flow legend",
+    "sameFloorDescription": "On each floor from 1F through 3F, the central distribution area powers the IT halls on either side. The outer cooling zones supply coolant to adjacent IT halls on the same floor.",
+    "pod": {
+      "legend": "3D cross-floor flow legend",
+      "power": "Power flow",
+      "cooling": "Coolant flow",
+      "description": "Power from 3F charges the rooftop batteries above and supplies the IT equipment on 2F below. The 1F liquid-cooling floor cools the IT equipment on 2F above."
+    },
+    "modules": {
+      "outdoor": "Cooling tower",
+      "battery": "Battery",
+      "air": "Air cooling",
+      "cooling": "Cooling",
+      "electrical": "Power distribution",
+      "powerA": "IT Power A",
+      "powerB": "IT Power B",
+      "it": "IT hall",
+      "hydraulic": "Cooling",
+      "mechanical": "MEP power"
+    }
+  },
+  "compare": {
+    "title": "Scheme Comparison",
+    "colItem": "Item",
+    "col2d": "2D layout",
+    "col3d": "3D layout",
+    "rowLogic": "Organization",
+    "val2dLogic": "IT + MEP on the same floor, repeated",
+    "val3dLogic": "Functional floors with vertical paths",
+    "rowHeight": "Floor height",
+    "val2dHeight": "Unified typical IT-floor clearance",
+    "val3dHeight": "Defined per functional floor",
+    "rowPower": "Power",
+    "valPower": "Shared campus topology; in-building distribution on each layout page",
+    "cta2d": "Open 2D layout",
+    "cta3d": "Open 3D layout",
+    "ctaPower": "Data Hall Power",
+    "ctaClearances": "Clearances & loads"
+  }
+}

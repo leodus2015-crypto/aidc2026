@@ -1,0 +1,4048 @@
+{
+  "nodes": [
+    {
+      "index": 0,
+      "name": "默认平行光",
+      "mesh": null,
+      "children": 0
+    },
+    {
+      "index": 1,
+      "name": "默认平行光_1_1",
+      "mesh": null,
+      "children": 0
+    },
+    {
+      "index": 2,
+      "name": "默认平行光_2",
+      "mesh": null,
+      "children": 0
+    },
+    {
+      "index": 3,
+      "name": "默认环境光",
+      "mesh": null,
+      "children": 0
+    },
+    {
+      "index": 4,
+      "name": "默认灯光组",
+      "mesh": null,
+      "children": 4
+    },
+    {
+      "index": 5,
+      "name": "Sprite_4",
+      "mesh": 0,
+      "children": 0
+    },
+    {
+      "index": 6,
+      "name": "Sprite_5",
+      "mesh": 1,
+      "children": 0
+    },
+    {
+      "index": 7,
+      "name": "Sprite_3",
+      "mesh": 2,
+      "children": 0
+    },
+    {
+      "index": 8,
+      "name": "风扇热点组",
+      "mesh": null,
+      "children": 3
+    },
+    {
+      "index": 9,
+      "name": "14191794_3D_1",
+      "mesh": 3,
+      "children": 0
+    },
+    {
+      "index": 10,
+      "name": "14191794_3D_2_1",
+      "mesh": 4,
+      "children": 0
+    },
+    {
+      "index": 11,
+      "name": "组_2_1",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 12,
+      "name": "GB819-85_M3X6_2_3_2_1",
+      "mesh": 5,
+      "children": 0
+    },
+    {
+      "index": 13,
+      "name": "GB819-85_M3X6_1_2_2_1",
+      "mesh": 6,
+      "children": 0
+    },
+    {
+      "index": 14,
+      "name": "GB819-85_M3X6_3_2_1",
+      "mesh": 7,
+      "children": 0
+    },
+    {
+      "index": 15,
+      "name": "DKBA80183237_2_2_1",
+      "mesh": 8,
+      "children": 0
+    },
+    {
+      "index": 16,
+      "name": "GB819-85_M2_5X4_2_2_1",
+      "mesh": 9,
+      "children": 0
+    },
+    {
+      "index": 17,
+      "name": "GB819-85_M2_5X4_1_1_2_1",
+      "mesh": 10,
+      "children": 0
+    },
+    {
+      "index": 18,
+      "name": "DKBA80289776_2_1",
+      "mesh": 11,
+      "children": 0
+    },
+    {
+      "index": 19,
+      "name": "DKBA61074369_2_1",
+      "mesh": 12,
+      "children": 0
+    },
+    {
+      "index": 20,
+      "name": "DKBA68706066_1_2_1",
+      "mesh": null,
+      "children": 8
+    },
+    {
+      "index": 21,
+      "name": "DKBA81071264_1_2_1",
+      "mesh": 13,
+      "children": 0
+    },
+    {
+      "index": 22,
+      "name": "DKBA80838848_1_2_1",
+      "mesh": 14,
+      "children": 0
+    },
+    {
+      "index": 23,
+      "name": "DKBA80837480_2_1",
+      "mesh": 15,
+      "children": 0
+    },
+    {
+      "index": 24,
+      "name": "DKBA80837480_1_4_2_1",
+      "mesh": 16,
+      "children": 0
+    },
+    {
+      "index": 25,
+      "name": "DKBA80837480_2_1_2_1",
+      "mesh": 17,
+      "children": 0
+    },
+    {
+      "index": 26,
+      "name": "DKBA80837480_3_2_2_1",
+      "mesh": 18,
+      "children": 0
+    },
+    {
+      "index": 27,
+      "name": "DKBA80837480_4_1_2_1",
+      "mesh": 19,
+      "children": 0
+    },
+    {
+      "index": 28,
+      "name": "DKBA80837480_5_2_2_1",
+      "mesh": 20,
+      "children": 0
+    },
+    {
+      "index": 29,
+      "name": "DKBA80837480_6_1_2_1",
+      "mesh": 21,
+      "children": 0
+    },
+    {
+      "index": 30,
+      "name": "DKBA80837480_7_1_2_1",
+      "mesh": 22,
+      "children": 0
+    },
+    {
+      "index": 31,
+      "name": "GB819-85_M2X4_4_1",
+      "mesh": 23,
+      "children": 0
+    },
+    {
+      "index": 32,
+      "name": "GB819-85_M2X4_1_2_1",
+      "mesh": 24,
+      "children": 0
+    },
+    {
+      "index": 33,
+      "name": "GB819-85_M2X4_2_2_1",
+      "mesh": 25,
+      "children": 0
+    },
+    {
+      "index": 34,
+      "name": "DKBA68706200_1_2_1",
+      "mesh": null,
+      "children": 13
+    },
+    {
+      "index": 35,
+      "name": "DKBA04801006-A-3_2X2_1_1_3_2_1",
+      "mesh": 26,
+      "children": 0
+    },
+    {
+      "index": 36,
+      "name": "DKBA04801006-A-3_2X2_1_1_11_2_1",
+      "mesh": 27,
+      "children": 0
+    },
+    {
+      "index": 37,
+      "name": "DKBA04801456_V02_76_5X76_7X3_2_1_2_1",
+      "mesh": 28,
+      "children": 0
+    },
+    {
+      "index": 38,
+      "name": "DKBA80838898_1_2_1",
+      "mesh": 29,
+      "children": 0
+    },
+    {
+      "index": 39,
+      "name": "DKBA82996326_5_2_1",
+      "mesh": 30,
+      "children": 0
+    },
+    {
+      "index": 40,
+      "name": "DKBA61082772_2_2_1",
+      "mesh": null,
+      "children": 5
+    },
+    {
+      "index": 41,
+      "name": "DKBA04800052_2X70X70_2_1",
+      "mesh": 31,
+      "children": 0
+    },
+    {
+      "index": 42,
+      "name": "DKBA80876805_4_2_1",
+      "mesh": 32,
+      "children": 0
+    },
+    {
+      "index": 43,
+      "name": "DKBA04800019_D16_65_2_2_1",
+      "mesh": 33,
+      "children": 0
+    },
+    {
+      "index": 44,
+      "name": "DKBA64254829_1_2_1",
+      "mesh": null,
+      "children": 3
+    },
+    {
+      "index": 45,
+      "name": "GB819-85_M3X6_4_2_1",
+      "mesh": 34,
+      "children": 0
+    },
+    {
+      "index": 46,
+      "name": "DKBA04801712_3X6_1_12_2_1",
+      "mesh": 35,
+      "children": 0
+    },
+    {
+      "index": 47,
+      "name": "DKBA04801712_3X6_1_16_2_1",
+      "mesh": 36,
+      "children": 0
+    },
+    {
+      "index": 48,
+      "name": "DKBA04801712_3X6_2_6_2_1",
+      "mesh": 37,
+      "children": 0
+    },
+    {
+      "index": 49,
+      "name": "DKBA04801712_3X6_3_6_2_1",
+      "mesh": 38,
+      "children": 0
+    },
+    {
+      "index": 50,
+      "name": "DKBA04801006-A-3_2X2_1_1_5_2_1",
+      "mesh": 39,
+      "children": 0
+    },
+    {
+      "index": 51,
+      "name": "DKBA04801006-A-3_2X2_1_1_13_2_1",
+      "mesh": 40,
+      "children": 0
+    },
+    {
+      "index": 52,
+      "name": "DKBA04800020_H13_61_29_1_2_1",
+      "mesh": 41,
+      "children": 0
+    },
+    {
+      "index": 53,
+      "name": "21032635_DRAEN_2_2_1",
+      "mesh": null,
+      "children": 12
+    },
+    {
+      "index": 54,
+      "name": "14100369_body1_1_2",
+      "mesh": 42,
+      "children": 0
+    },
+    {
+      "index": 55,
+      "name": "14100369_body11_1_2",
+      "mesh": 43,
+      "children": 0
+    },
+    {
+      "index": 56,
+      "name": "空白_2_1",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 57,
+      "name": "14100369_2_1",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 58,
+      "name": "14100369_body1_1",
+      "mesh": 44,
+      "children": 0
+    },
+    {
+      "index": 59,
+      "name": "14100369_body11_1",
+      "mesh": 45,
+      "children": 0
+    },
+    {
+      "index": 60,
+      "name": "空白_1_2",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 61,
+      "name": "15020344_2_1",
+      "mesh": 46,
+      "children": 0
+    },
+    {
+      "index": 62,
+      "name": "GPRFCBA_1",
+      "mesh": 47,
+      "children": 0
+    },
+    {
+      "index": 63,
+      "name": "GPRFCBA_1_2_1",
+      "mesh": null,
+      "children": 4
+    },
+    {
+      "index": 64,
+      "name": "GB819-85_M3X6_5_2_1",
+      "mesh": 48,
+      "children": 0
+    },
+    {
+      "index": 65,
+      "name": "GB819-85_M3X6_1_5_2_1",
+      "mesh": 49,
+      "children": 0
+    },
+    {
+      "index": 66,
+      "name": "DKBA82054829_2_2_1",
+      "mesh": 50,
+      "children": 0
+    },
+    {
+      "index": 67,
+      "name": "GB9074_8-88_M3X8_1_2_2_1",
+      "mesh": 51,
+      "children": 0
+    },
+    {
+      "index": 68,
+      "name": "GB9074_8-88_M3X8_1_15_2_1",
+      "mesh": 52,
+      "children": 0
+    },
+    {
+      "index": 69,
+      "name": "3D_Texture_16_1",
+      "mesh": 53,
+      "children": 0
+    },
+    {
+      "index": 70,
+      "name": "21032635_DRAEN_ZZ_2_2_1",
+      "mesh": null,
+      "children": 9
+    },
+    {
+      "index": 71,
+      "name": "风扇动画组",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 72,
+      "name": "Sprite",
+      "mesh": 54,
+      "children": 0
+    },
+    {
+      "index": 73,
+      "name": "Sprite_1",
+      "mesh": 55,
+      "children": 0
+    },
+    {
+      "index": 74,
+      "name": "Sprite_2",
+      "mesh": 56,
+      "children": 0
+    },
+    {
+      "index": 75,
+      "name": "电源热点组",
+      "mesh": null,
+      "children": 3
+    },
+    {
+      "index": 76,
+      "name": "空白_3",
+      "mesh": 57,
+      "children": 0
+    },
+    {
+      "index": 77,
+      "name": "14192271_ZH_body25(1)",
+      "mesh": 58,
+      "children": 0
+    },
+    {
+      "index": 78,
+      "name": "14192271_ZH",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 79,
+      "name": "DKBA81293233_1",
+      "mesh": 59,
+      "children": 0
+    },
+    {
+      "index": 80,
+      "name": "圆柱体",
+      "mesh": 60,
+      "children": 0
+    },
+    {
+      "index": 81,
+      "name": "球体",
+      "mesh": 61,
+      "children": 0
+    },
+    {
+      "index": 82,
+      "name": "DKBA86131123_ASM",
+      "mesh": 62,
+      "children": 0
+    },
+    {
+      "index": 83,
+      "name": "DKBA80272121_body1",
+      "mesh": 63,
+      "children": 0
+    },
+    {
+      "index": 84,
+      "name": "平面_3",
+      "mesh": 64,
+      "children": 0
+    },
+    {
+      "index": 85,
+      "name": "DKBA81252230",
+      "mesh": 65,
+      "children": 0
+    },
+    {
+      "index": 86,
+      "name": "DKBA04801006-A-3_2X2_1_1",
+      "mesh": 66,
+      "children": 0
+    },
+    {
+      "index": 87,
+      "name": "SO-3_5M3-4-ZC",
+      "mesh": 67,
+      "children": 0
+    },
+    {
+      "index": 88,
+      "name": "SO-3_5M3-4-ZC_1",
+      "mesh": 68,
+      "children": 0
+    },
+    {
+      "index": 89,
+      "name": "DKBA04800020_H13_23_29",
+      "mesh": 69,
+      "children": 0
+    },
+    {
+      "index": 90,
+      "name": "GB846-85_ST2_9X6_5F",
+      "mesh": 70,
+      "children": 0
+    },
+    {
+      "index": 91,
+      "name": "GB846-85_ST2_9X6_5F_1",
+      "mesh": 71,
+      "children": 0
+    },
+    {
+      "index": 92,
+      "name": "GB846-85_ST2_9X6_5F_2",
+      "mesh": 72,
+      "children": 0
+    },
+    {
+      "index": 93,
+      "name": "DKBA04801006-A-3_2X2_1",
+      "mesh": 73,
+      "children": 0
+    },
+    {
+      "index": 94,
+      "name": "DKBA04800020_H13_51_79",
+      "mesh": 74,
+      "children": 0
+    },
+    {
+      "index": 95,
+      "name": "DKBA78409650",
+      "mesh": 75,
+      "children": 0
+    },
+    {
+      "index": 96,
+      "name": "DKBA04800020_H13_23_29_1",
+      "mesh": 76,
+      "children": 0
+    },
+    {
+      "index": 97,
+      "name": "DKBA82102327_1_1",
+      "mesh": 77,
+      "children": 0
+    },
+    {
+      "index": 98,
+      "name": "B32030122",
+      "mesh": 78,
+      "children": 0
+    },
+    {
+      "index": 99,
+      "name": "DKBA80549788",
+      "mesh": 79,
+      "children": 0
+    },
+    {
+      "index": 100,
+      "name": "DKBA80549788_1",
+      "mesh": 80,
+      "children": 0
+    },
+    {
+      "index": 101,
+      "name": "DKBA80549788_2",
+      "mesh": 81,
+      "children": 0
+    },
+    {
+      "index": 102,
+      "name": "DKBA83128726",
+      "mesh": 82,
+      "children": 0
+    },
+    {
+      "index": 103,
+      "name": "DKBA82102327",
+      "mesh": 83,
+      "children": 0
+    },
+    {
+      "index": 104,
+      "name": "DKBA82102327_1",
+      "mesh": 84,
+      "children": 0
+    },
+    {
+      "index": 105,
+      "name": "DKBA82102327_2",
+      "mesh": 85,
+      "children": 0
+    },
+    {
+      "index": 106,
+      "name": "DKBA82102327_3",
+      "mesh": 86,
+      "children": 0
+    },
+    {
+      "index": 107,
+      "name": "GB819-85_M2_5X8",
+      "mesh": 87,
+      "children": 0
+    },
+    {
+      "index": 108,
+      "name": "GB9074_4-88_M3X10",
+      "mesh": 88,
+      "children": 0
+    },
+    {
+      "index": 109,
+      "name": "GB9074_4-88_M3X10_1",
+      "mesh": 89,
+      "children": 0
+    },
+    {
+      "index": 110,
+      "name": "DKBA80902381",
+      "mesh": 90,
+      "children": 0
+    },
+    {
+      "index": 111,
+      "name": "DKBA80895318",
+      "mesh": 91,
+      "children": 0
+    },
+    {
+      "index": 112,
+      "name": "DKBA04800086_5X30X75",
+      "mesh": 92,
+      "children": 0
+    },
+    {
+      "index": 113,
+      "name": "POE600W_90-PCB",
+      "mesh": 93,
+      "children": 0
+    },
+    {
+      "index": 114,
+      "name": "DKBA80971880",
+      "mesh": 94,
+      "children": 0
+    },
+    {
+      "index": 115,
+      "name": "15020166-001",
+      "mesh": 95,
+      "children": 0
+    },
+    {
+      "index": 116,
+      "name": "DKBA80452729",
+      "mesh": 96,
+      "children": 0
+    },
+    {
+      "index": 117,
+      "name": "DKBA80452729_1",
+      "mesh": 97,
+      "children": 0
+    },
+    {
+      "index": 118,
+      "name": "DKBA80452729_2",
+      "mesh": 98,
+      "children": 0
+    },
+    {
+      "index": 119,
+      "name": "DKBA80367148",
+      "mesh": 99,
+      "children": 0
+    },
+    {
+      "index": 120,
+      "name": "DKBA83136226",
+      "mesh": 100,
+      "children": 0
+    },
+    {
+      "index": 121,
+      "name": "3D_Texture_5_1",
+      "mesh": 101,
+      "children": 0
+    },
+    {
+      "index": 122,
+      "name": "3D_Texture_10",
+      "mesh": 102,
+      "children": 0
+    },
+    {
+      "index": 123,
+      "name": "交流电源接口",
+      "mesh": 103,
+      "children": 0
+    },
+    {
+      "index": 124,
+      "name": "电源一",
+      "mesh": null,
+      "children": 46
+    },
+    {
+      "index": 125,
+      "name": "电源动画",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 126,
+      "name": "Sprite_6",
+      "mesh": 104,
+      "children": 0
+    },
+    {
+      "index": 127,
+      "name": "D16CQ热点组",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 128,
+      "name": "14220875_2_1_1",
+      "mesh": 105,
+      "children": 0
+    },
+    {
+      "index": 129,
+      "name": "14220875_1_1_1_1",
+      "mesh": 106,
+      "children": 0
+    },
+    {
+      "index": 130,
+      "name": "组_1_1_1",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 131,
+      "name": "DKBA83822131",
+      "mesh": 107,
+      "children": 0
+    },
+    {
+      "index": 132,
+      "name": "DKBA80947989_4",
+      "mesh": 108,
+      "children": 0
+    },
+    {
+      "index": 133,
+      "name": "DKBA43081427",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 134,
+      "name": "DKBA83822131_1",
+      "mesh": 109,
+      "children": 0
+    },
+    {
+      "index": 135,
+      "name": "DKBA80947989_2",
+      "mesh": 110,
+      "children": 0
+    },
+    {
+      "index": 136,
+      "name": "DKBA43081427_1",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 137,
+      "name": "DKBA83822131_2",
+      "mesh": 111,
+      "children": 0
+    },
+    {
+      "index": 138,
+      "name": "DKBA80947989_1",
+      "mesh": 112,
+      "children": 0
+    },
+    {
+      "index": 139,
+      "name": "DKBA43081427_2",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 140,
+      "name": "DKBA83822131_3",
+      "mesh": 113,
+      "children": 0
+    },
+    {
+      "index": 141,
+      "name": "DKBA80947989",
+      "mesh": 114,
+      "children": 0
+    },
+    {
+      "index": 142,
+      "name": "DKBA43081427_3",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 143,
+      "name": "DKBA83822131_4",
+      "mesh": 115,
+      "children": 0
+    },
+    {
+      "index": 144,
+      "name": "DKBA80947989_3",
+      "mesh": 116,
+      "children": 0
+    },
+    {
+      "index": 145,
+      "name": "DKBA43081427_4",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 146,
+      "name": "DKBA83822131_5",
+      "mesh": 117,
+      "children": 0
+    },
+    {
+      "index": 147,
+      "name": "DKBA80947989_5",
+      "mesh": 118,
+      "children": 0
+    },
+    {
+      "index": 148,
+      "name": "DKBA43081427_5",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 149,
+      "name": "J11_3",
+      "mesh": 119,
+      "children": 0
+    },
+    {
+      "index": 150,
+      "name": "J11_1_1",
+      "mesh": 120,
+      "children": 0
+    },
+    {
+      "index": 151,
+      "name": "J11_2_1",
+      "mesh": 121,
+      "children": 0
+    },
+    {
+      "index": 152,
+      "name": "J618",
+      "mesh": 122,
+      "children": 0
+    },
+    {
+      "index": 153,
+      "name": "21165247_DRAEN",
+      "mesh": 123,
+      "children": 0
+    },
+    {
+      "index": 154,
+      "name": "21165247_DRAEN_1",
+      "mesh": 124,
+      "children": 0
+    },
+    {
+      "index": 155,
+      "name": "21165247_DRAEN_2",
+      "mesh": 125,
+      "children": 0
+    },
+    {
+      "index": 156,
+      "name": "CE88-D16CQ-H_PCB",
+      "mesh": 126,
+      "children": 0
+    },
+    {
+      "index": 157,
+      "name": "CE88-D16CQ-H_PCB_1",
+      "mesh": null,
+      "children": 15
+    },
+    {
+      "index": 158,
+      "name": "SO-3_5M3-5-ZC",
+      "mesh": 127,
+      "children": 0
+    },
+    {
+      "index": 159,
+      "name": "SO-3_5M3-5-ZC_2",
+      "mesh": 128,
+      "children": 0
+    },
+    {
+      "index": 160,
+      "name": "SO-3_5M3-5-ZC_3",
+      "mesh": 129,
+      "children": 0
+    },
+    {
+      "index": 161,
+      "name": "SO-3_5M3-5-ZC_1",
+      "mesh": 130,
+      "children": 0
+    },
+    {
+      "index": 162,
+      "name": "DKBA89600245_2",
+      "mesh": 131,
+      "children": 0
+    },
+    {
+      "index": 163,
+      "name": "DKBA89600245_1_1",
+      "mesh": 132,
+      "children": 0
+    },
+    {
+      "index": 164,
+      "name": "DKBA83346620",
+      "mesh": 133,
+      "children": 0
+    },
+    {
+      "index": 165,
+      "name": "DKBA83346620_1",
+      "mesh": null,
+      "children": 7
+    },
+    {
+      "index": 166,
+      "name": "DKBA89600437_2",
+      "mesh": 134,
+      "children": 0
+    },
+    {
+      "index": 167,
+      "name": "DKBA89600437_1_1",
+      "mesh": 135,
+      "children": 0
+    },
+    {
+      "index": 168,
+      "name": "DKBA89600483_2",
+      "mesh": 136,
+      "children": 0
+    },
+    {
+      "index": 169,
+      "name": "DKBA89600483_1_1",
+      "mesh": 137,
+      "children": 0
+    },
+    {
+      "index": 170,
+      "name": "DKBA89270358_4",
+      "mesh": 138,
+      "children": 0
+    },
+    {
+      "index": 171,
+      "name": "DKBA89270358_1_1",
+      "mesh": 139,
+      "children": 0
+    },
+    {
+      "index": 172,
+      "name": "DKBA89270358_2_1",
+      "mesh": 140,
+      "children": 0
+    },
+    {
+      "index": 173,
+      "name": "DKBA89270358_3_1",
+      "mesh": 141,
+      "children": 0
+    },
+    {
+      "index": 174,
+      "name": "DKBA89270357_4",
+      "mesh": 142,
+      "children": 0
+    },
+    {
+      "index": 175,
+      "name": "DKBA89270357_1_1",
+      "mesh": 143,
+      "children": 0
+    },
+    {
+      "index": 176,
+      "name": "DKBA89270357_2_1",
+      "mesh": 144,
+      "children": 0
+    },
+    {
+      "index": 177,
+      "name": "DKBA89270357_3_1",
+      "mesh": 145,
+      "children": 0
+    },
+    {
+      "index": 178,
+      "name": "DKBA83336798_1",
+      "mesh": 146,
+      "children": 0
+    },
+    {
+      "index": 179,
+      "name": "DKBA80196007_1",
+      "mesh": 147,
+      "children": 0
+    },
+    {
+      "index": 180,
+      "name": "DKBA83336797_1",
+      "mesh": 148,
+      "children": 0
+    },
+    {
+      "index": 181,
+      "name": "DKBA80197700_1",
+      "mesh": 149,
+      "children": 0
+    },
+    {
+      "index": 182,
+      "name": "DKBA88082169_2",
+      "mesh": 150,
+      "children": 0
+    },
+    {
+      "index": 183,
+      "name": "21130CMC_DRAEN",
+      "mesh": null,
+      "children": 18
+    },
+    {
+      "index": 184,
+      "name": "DKBA81815567_1_1",
+      "mesh": 151,
+      "children": 0
+    },
+    {
+      "index": 185,
+      "name": "DKBA81815567",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 186,
+      "name": "DKBA04800019_D16_188",
+      "mesh": 152,
+      "children": 0
+    },
+    {
+      "index": 187,
+      "name": "DKBA61725161",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 188,
+      "name": "GB9074_8-88_M3X8_4",
+      "mesh": 153,
+      "children": 0
+    },
+    {
+      "index": 189,
+      "name": "GB9074_8-88_M3X8_1_1",
+      "mesh": 154,
+      "children": 0
+    },
+    {
+      "index": 190,
+      "name": "GB9074_8-88_M3X8_3_1",
+      "mesh": 155,
+      "children": 0
+    },
+    {
+      "index": 191,
+      "name": "GB9074_8-88_M3X8_2_1",
+      "mesh": 156,
+      "children": 0
+    },
+    {
+      "index": 192,
+      "name": "DKBA89270950_3_1_1",
+      "mesh": 157,
+      "children": 0
+    },
+    {
+      "index": 193,
+      "name": "DKBA89270950_7",
+      "mesh": 158,
+      "children": 0
+    },
+    {
+      "index": 194,
+      "name": "DKBA89270950_3_1",
+      "mesh": 159,
+      "children": 0
+    },
+    {
+      "index": 195,
+      "name": "DKBA89270950_4_1",
+      "mesh": 160,
+      "children": 0
+    },
+    {
+      "index": 196,
+      "name": "DKBA89270950_5_1",
+      "mesh": 161,
+      "children": 0
+    },
+    {
+      "index": 197,
+      "name": "DKBA89270950_6_1",
+      "mesh": 162,
+      "children": 0
+    },
+    {
+      "index": 198,
+      "name": "DKBA89270950_1_1",
+      "mesh": 163,
+      "children": 0
+    },
+    {
+      "index": 199,
+      "name": "DKBA89270950_2_1",
+      "mesh": 164,
+      "children": 0
+    },
+    {
+      "index": 200,
+      "name": "3D_Texture_1_2",
+      "mesh": 165,
+      "children": 0
+    },
+    {
+      "index": 201,
+      "name": "3D_Texture_2_2",
+      "mesh": 166,
+      "children": 0
+    },
+    {
+      "index": 202,
+      "name": "3D_Texture_1_1_1",
+      "mesh": 167,
+      "children": 0
+    },
+    {
+      "index": 203,
+      "name": "3D_Texture_3_1",
+      "mesh": 168,
+      "children": 0
+    },
+    {
+      "index": 204,
+      "name": "3D_Texture_2_1_1",
+      "mesh": 169,
+      "children": 0
+    },
+    {
+      "index": 205,
+      "name": "3D_Texture_1_1_1_1",
+      "mesh": 170,
+      "children": 0
+    },
+    {
+      "index": 206,
+      "name": "3D_Texture_4_1",
+      "mesh": 171,
+      "children": 0
+    },
+    {
+      "index": 207,
+      "name": "optical_ports_12-40GE",
+      "mesh": 172,
+      "children": 0
+    },
+    {
+      "index": 208,
+      "name": "optical_ports_12-40GE_1",
+      "mesh": 173,
+      "children": 0
+    },
+    {
+      "index": 209,
+      "name": "optical_ports_12-40GE_2",
+      "mesh": 174,
+      "children": 0
+    },
+    {
+      "index": 210,
+      "name": "Optical_ports_2_100GE",
+      "mesh": 175,
+      "children": 0
+    },
+    {
+      "index": 211,
+      "name": "3D_Texture_6",
+      "mesh": 176,
+      "children": 0
+    },
+    {
+      "index": 212,
+      "name": "CE88-D16CQ-H_ZP_ASM",
+      "mesh": null,
+      "children": 27
+    },
+    {
+      "index": 213,
+      "name": "D16CQ动画组",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 214,
+      "name": "Sprite_4_1",
+      "mesh": 177,
+      "children": 0
+    },
+    {
+      "index": 215,
+      "name": "D10CQ热点组",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 216,
+      "name": "14220875_2",
+      "mesh": 178,
+      "children": 0
+    },
+    {
+      "index": 217,
+      "name": "14220875_1_1",
+      "mesh": 179,
+      "children": 0
+    },
+    {
+      "index": 218,
+      "name": "组_1",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 219,
+      "name": "14221001",
+      "mesh": 180,
+      "children": 0
+    },
+    {
+      "index": 220,
+      "name": "14221001_2",
+      "mesh": 181,
+      "children": 0
+    },
+    {
+      "index": 221,
+      "name": "14221001_1",
+      "mesh": 182,
+      "children": 0
+    },
+    {
+      "index": 222,
+      "name": "21126518_DRAEN",
+      "mesh": 183,
+      "children": 0
+    },
+    {
+      "index": 223,
+      "name": "CE88-D10CQ-H_PCB_1",
+      "mesh": 184,
+      "children": 0
+    },
+    {
+      "index": 224,
+      "name": "CE88-D10CQ-H_PCB",
+      "mesh": null,
+      "children": 5
+    },
+    {
+      "index": 225,
+      "name": "SO-3_5M3-5_4-ZC_5",
+      "mesh": 185,
+      "children": 0
+    },
+    {
+      "index": 226,
+      "name": "SO-3_5M3-5_4-ZC_2_2",
+      "mesh": 186,
+      "children": 0
+    },
+    {
+      "index": 227,
+      "name": "SO-3_5M3-5_4-ZC_1_2",
+      "mesh": 187,
+      "children": 0
+    },
+    {
+      "index": 228,
+      "name": "SO-3_5M3-5_4-ZC_3_2",
+      "mesh": 188,
+      "children": 0
+    },
+    {
+      "index": 229,
+      "name": "DKBA89600245_4",
+      "mesh": 189,
+      "children": 0
+    },
+    {
+      "index": 230,
+      "name": "DKBA89600245_1_3",
+      "mesh": 190,
+      "children": 0
+    },
+    {
+      "index": 231,
+      "name": "DKBA83346677",
+      "mesh": 191,
+      "children": 0
+    },
+    {
+      "index": 232,
+      "name": "DKBA83346677_1",
+      "mesh": null,
+      "children": 7
+    },
+    {
+      "index": 233,
+      "name": "DKBA89600437_4",
+      "mesh": 192,
+      "children": 0
+    },
+    {
+      "index": 234,
+      "name": "DKBA89600437_1_3",
+      "mesh": 193,
+      "children": 0
+    },
+    {
+      "index": 235,
+      "name": "DKBA89600483_4",
+      "mesh": 194,
+      "children": 0
+    },
+    {
+      "index": 236,
+      "name": "DKBA89600483_1_3",
+      "mesh": 195,
+      "children": 0
+    },
+    {
+      "index": 237,
+      "name": "DKBA89270358_6",
+      "mesh": 196,
+      "children": 0
+    },
+    {
+      "index": 238,
+      "name": "DKBA89270358_1_3",
+      "mesh": 197,
+      "children": 0
+    },
+    {
+      "index": 239,
+      "name": "DKBA89270358_2_3",
+      "mesh": 198,
+      "children": 0
+    },
+    {
+      "index": 240,
+      "name": "DKBA89270358_3_3",
+      "mesh": 199,
+      "children": 0
+    },
+    {
+      "index": 241,
+      "name": "DKBA89270357_6",
+      "mesh": 200,
+      "children": 0
+    },
+    {
+      "index": 242,
+      "name": "DKBA89270357_2_3",
+      "mesh": 201,
+      "children": 0
+    },
+    {
+      "index": 243,
+      "name": "DKBA89270357_1_3",
+      "mesh": 202,
+      "children": 0
+    },
+    {
+      "index": 244,
+      "name": "DKBA89270357_3_3",
+      "mesh": 203,
+      "children": 0
+    },
+    {
+      "index": 245,
+      "name": "DKBA83336798_3",
+      "mesh": 204,
+      "children": 0
+    },
+    {
+      "index": 246,
+      "name": "DKBA80196007_3",
+      "mesh": 205,
+      "children": 0
+    },
+    {
+      "index": 247,
+      "name": "DKBA83336797_3",
+      "mesh": 206,
+      "children": 0
+    },
+    {
+      "index": 248,
+      "name": "DKBA80197700_3",
+      "mesh": 207,
+      "children": 0
+    },
+    {
+      "index": 249,
+      "name": "21130CMC-001_DRAEN",
+      "mesh": null,
+      "children": 17
+    },
+    {
+      "index": 250,
+      "name": "DKBA81815567_1_1_1_1",
+      "mesh": 208,
+      "children": 0
+    },
+    {
+      "index": 251,
+      "name": "DKBA81815567_2",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 252,
+      "name": "DKBA81815567_1_1_1_2",
+      "mesh": 209,
+      "children": 0
+    },
+    {
+      "index": 253,
+      "name": "DKBA81815567_2_1",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 254,
+      "name": "DKBA04800019_D16_188_2_1",
+      "mesh": 210,
+      "children": 0
+    },
+    {
+      "index": 255,
+      "name": "DKBA61725161_2",
+      "mesh": null,
+      "children": 3
+    },
+    {
+      "index": 256,
+      "name": "GB9074_8-88_M3X8_6",
+      "mesh": 211,
+      "children": 0
+    },
+    {
+      "index": 257,
+      "name": "GB9074_8-88_M3X8_2_3",
+      "mesh": 212,
+      "children": 0
+    },
+    {
+      "index": 258,
+      "name": "GB9074_8-88_M3X8_1_3",
+      "mesh": 213,
+      "children": 0
+    },
+    {
+      "index": 259,
+      "name": "GB9074_8-88_M3X8_3_3",
+      "mesh": 214,
+      "children": 0
+    },
+    {
+      "index": 260,
+      "name": "DKBA89270950_9",
+      "mesh": 215,
+      "children": 0
+    },
+    {
+      "index": 261,
+      "name": "DKBA89270950_2_3",
+      "mesh": 216,
+      "children": 0
+    },
+    {
+      "index": 262,
+      "name": "DKBA89270950_1_3",
+      "mesh": 217,
+      "children": 0
+    },
+    {
+      "index": 263,
+      "name": "DKBA89270950_3_3",
+      "mesh": 218,
+      "children": 0
+    },
+    {
+      "index": 264,
+      "name": "DKBA89270950_4_3",
+      "mesh": 219,
+      "children": 0
+    },
+    {
+      "index": 265,
+      "name": "DKBA89270950_5_3",
+      "mesh": 220,
+      "children": 0
+    },
+    {
+      "index": 266,
+      "name": "DKBA89270950_6_3",
+      "mesh": 221,
+      "children": 0
+    },
+    {
+      "index": 267,
+      "name": "3D_Texture_7",
+      "mesh": 222,
+      "children": 0
+    },
+    {
+      "index": 268,
+      "name": "optical_ports_12-40GE_4",
+      "mesh": 223,
+      "children": 0
+    },
+    {
+      "index": 269,
+      "name": "optical_ports_12-40GE_3_1",
+      "mesh": 224,
+      "children": 0
+    },
+    {
+      "index": 270,
+      "name": "optical_ports_12-40GE_2_1",
+      "mesh": 225,
+      "children": 0
+    },
+    {
+      "index": 271,
+      "name": "optical_ports_12-40GE_1_1",
+      "mesh": 226,
+      "children": 0
+    },
+    {
+      "index": 272,
+      "name": "optical_ports_12-40GE_5",
+      "mesh": 227,
+      "children": 0
+    },
+    {
+      "index": 273,
+      "name": "3D_Texture_1_4",
+      "mesh": 228,
+      "children": 0
+    },
+    {
+      "index": 274,
+      "name": "3D_Texture_2_4",
+      "mesh": 229,
+      "children": 0
+    },
+    {
+      "index": 275,
+      "name": "3D_Texture_1_1_3",
+      "mesh": 230,
+      "children": 0
+    },
+    {
+      "index": 276,
+      "name": "3D_Texture_2_1_3",
+      "mesh": 231,
+      "children": 0
+    },
+    {
+      "index": 277,
+      "name": "3D_Texture_3_3",
+      "mesh": 232,
+      "children": 0
+    },
+    {
+      "index": 278,
+      "name": "3D_Texture_1_1_1_3",
+      "mesh": 233,
+      "children": 0
+    },
+    {
+      "index": 279,
+      "name": "3D_Texture_4_3",
+      "mesh": 234,
+      "children": 0
+    },
+    {
+      "index": 280,
+      "name": "CE88-D10CQ-H_ZP_ASM",
+      "mesh": null,
+      "children": 28
+    },
+    {
+      "index": 281,
+      "name": "D10CQ动画组",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 282,
+      "name": "Sprite_3_1",
+      "mesh": 235,
+      "children": 0
+    },
+    {
+      "index": 283,
+      "name": "Sprite_2_1",
+      "mesh": 236,
+      "children": 0
+    },
+    {
+      "index": 284,
+      "name": "D24YS2CQ热点组",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 285,
+      "name": "14220875",
+      "mesh": 237,
+      "children": 0
+    },
+    {
+      "index": 286,
+      "name": "14220875_1",
+      "mesh": 238,
+      "children": 0
+    },
+    {
+      "index": 287,
+      "name": "组",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 288,
+      "name": "J11_4",
+      "mesh": 239,
+      "children": 0
+    },
+    {
+      "index": 289,
+      "name": "J11_2_2",
+      "mesh": 240,
+      "children": 0
+    },
+    {
+      "index": 290,
+      "name": "J11_1_2",
+      "mesh": 241,
+      "children": 0
+    },
+    {
+      "index": 291,
+      "name": "J523",
+      "mesh": 242,
+      "children": 0
+    },
+    {
+      "index": 292,
+      "name": "CE88-D24YS2CQ-H-PCB",
+      "mesh": 243,
+      "children": 0
+    },
+    {
+      "index": 293,
+      "name": "CE88-D24YS2CQ-H",
+      "mesh": null,
+      "children": 5
+    },
+    {
+      "index": 294,
+      "name": "SO-3_5M3-5_4-ZC_4",
+      "mesh": 244,
+      "children": 0
+    },
+    {
+      "index": 295,
+      "name": "SO-3_5M3-5_4-ZC_2_1",
+      "mesh": 245,
+      "children": 0
+    },
+    {
+      "index": 296,
+      "name": "SO-3_5M3-5_4-ZC_1_1",
+      "mesh": 246,
+      "children": 0
+    },
+    {
+      "index": 297,
+      "name": "SO-3_5M3-5_4-ZC_3_1",
+      "mesh": 247,
+      "children": 0
+    },
+    {
+      "index": 298,
+      "name": "DKBA89600245_3",
+      "mesh": 248,
+      "children": 0
+    },
+    {
+      "index": 299,
+      "name": "DKBA89600245_1_2",
+      "mesh": 249,
+      "children": 0
+    },
+    {
+      "index": 300,
+      "name": "DKBA83346698",
+      "mesh": 250,
+      "children": 0
+    },
+    {
+      "index": 301,
+      "name": "DKBA83346698_1",
+      "mesh": null,
+      "children": 7
+    },
+    {
+      "index": 302,
+      "name": "DKBA89600437_3",
+      "mesh": 251,
+      "children": 0
+    },
+    {
+      "index": 303,
+      "name": "DKBA89600437_1_2",
+      "mesh": 252,
+      "children": 0
+    },
+    {
+      "index": 304,
+      "name": "DKBA89600483_3",
+      "mesh": 253,
+      "children": 0
+    },
+    {
+      "index": 305,
+      "name": "DKBA89600483_1_2",
+      "mesh": 254,
+      "children": 0
+    },
+    {
+      "index": 306,
+      "name": "DKBA89270358_5",
+      "mesh": 255,
+      "children": 0
+    },
+    {
+      "index": 307,
+      "name": "DKBA89270358_1_2",
+      "mesh": 256,
+      "children": 0
+    },
+    {
+      "index": 308,
+      "name": "DKBA89270358_2_2",
+      "mesh": 257,
+      "children": 0
+    },
+    {
+      "index": 309,
+      "name": "DKBA89270358_3_2",
+      "mesh": 258,
+      "children": 0
+    },
+    {
+      "index": 310,
+      "name": "DKBA89270357_5",
+      "mesh": 259,
+      "children": 0
+    },
+    {
+      "index": 311,
+      "name": "DKBA89270357_2_2",
+      "mesh": 260,
+      "children": 0
+    },
+    {
+      "index": 312,
+      "name": "DKBA89270357_1_2",
+      "mesh": 261,
+      "children": 0
+    },
+    {
+      "index": 313,
+      "name": "DKBA89270357_3_2",
+      "mesh": 262,
+      "children": 0
+    },
+    {
+      "index": 314,
+      "name": "DKBA83336798_2",
+      "mesh": 263,
+      "children": 0
+    },
+    {
+      "index": 315,
+      "name": "DKBA80196007_2",
+      "mesh": 264,
+      "children": 0
+    },
+    {
+      "index": 316,
+      "name": "DKBA83336797_2",
+      "mesh": 265,
+      "children": 0
+    },
+    {
+      "index": 317,
+      "name": "DKBA80197700_2",
+      "mesh": 266,
+      "children": 0
+    },
+    {
+      "index": 318,
+      "name": "21130CMC-004_DRAEN",
+      "mesh": null,
+      "children": 17
+    },
+    {
+      "index": 319,
+      "name": "DKBA81815567_2_1_1",
+      "mesh": 267,
+      "children": 0
+    },
+    {
+      "index": 320,
+      "name": "DKBA81815567_1",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 321,
+      "name": "DKBA04800019_D16_188_1",
+      "mesh": 268,
+      "children": 0
+    },
+    {
+      "index": 322,
+      "name": "DKBA61725161_1",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 323,
+      "name": "GB9074_8-88_M3X8_5",
+      "mesh": 269,
+      "children": 0
+    },
+    {
+      "index": 324,
+      "name": "GB9074_8-88_M3X8_2_2",
+      "mesh": 270,
+      "children": 0
+    },
+    {
+      "index": 325,
+      "name": "GB9074_8-88_M3X8_1_2",
+      "mesh": 271,
+      "children": 0
+    },
+    {
+      "index": 326,
+      "name": "GB9074_8-88_M3X8_3_2",
+      "mesh": 272,
+      "children": 0
+    },
+    {
+      "index": 327,
+      "name": "DKBA89270950_8",
+      "mesh": 273,
+      "children": 0
+    },
+    {
+      "index": 328,
+      "name": "DKBA89270950_2_2",
+      "mesh": 274,
+      "children": 0
+    },
+    {
+      "index": 329,
+      "name": "DKBA89270950_1_2",
+      "mesh": 275,
+      "children": 0
+    },
+    {
+      "index": 330,
+      "name": "DKBA89270950_3_2",
+      "mesh": 276,
+      "children": 0
+    },
+    {
+      "index": 331,
+      "name": "DKBA89270950_4_2",
+      "mesh": 277,
+      "children": 0
+    },
+    {
+      "index": 332,
+      "name": "DKBA89270950_5_2",
+      "mesh": 278,
+      "children": 0
+    },
+    {
+      "index": 333,
+      "name": "DKBA89270950_6_2",
+      "mesh": 279,
+      "children": 0
+    },
+    {
+      "index": 334,
+      "name": "3D_Texture_6_1",
+      "mesh": 280,
+      "children": 0
+    },
+    {
+      "index": 335,
+      "name": "3D_Texture_2_3",
+      "mesh": 281,
+      "children": 0
+    },
+    {
+      "index": 336,
+      "name": "3D_Texture_1_1_2",
+      "mesh": 282,
+      "children": 0
+    },
+    {
+      "index": 337,
+      "name": "3D_Texture_1_3",
+      "mesh": 283,
+      "children": 0
+    },
+    {
+      "index": 338,
+      "name": "3D_Texture_2_1_2",
+      "mesh": 284,
+      "children": 0
+    },
+    {
+      "index": 339,
+      "name": "3D_Texture_3_2",
+      "mesh": 285,
+      "children": 0
+    },
+    {
+      "index": 340,
+      "name": "3D_Texture_1_1_1_2",
+      "mesh": 286,
+      "children": 0
+    },
+    {
+      "index": 341,
+      "name": "3D_Texture_4_2",
+      "mesh": 287,
+      "children": 0
+    },
+    {
+      "index": 342,
+      "name": "optical_interface_12",
+      "mesh": 288,
+      "children": 0
+    },
+    {
+      "index": 343,
+      "name": "optical_interface_12_1",
+      "mesh": 289,
+      "children": 0
+    },
+    {
+      "index": 344,
+      "name": "optical_ports_12-40GE_3",
+      "mesh": 290,
+      "children": 0
+    },
+    {
+      "index": 345,
+      "name": "CE88-D24YS2CQ-H_ZP_ASM",
+      "mesh": null,
+      "children": 26
+    },
+    {
+      "index": 346,
+      "name": "D24YS2CQ动画组",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 347,
+      "name": "Sprite_1_1",
+      "mesh": 291,
+      "children": 0
+    },
+    {
+      "index": 348,
+      "name": "Sprite_5_1",
+      "mesh": 292,
+      "children": 0
+    },
+    {
+      "index": 349,
+      "name": "D8YS4DQ热点组",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 350,
+      "name": "DKBA89600437",
+      "mesh": 293,
+      "children": 0
+    },
+    {
+      "index": 351,
+      "name": "DKBA89600437_1",
+      "mesh": 294,
+      "children": 0
+    },
+    {
+      "index": 352,
+      "name": "DKBA89600483",
+      "mesh": 295,
+      "children": 0
+    },
+    {
+      "index": 353,
+      "name": "DKBA89600483_1",
+      "mesh": 296,
+      "children": 0
+    },
+    {
+      "index": 354,
+      "name": "DKBA89270358",
+      "mesh": 297,
+      "children": 0
+    },
+    {
+      "index": 355,
+      "name": "DKBA89270358_1",
+      "mesh": 298,
+      "children": 0
+    },
+    {
+      "index": 356,
+      "name": "DKBA89270358_2",
+      "mesh": 299,
+      "children": 0
+    },
+    {
+      "index": 357,
+      "name": "DKBA89270358_3",
+      "mesh": 300,
+      "children": 0
+    },
+    {
+      "index": 358,
+      "name": "DKBA89270357",
+      "mesh": 301,
+      "children": 0
+    },
+    {
+      "index": 359,
+      "name": "DKBA89270357_1",
+      "mesh": 302,
+      "children": 0
+    },
+    {
+      "index": 360,
+      "name": "DKBA89270357_2",
+      "mesh": 303,
+      "children": 0
+    },
+    {
+      "index": 361,
+      "name": "DKBA89270357_3",
+      "mesh": 304,
+      "children": 0
+    },
+    {
+      "index": 362,
+      "name": "DKBA83336798",
+      "mesh": 305,
+      "children": 0
+    },
+    {
+      "index": 363,
+      "name": "DKBA80196007",
+      "mesh": 306,
+      "children": 0
+    },
+    {
+      "index": 364,
+      "name": "DKBA83336797",
+      "mesh": 307,
+      "children": 0
+    },
+    {
+      "index": 365,
+      "name": "DKBA80197700",
+      "mesh": 308,
+      "children": 0
+    },
+    {
+      "index": 366,
+      "name": "21130CMC-002_DRAEN",
+      "mesh": null,
+      "children": 16
+    },
+    {
+      "index": 367,
+      "name": "14220875_2_1",
+      "mesh": 309,
+      "children": 0
+    },
+    {
+      "index": 368,
+      "name": "14220875_1_1_1",
+      "mesh": 310,
+      "children": 0
+    },
+    {
+      "index": 369,
+      "name": "组_1_1",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 370,
+      "name": "J11",
+      "mesh": 311,
+      "children": 0
+    },
+    {
+      "index": 371,
+      "name": "J11_1",
+      "mesh": 312,
+      "children": 0
+    },
+    {
+      "index": 372,
+      "name": "J11_2",
+      "mesh": 313,
+      "children": 0
+    },
+    {
+      "index": 373,
+      "name": "J622",
+      "mesh": 314,
+      "children": 0
+    },
+    {
+      "index": 374,
+      "name": "CE88-D8YS4DQ-H-PCB",
+      "mesh": 315,
+      "children": 0
+    },
+    {
+      "index": 375,
+      "name": "CE88-D8YS4DQ-H",
+      "mesh": null,
+      "children": 6
+    },
+    {
+      "index": 376,
+      "name": "DKBA83346647_1",
+      "mesh": null,
+      "children": 0
+    },
+    {
+      "index": 377,
+      "name": "DKBA89600245",
+      "mesh": 316,
+      "children": 0
+    },
+    {
+      "index": 378,
+      "name": "DKBA89600245_1",
+      "mesh": 317,
+      "children": 0
+    },
+    {
+      "index": 379,
+      "name": "SO-3_5M3-5_4-ZC",
+      "mesh": 318,
+      "children": 0
+    },
+    {
+      "index": 380,
+      "name": "SO-3_5M3-5_4-ZC_1",
+      "mesh": 319,
+      "children": 0
+    },
+    {
+      "index": 381,
+      "name": "SO-3_5M3-5_4-ZC_2",
+      "mesh": 320,
+      "children": 0
+    },
+    {
+      "index": 382,
+      "name": "SO-3_5M3-5_4-ZC_3",
+      "mesh": 321,
+      "children": 0
+    },
+    {
+      "index": 383,
+      "name": "DKBA83346647_1_1",
+      "mesh": 322,
+      "children": 0
+    },
+    {
+      "index": 384,
+      "name": "DKBA83346647",
+      "mesh": null,
+      "children": 7
+    },
+    {
+      "index": 385,
+      "name": "DKBA88082169_1",
+      "mesh": 323,
+      "children": 0
+    },
+    {
+      "index": 386,
+      "name": "DKBA88082170",
+      "mesh": 324,
+      "children": 0
+    },
+    {
+      "index": 387,
+      "name": "21130CMC-002_DRAEN_1",
+      "mesh": null,
+      "children": 4
+    },
+    {
+      "index": 388,
+      "name": "GB9074_8-88_M3X8",
+      "mesh": 325,
+      "children": 0
+    },
+    {
+      "index": 389,
+      "name": "GB9074_8-88_M3X8_1",
+      "mesh": 326,
+      "children": 0
+    },
+    {
+      "index": 390,
+      "name": "GB9074_8-88_M3X8_2",
+      "mesh": 327,
+      "children": 0
+    },
+    {
+      "index": 391,
+      "name": "GB9074_8-88_M3X8_3",
+      "mesh": 328,
+      "children": 0
+    },
+    {
+      "index": 392,
+      "name": "DKBA04800019_D16_188_2",
+      "mesh": 329,
+      "children": 0
+    },
+    {
+      "index": 393,
+      "name": "DKBA81815567_1_1_1",
+      "mesh": 330,
+      "children": 0
+    },
+    {
+      "index": 394,
+      "name": "DKBA89270950",
+      "mesh": 331,
+      "children": 0
+    },
+    {
+      "index": 395,
+      "name": "DKBA89270950_3",
+      "mesh": 332,
+      "children": 0
+    },
+    {
+      "index": 396,
+      "name": "DKBA89270950_4",
+      "mesh": 333,
+      "children": 0
+    },
+    {
+      "index": 397,
+      "name": "DKBA89270950_5",
+      "mesh": 334,
+      "children": 0
+    },
+    {
+      "index": 398,
+      "name": "DKBA89270950_6",
+      "mesh": 335,
+      "children": 0
+    },
+    {
+      "index": 399,
+      "name": "DKBA89270950_1",
+      "mesh": 336,
+      "children": 0
+    },
+    {
+      "index": 400,
+      "name": "DKBA89270950_2",
+      "mesh": 337,
+      "children": 0
+    },
+    {
+      "index": 401,
+      "name": "3D_Texture_2",
+      "mesh": 338,
+      "children": 0
+    },
+    {
+      "index": 402,
+      "name": "3D_Texture_1",
+      "mesh": 339,
+      "children": 0
+    },
+    {
+      "index": 403,
+      "name": "3D_Texture_3",
+      "mesh": 340,
+      "children": 0
+    },
+    {
+      "index": 404,
+      "name": "3D_Texture_2_1",
+      "mesh": 341,
+      "children": 0
+    },
+    {
+      "index": 405,
+      "name": "3D_Texture_1_1",
+      "mesh": 342,
+      "children": 0
+    },
+    {
+      "index": 406,
+      "name": "3D_Texture_4",
+      "mesh": 343,
+      "children": 0
+    },
+    {
+      "index": 407,
+      "name": "optical_interface_1_100GE_3",
+      "mesh": 344,
+      "children": 0
+    },
+    {
+      "index": 408,
+      "name": "optical_interface_1_100GE_2",
+      "mesh": 345,
+      "children": 0
+    },
+    {
+      "index": 409,
+      "name": "optical_interface_1_100GE_1",
+      "mesh": 346,
+      "children": 0
+    },
+    {
+      "index": 410,
+      "name": "optical_interface_1_100GE",
+      "mesh": 347,
+      "children": 0
+    },
+    {
+      "index": 411,
+      "name": "optical_interface_4_1",
+      "mesh": 348,
+      "children": 0
+    },
+    {
+      "index": 412,
+      "name": "optical_interface_4",
+      "mesh": 349,
+      "children": 0
+    },
+    {
+      "index": 413,
+      "name": "3D_Texture_5",
+      "mesh": 350,
+      "children": 0
+    },
+    {
+      "index": 414,
+      "name": "3D_Texture",
+      "mesh": 351,
+      "children": 0
+    },
+    {
+      "index": 415,
+      "name": "CE88-D8YS4DQ-H_ZP_ASM",
+      "mesh": null,
+      "children": 30
+    },
+    {
+      "index": 416,
+      "name": "D8YS4DQ动画组",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 417,
+      "name": "Sprite_2_1_1",
+      "mesh": 352,
+      "children": 0
+    },
+    {
+      "index": 418,
+      "name": "Sprite_1_1_1",
+      "mesh": 353,
+      "children": 0
+    },
+    {
+      "index": 419,
+      "name": "Sprite_7",
+      "mesh": 354,
+      "children": 0
+    },
+    {
+      "index": 420,
+      "name": "Sprite_3_1_1",
+      "mesh": 355,
+      "children": 0
+    },
+    {
+      "index": 421,
+      "name": "Sprite_4_1_1",
+      "mesh": 356,
+      "children": 0
+    },
+    {
+      "index": 422,
+      "name": "Sprite_5_1_1",
+      "mesh": 357,
+      "children": 0
+    },
+    {
+      "index": 423,
+      "name": "Sprite_6_1",
+      "mesh": 358,
+      "children": 0
+    },
+    {
+      "index": 424,
+      "name": "整机热点组",
+      "mesh": null,
+      "children": 7
+    },
+    {
+      "index": 425,
+      "name": "14191794_3D_1_1",
+      "mesh": 359,
+      "children": 0
+    },
+    {
+      "index": 426,
+      "name": "14191794_3D_2_1_1",
+      "mesh": 360,
+      "children": 0
+    },
+    {
+      "index": 427,
+      "name": "组_2_1_1",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 428,
+      "name": "GB819-85_M3X6_3_2_1_1",
+      "mesh": 361,
+      "children": 0
+    },
+    {
+      "index": 429,
+      "name": "GB819-85_M3X6_1_2_2_1_1",
+      "mesh": 362,
+      "children": 0
+    },
+    {
+      "index": 430,
+      "name": "GB819-85_M3X6_2_3_2_1_1",
+      "mesh": 363,
+      "children": 0
+    },
+    {
+      "index": 431,
+      "name": "DKBA80183237_2_2_1_1",
+      "mesh": 364,
+      "children": 0
+    },
+    {
+      "index": 432,
+      "name": "GB819-85_M2_5X4_2_2_1_1",
+      "mesh": 365,
+      "children": 0
+    },
+    {
+      "index": 433,
+      "name": "GB819-85_M2_5X4_1_1_2_1_1",
+      "mesh": 366,
+      "children": 0
+    },
+    {
+      "index": 434,
+      "name": "DKBA80289776_2_1_1",
+      "mesh": 367,
+      "children": 0
+    },
+    {
+      "index": 435,
+      "name": "DKBA61074369_2_1_1",
+      "mesh": 368,
+      "children": 0
+    },
+    {
+      "index": 436,
+      "name": "DKBA68706066_1_2_1_1",
+      "mesh": null,
+      "children": 8
+    },
+    {
+      "index": 437,
+      "name": "DKBA81071264_1_2_1_1",
+      "mesh": 369,
+      "children": 0
+    },
+    {
+      "index": 438,
+      "name": "DKBA80838848_1_2_1_1",
+      "mesh": 370,
+      "children": 0
+    },
+    {
+      "index": 439,
+      "name": "DKBA80837480_2_1_1",
+      "mesh": 371,
+      "children": 0
+    },
+    {
+      "index": 440,
+      "name": "DKBA80837480_1_4_2_1_1",
+      "mesh": 372,
+      "children": 0
+    },
+    {
+      "index": 441,
+      "name": "DKBA80837480_2_1_2_1_1",
+      "mesh": 373,
+      "children": 0
+    },
+    {
+      "index": 442,
+      "name": "DKBA80837480_3_2_2_1_1",
+      "mesh": 374,
+      "children": 0
+    },
+    {
+      "index": 443,
+      "name": "DKBA80837480_4_1_2_1_1",
+      "mesh": 375,
+      "children": 0
+    },
+    {
+      "index": 444,
+      "name": "DKBA80837480_5_2_2_1_1",
+      "mesh": 376,
+      "children": 0
+    },
+    {
+      "index": 445,
+      "name": "DKBA80837480_6_1_2_1_1",
+      "mesh": 377,
+      "children": 0
+    },
+    {
+      "index": 446,
+      "name": "DKBA80837480_7_1_2_1_1",
+      "mesh": 378,
+      "children": 0
+    },
+    {
+      "index": 447,
+      "name": "GB819-85_M2X4_4_1_1",
+      "mesh": 379,
+      "children": 0
+    },
+    {
+      "index": 448,
+      "name": "GB819-85_M2X4_1_2_1_1",
+      "mesh": 380,
+      "children": 0
+    },
+    {
+      "index": 449,
+      "name": "GB819-85_M2X4_2_2_1_1",
+      "mesh": 381,
+      "children": 0
+    },
+    {
+      "index": 450,
+      "name": "DKBA68706200_1_2_1_1",
+      "mesh": null,
+      "children": 13
+    },
+    {
+      "index": 451,
+      "name": "DKBA04801006-A-3_2X2_1_1_11_2_1_1",
+      "mesh": 382,
+      "children": 0
+    },
+    {
+      "index": 452,
+      "name": "DKBA04801006-A-3_2X2_1_1_3_2_1_1",
+      "mesh": 383,
+      "children": 0
+    },
+    {
+      "index": 453,
+      "name": "DKBA04801456_V02_76_5X76_7X3_2_1_2_1_1",
+      "mesh": 384,
+      "children": 0
+    },
+    {
+      "index": 454,
+      "name": "DKBA80838898_1_2_1_1",
+      "mesh": 385,
+      "children": 0
+    },
+    {
+      "index": 455,
+      "name": "DKBA82996326_5_2_1_1",
+      "mesh": 386,
+      "children": 0
+    },
+    {
+      "index": 456,
+      "name": "DKBA61082772_2_2_1_1",
+      "mesh": null,
+      "children": 5
+    },
+    {
+      "index": 457,
+      "name": "DKBA04800052_2X70X70_2_1_1",
+      "mesh": 387,
+      "children": 0
+    },
+    {
+      "index": 458,
+      "name": "DKBA80876805_4_2_1_1",
+      "mesh": 388,
+      "children": 0
+    },
+    {
+      "index": 459,
+      "name": "DKBA04800019_D16_65_2_2_1_1",
+      "mesh": 389,
+      "children": 0
+    },
+    {
+      "index": 460,
+      "name": "DKBA64254829_1_2_1_1",
+      "mesh": null,
+      "children": 3
+    },
+    {
+      "index": 461,
+      "name": "GB819-85_M3X6_4_2_1_1",
+      "mesh": 390,
+      "children": 0
+    },
+    {
+      "index": 462,
+      "name": "DKBA04801712_3X6_1_12_2_1_1",
+      "mesh": 391,
+      "children": 0
+    },
+    {
+      "index": 463,
+      "name": "DKBA04801712_3X6_1_16_2_1_1",
+      "mesh": 392,
+      "children": 0
+    },
+    {
+      "index": 464,
+      "name": "DKBA04800020_H13_61_29_1_2_1_1",
+      "mesh": 393,
+      "children": 0
+    },
+    {
+      "index": 465,
+      "name": "DKBA04801712_3X6_2_6_2_1_1",
+      "mesh": 394,
+      "children": 0
+    },
+    {
+      "index": 466,
+      "name": "DKBA04801712_3X6_3_6_2_1_1",
+      "mesh": 395,
+      "children": 0
+    },
+    {
+      "index": 467,
+      "name": "DKBA04801006-A-3_2X2_1_1_5_2_1_1",
+      "mesh": 396,
+      "children": 0
+    },
+    {
+      "index": 468,
+      "name": "DKBA04801006-A-3_2X2_1_1_13_2_1_1",
+      "mesh": 397,
+      "children": 0
+    },
+    {
+      "index": 469,
+      "name": "21032635_DRAEN_2_2_1_1",
+      "mesh": null,
+      "children": 12
+    },
+    {
+      "index": 470,
+      "name": "14100369_body1_1_2_1",
+      "mesh": 398,
+      "children": 0
+    },
+    {
+      "index": 471,
+      "name": "14100369_body11_1_2_1",
+      "mesh": 399,
+      "children": 0
+    },
+    {
+      "index": 472,
+      "name": "空白_2_1_1",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 473,
+      "name": "14100369_2_1_1",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 474,
+      "name": "14100369_body1_1_1",
+      "mesh": 400,
+      "children": 0
+    },
+    {
+      "index": 475,
+      "name": "14100369_body11_1_1",
+      "mesh": 401,
+      "children": 0
+    },
+    {
+      "index": 476,
+      "name": "空白_1_2_1",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 477,
+      "name": "15020344_2_1_1",
+      "mesh": 402,
+      "children": 0
+    },
+    {
+      "index": 478,
+      "name": "GPRFCBA_1_1",
+      "mesh": 403,
+      "children": 0
+    },
+    {
+      "index": 479,
+      "name": "GPRFCBA_1_2_1_1",
+      "mesh": null,
+      "children": 4
+    },
+    {
+      "index": 480,
+      "name": "DKBA82054829_2_2_1_1",
+      "mesh": 404,
+      "children": 0
+    },
+    {
+      "index": 481,
+      "name": "GB9074_8-88_M3X8_1_2_2_1_1",
+      "mesh": 405,
+      "children": 0
+    },
+    {
+      "index": 482,
+      "name": "GB9074_8-88_M3X8_1_15_2_1_1",
+      "mesh": 406,
+      "children": 0
+    },
+    {
+      "index": 483,
+      "name": "GB819-85_M3X6_5_2_1_1",
+      "mesh": 407,
+      "children": 0
+    },
+    {
+      "index": 484,
+      "name": "GB819-85_M3X6_1_5_2_1_1",
+      "mesh": 408,
+      "children": 0
+    },
+    {
+      "index": 485,
+      "name": "3D_Texture_16_1_1",
+      "mesh": 409,
+      "children": 0
+    },
+    {
+      "index": 486,
+      "name": "21032635_DRAEN_ZZ_2_2_1_1",
+      "mesh": null,
+      "children": 9
+    },
+    {
+      "index": 487,
+      "name": "风扇动画组_1",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 488,
+      "name": "14191794_3D_1_2",
+      "mesh": 410,
+      "children": 0
+    },
+    {
+      "index": 489,
+      "name": "14191794_3D_2_1_2",
+      "mesh": 411,
+      "children": 0
+    },
+    {
+      "index": 490,
+      "name": "组_2_1_2",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 491,
+      "name": "GB819-85_M3X6_3_2_1_2",
+      "mesh": 412,
+      "children": 0
+    },
+    {
+      "index": 492,
+      "name": "GB819-85_M3X6_1_2_2_1_2",
+      "mesh": 413,
+      "children": 0
+    },
+    {
+      "index": 493,
+      "name": "GB819-85_M3X6_2_3_2_1_2",
+      "mesh": 414,
+      "children": 0
+    },
+    {
+      "index": 494,
+      "name": "DKBA80183237_2_2_1_2",
+      "mesh": 415,
+      "children": 0
+    },
+    {
+      "index": 495,
+      "name": "GB819-85_M2_5X4_2_2_1_2",
+      "mesh": 416,
+      "children": 0
+    },
+    {
+      "index": 496,
+      "name": "GB819-85_M2_5X4_1_1_2_1_2",
+      "mesh": 417,
+      "children": 0
+    },
+    {
+      "index": 497,
+      "name": "DKBA80289776_2_1_2",
+      "mesh": 418,
+      "children": 0
+    },
+    {
+      "index": 498,
+      "name": "DKBA61074369_2_1_2",
+      "mesh": 419,
+      "children": 0
+    },
+    {
+      "index": 499,
+      "name": "DKBA68706066_1_2_1_2",
+      "mesh": null,
+      "children": 8
+    },
+    {
+      "index": 500,
+      "name": "GB819-85_M2X4_4_1_2",
+      "mesh": 420,
+      "children": 0
+    },
+    {
+      "index": 501,
+      "name": "GB819-85_M2X4_1_2_1_2",
+      "mesh": 421,
+      "children": 0
+    },
+    {
+      "index": 502,
+      "name": "GB819-85_M2X4_2_2_1_2",
+      "mesh": 422,
+      "children": 0
+    },
+    {
+      "index": 503,
+      "name": "DKBA81071264_1_2_1_2",
+      "mesh": 423,
+      "children": 0
+    },
+    {
+      "index": 504,
+      "name": "DKBA80838848_1_2_1_2",
+      "mesh": 424,
+      "children": 0
+    },
+    {
+      "index": 505,
+      "name": "DKBA80837480_2_1_2",
+      "mesh": 425,
+      "children": 0
+    },
+    {
+      "index": 506,
+      "name": "DKBA80837480_1_4_2_1_2",
+      "mesh": 426,
+      "children": 0
+    },
+    {
+      "index": 507,
+      "name": "DKBA80837480_2_1_2_1_2",
+      "mesh": 427,
+      "children": 0
+    },
+    {
+      "index": 508,
+      "name": "DKBA80837480_3_2_2_1_2",
+      "mesh": 428,
+      "children": 0
+    },
+    {
+      "index": 509,
+      "name": "DKBA80837480_4_1_2_1_2",
+      "mesh": 429,
+      "children": 0
+    },
+    {
+      "index": 510,
+      "name": "DKBA80837480_5_2_2_1_2",
+      "mesh": 430,
+      "children": 0
+    },
+    {
+      "index": 511,
+      "name": "DKBA80837480_6_1_2_1_2",
+      "mesh": 431,
+      "children": 0
+    },
+    {
+      "index": 512,
+      "name": "DKBA80837480_7_1_2_1_2",
+      "mesh": 432,
+      "children": 0
+    },
+    {
+      "index": 513,
+      "name": "DKBA68706200_1_2_1_2",
+      "mesh": null,
+      "children": 13
+    },
+    {
+      "index": 514,
+      "name": "DKBA04801006-A-3_2X2_1_1_11_2_1_2",
+      "mesh": 433,
+      "children": 0
+    },
+    {
+      "index": 515,
+      "name": "DKBA04801006-A-3_2X2_1_1_3_2_1_2",
+      "mesh": 434,
+      "children": 0
+    },
+    {
+      "index": 516,
+      "name": "DKBA04801456_V02_76_5X76_7X3_2_1_2_1_2",
+      "mesh": 435,
+      "children": 0
+    },
+    {
+      "index": 517,
+      "name": "DKBA80838898_1_2_1_2",
+      "mesh": 436,
+      "children": 0
+    },
+    {
+      "index": 518,
+      "name": "DKBA82996326_5_2_1_2",
+      "mesh": 437,
+      "children": 0
+    },
+    {
+      "index": 519,
+      "name": "DKBA61082772_2_2_1_2",
+      "mesh": null,
+      "children": 5
+    },
+    {
+      "index": 520,
+      "name": "DKBA04800052_2X70X70_2_1_2",
+      "mesh": 438,
+      "children": 0
+    },
+    {
+      "index": 521,
+      "name": "DKBA80876805_4_2_1_2",
+      "mesh": 439,
+      "children": 0
+    },
+    {
+      "index": 522,
+      "name": "DKBA04800019_D16_65_2_2_1_2",
+      "mesh": 440,
+      "children": 0
+    },
+    {
+      "index": 523,
+      "name": "DKBA64254829_1_2_1_2",
+      "mesh": null,
+      "children": 3
+    },
+    {
+      "index": 524,
+      "name": "GB819-85_M3X6_4_2_1_2",
+      "mesh": 441,
+      "children": 0
+    },
+    {
+      "index": 525,
+      "name": "DKBA04801712_3X6_1_12_2_1_2",
+      "mesh": 442,
+      "children": 0
+    },
+    {
+      "index": 526,
+      "name": "DKBA04801712_3X6_1_16_2_1_2",
+      "mesh": 443,
+      "children": 0
+    },
+    {
+      "index": 527,
+      "name": "DKBA04801712_3X6_2_6_2_1_2",
+      "mesh": 444,
+      "children": 0
+    },
+    {
+      "index": 528,
+      "name": "DKBA04801712_3X6_3_6_2_1_2",
+      "mesh": 445,
+      "children": 0
+    },
+    {
+      "index": 529,
+      "name": "DKBA04801006-A-3_2X2_1_1_5_2_1_2",
+      "mesh": 446,
+      "children": 0
+    },
+    {
+      "index": 530,
+      "name": "DKBA04801006-A-3_2X2_1_1_13_2_1_2",
+      "mesh": 447,
+      "children": 0
+    },
+    {
+      "index": 531,
+      "name": "DKBA04800020_H13_61_29_1_2_1_2",
+      "mesh": 448,
+      "children": 0
+    },
+    {
+      "index": 532,
+      "name": "21032635_DRAEN_2_2_1_2",
+      "mesh": null,
+      "children": 12
+    },
+    {
+      "index": 533,
+      "name": "14100369_body1_1_2_2",
+      "mesh": 449,
+      "children": 0
+    },
+    {
+      "index": 534,
+      "name": "14100369_body11_1_2_2",
+      "mesh": 450,
+      "children": 0
+    },
+    {
+      "index": 535,
+      "name": "空白_2_1_2",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 536,
+      "name": "14100369_2_1_2",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 537,
+      "name": "14100369_body1_1_3",
+      "mesh": 451,
+      "children": 0
+    },
+    {
+      "index": 538,
+      "name": "14100369_body11_1_3",
+      "mesh": 452,
+      "children": 0
+    },
+    {
+      "index": 539,
+      "name": "空白_1_2_2",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 540,
+      "name": "15020344_2_1_2",
+      "mesh": 453,
+      "children": 0
+    },
+    {
+      "index": 541,
+      "name": "GPRFCBA_1_2",
+      "mesh": 454,
+      "children": 0
+    },
+    {
+      "index": 542,
+      "name": "GPRFCBA_1_2_1_2",
+      "mesh": null,
+      "children": 4
+    },
+    {
+      "index": 543,
+      "name": "GB9074_8-88_M3X8_1_2_2_1_2",
+      "mesh": 455,
+      "children": 0
+    },
+    {
+      "index": 544,
+      "name": "GB9074_8-88_M3X8_1_15_2_1_2",
+      "mesh": 456,
+      "children": 0
+    },
+    {
+      "index": 545,
+      "name": "GB819-85_M3X6_5_2_1_2",
+      "mesh": 457,
+      "children": 0
+    },
+    {
+      "index": 546,
+      "name": "GB819-85_M3X6_1_5_2_1_2",
+      "mesh": 458,
+      "children": 0
+    },
+    {
+      "index": 547,
+      "name": "DKBA82054829_2_2_1_2",
+      "mesh": 459,
+      "children": 0
+    },
+    {
+      "index": 548,
+      "name": "3D_Texture_16_1_2",
+      "mesh": 460,
+      "children": 0
+    },
+    {
+      "index": 549,
+      "name": "21032635_DRAEN_ZZ_2_2_1_2",
+      "mesh": null,
+      "children": 9
+    },
+    {
+      "index": 550,
+      "name": "风扇动画组_2",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 551,
+      "name": "空白_3_1",
+      "mesh": 461,
+      "children": 0
+    },
+    {
+      "index": 552,
+      "name": "14192271_ZH_body25(1)_1",
+      "mesh": 462,
+      "children": 0
+    },
+    {
+      "index": 553,
+      "name": "14192271_ZH_1",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 554,
+      "name": "DKBA81293233_1_1",
+      "mesh": 463,
+      "children": 0
+    },
+    {
+      "index": 555,
+      "name": "圆柱体_1",
+      "mesh": 464,
+      "children": 0
+    },
+    {
+      "index": 556,
+      "name": "球体_1",
+      "mesh": 465,
+      "children": 0
+    },
+    {
+      "index": 557,
+      "name": "DKBA86131123_ASM_1",
+      "mesh": 466,
+      "children": 0
+    },
+    {
+      "index": 558,
+      "name": "DKBA80272121_body1_1",
+      "mesh": 467,
+      "children": 0
+    },
+    {
+      "index": 559,
+      "name": "平面_3_1",
+      "mesh": 468,
+      "children": 0
+    },
+    {
+      "index": 560,
+      "name": "DKBA81252230_1",
+      "mesh": 469,
+      "children": 0
+    },
+    {
+      "index": 561,
+      "name": "DKBA04801006-A-3_2X2_1_1_1",
+      "mesh": 470,
+      "children": 0
+    },
+    {
+      "index": 562,
+      "name": "SO-3_5M3-4-ZC_2",
+      "mesh": 471,
+      "children": 0
+    },
+    {
+      "index": 563,
+      "name": "SO-3_5M3-4-ZC_1_1",
+      "mesh": 472,
+      "children": 0
+    },
+    {
+      "index": 564,
+      "name": "DKBA04800020_H13_23_29_2",
+      "mesh": 473,
+      "children": 0
+    },
+    {
+      "index": 565,
+      "name": "GB846-85_ST2_9X6_5F_3",
+      "mesh": 474,
+      "children": 0
+    },
+    {
+      "index": 566,
+      "name": "GB846-85_ST2_9X6_5F_1_1",
+      "mesh": 475,
+      "children": 0
+    },
+    {
+      "index": 567,
+      "name": "GB846-85_ST2_9X6_5F_2_1",
+      "mesh": 476,
+      "children": 0
+    },
+    {
+      "index": 568,
+      "name": "DKBA04801006-A-3_2X2_1_2",
+      "mesh": 477,
+      "children": 0
+    },
+    {
+      "index": 569,
+      "name": "DKBA04800020_H13_51_79_1",
+      "mesh": 478,
+      "children": 0
+    },
+    {
+      "index": 570,
+      "name": "DKBA78409650_1",
+      "mesh": 479,
+      "children": 0
+    },
+    {
+      "index": 571,
+      "name": "DKBA04800020_H13_23_29_1_1",
+      "mesh": 480,
+      "children": 0
+    },
+    {
+      "index": 572,
+      "name": "DKBA82102327_1_1_1",
+      "mesh": 481,
+      "children": 0
+    },
+    {
+      "index": 573,
+      "name": "B32030122_1",
+      "mesh": 482,
+      "children": 0
+    },
+    {
+      "index": 574,
+      "name": "DKBA80549788_3",
+      "mesh": 483,
+      "children": 0
+    },
+    {
+      "index": 575,
+      "name": "DKBA80549788_1_1",
+      "mesh": 484,
+      "children": 0
+    },
+    {
+      "index": 576,
+      "name": "DKBA80549788_2_1",
+      "mesh": 485,
+      "children": 0
+    },
+    {
+      "index": 577,
+      "name": "DKBA83128726_1",
+      "mesh": 486,
+      "children": 0
+    },
+    {
+      "index": 578,
+      "name": "DKBA82102327_4",
+      "mesh": 487,
+      "children": 0
+    },
+    {
+      "index": 579,
+      "name": "DKBA82102327_1_2",
+      "mesh": 488,
+      "children": 0
+    },
+    {
+      "index": 580,
+      "name": "DKBA82102327_2_1",
+      "mesh": 489,
+      "children": 0
+    },
+    {
+      "index": 581,
+      "name": "DKBA82102327_3_1",
+      "mesh": 490,
+      "children": 0
+    },
+    {
+      "index": 582,
+      "name": "GB819-85_M2_5X8_1",
+      "mesh": 491,
+      "children": 0
+    },
+    {
+      "index": 583,
+      "name": "GB9074_4-88_M3X10_2",
+      "mesh": 492,
+      "children": 0
+    },
+    {
+      "index": 584,
+      "name": "GB9074_4-88_M3X10_1_1",
+      "mesh": 493,
+      "children": 0
+    },
+    {
+      "index": 585,
+      "name": "DKBA80902381_1",
+      "mesh": 494,
+      "children": 0
+    },
+    {
+      "index": 586,
+      "name": "DKBA80895318_1",
+      "mesh": 495,
+      "children": 0
+    },
+    {
+      "index": 587,
+      "name": "DKBA04800086_5X30X75_1",
+      "mesh": 496,
+      "children": 0
+    },
+    {
+      "index": 588,
+      "name": "POE600W_90-PCB_1",
+      "mesh": 497,
+      "children": 0
+    },
+    {
+      "index": 589,
+      "name": "DKBA80971880_1",
+      "mesh": 498,
+      "children": 0
+    },
+    {
+      "index": 590,
+      "name": "15020166-001_1",
+      "mesh": 499,
+      "children": 0
+    },
+    {
+      "index": 591,
+      "name": "DKBA80452729_3",
+      "mesh": 500,
+      "children": 0
+    },
+    {
+      "index": 592,
+      "name": "DKBA80452729_1_1",
+      "mesh": 501,
+      "children": 0
+    },
+    {
+      "index": 593,
+      "name": "DKBA80452729_2_1",
+      "mesh": 502,
+      "children": 0
+    },
+    {
+      "index": 594,
+      "name": "DKBA80367148_1",
+      "mesh": 503,
+      "children": 0
+    },
+    {
+      "index": 595,
+      "name": "DKBA83136226_1",
+      "mesh": 504,
+      "children": 0
+    },
+    {
+      "index": 596,
+      "name": "3D_Texture_5_1_2",
+      "mesh": 505,
+      "children": 0
+    },
+    {
+      "index": 597,
+      "name": "3D_Texture_10_1",
+      "mesh": 506,
+      "children": 0
+    },
+    {
+      "index": 598,
+      "name": "交流电源接口_1",
+      "mesh": 507,
+      "children": 0
+    },
+    {
+      "index": 599,
+      "name": "电源二",
+      "mesh": null,
+      "children": 46
+    },
+    {
+      "index": 600,
+      "name": "电源",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 601,
+      "name": "DKBA81778397_1",
+      "mesh": 508,
+      "children": 0
+    },
+    {
+      "index": 602,
+      "name": "假面板",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 603,
+      "name": "DKBA81147836_ASM",
+      "mesh": null,
+      "children": 0
+    },
+    {
+      "index": 604,
+      "name": "DKBA81296702",
+      "mesh": 509,
+      "children": 0
+    },
+    {
+      "index": 605,
+      "name": "DKBA81296702_1",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 606,
+      "name": "DKBA62040651",
+      "mesh": null,
+      "children": 0
+    },
+    {
+      "index": 607,
+      "name": "DKBA83108220_1",
+      "mesh": 510,
+      "children": 0
+    },
+    {
+      "index": 608,
+      "name": "DKBA83108220",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 609,
+      "name": "DKBA83108220_2_2",
+      "mesh": 511,
+      "children": 0
+    },
+    {
+      "index": 610,
+      "name": "DKBA83108220_1_1",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 611,
+      "name": "DKBA83108220_2_1",
+      "mesh": 512,
+      "children": 0
+    },
+    {
+      "index": 612,
+      "name": "DKBA83108220_2",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 613,
+      "name": "DKBA64258378",
+      "mesh": 513,
+      "children": 0
+    },
+    {
+      "index": 614,
+      "name": "DKBA61720052",
+      "mesh": 514,
+      "children": 0
+    },
+    {
+      "index": 615,
+      "name": "DKBA81076681",
+      "mesh": 515,
+      "children": 0
+    },
+    {
+      "index": 616,
+      "name": "DKBA81204798",
+      "mesh": 516,
+      "children": 0
+    },
+    {
+      "index": 617,
+      "name": "DKBA81204608",
+      "mesh": 517,
+      "children": 0
+    },
+    {
+      "index": 618,
+      "name": "DKBA64291358",
+      "mesh": null,
+      "children": 5
+    },
+    {
+      "index": 619,
+      "name": "DKBA04800019_D13_65_1_1",
+      "mesh": 518,
+      "children": 0
+    },
+    {
+      "index": 620,
+      "name": "DKBA04800019_D13_65_2",
+      "mesh": 519,
+      "children": 0
+    },
+    {
+      "index": 621,
+      "name": "DKBA04800019_D13_65_1",
+      "mesh": 520,
+      "children": 0
+    },
+    {
+      "index": 622,
+      "name": "DKBA04800019_D13_73",
+      "mesh": 521,
+      "children": 0
+    },
+    {
+      "index": 623,
+      "name": "DKBA04800019_D13_73_2",
+      "mesh": 522,
+      "children": 0
+    },
+    {
+      "index": 624,
+      "name": "DKBA04800019_D13_73_1",
+      "mesh": 523,
+      "children": 0
+    },
+    {
+      "index": 625,
+      "name": "DKBA04800019_D13_73_3",
+      "mesh": 524,
+      "children": 0
+    },
+    {
+      "index": 626,
+      "name": "DKBA04800019_D13_18",
+      "mesh": 525,
+      "children": 0
+    },
+    {
+      "index": 627,
+      "name": "DKBA04800019_D13_52",
+      "mesh": 526,
+      "children": 0
+    },
+    {
+      "index": 628,
+      "name": "DKBA04800019_D13_52_1",
+      "mesh": 527,
+      "children": 0
+    },
+    {
+      "index": 629,
+      "name": "DKBA61096141",
+      "mesh": null,
+      "children": 16
+    },
+    {
+      "index": 630,
+      "name": "DKBA81296701_1",
+      "mesh": 528,
+      "children": 0
+    },
+    {
+      "index": 631,
+      "name": "DKBA81296701",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 632,
+      "name": "DKBA61725350",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 633,
+      "name": "leftll",
+      "mesh": 529,
+      "children": 0
+    },
+    {
+      "index": 634,
+      "name": "DKBA61652527",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 635,
+      "name": "21033109_DRAEN",
+      "mesh": null,
+      "children": 3
+    },
+    {
+      "index": 636,
+      "name": "DKBA81147836",
+      "mesh": 530,
+      "children": 0
+    },
+    {
+      "index": 637,
+      "name": "DKBA81147836_2",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 638,
+      "name": "rrrrrrr",
+      "mesh": 531,
+      "children": 0
+    },
+    {
+      "index": 639,
+      "name": "middle",
+      "mesh": 532,
+      "children": 0
+    },
+    {
+      "index": 640,
+      "name": "21217252_DRAEN",
+      "mesh": null,
+      "children": 3
+    },
+    {
+      "index": 641,
+      "name": "DKBA61650183",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 642,
+      "name": "DKBA81142183_1",
+      "mesh": 533,
+      "children": 0
+    },
+    {
+      "index": 643,
+      "name": "GN-M6-0",
+      "mesh": 534,
+      "children": 0
+    },
+    {
+      "index": 644,
+      "name": "DKBA81142183",
+      "mesh": null,
+      "children": 2
+    },
+    {
+      "index": 645,
+      "name": "DKBA81917508",
+      "mesh": 535,
+      "children": 0
+    },
+    {
+      "index": 646,
+      "name": "GB9074_4-88_M6X12",
+      "mesh": 536,
+      "children": 0
+    },
+    {
+      "index": 647,
+      "name": "DKBA88069573",
+      "mesh": 537,
+      "children": 0
+    },
+    {
+      "index": 648,
+      "name": "21130BRV_DRAEN",
+      "mesh": null,
+      "children": 4
+    },
+    {
+      "index": 649,
+      "name": "21130BRV_DRAEN_ZZ",
+      "mesh": null,
+      "children": 1
+    },
+    {
+      "index": 650,
+      "name": "平面_1",
+      "mesh": 538,
+      "children": 0
+    },
+    {
+      "index": 651,
+      "name": "平面",
+      "mesh": 539,
+      "children": 0
+    },
+    {
+      "index": 652,
+      "name": "3D_Texture_10_2",
+      "mesh": 540,
+      "children": 0
+    },
+    {
+      "index": 653,
+      "name": "ETH_Console",
+      "mesh": 541,
+      "children": 0
+    },
+    {
+      "index": 654,
+      "name": "ETH_Console_2",
+      "mesh": 542,
+      "children": 0
+    },
+    {
+      "index": 655,
+      "name": "3D_Texture_2_2_1",
+      "mesh": 543,
+      "children": 0
+    },
+    {
+      "index": 656,
+      "name": "USB",
+      "mesh": 544,
+      "children": 0
+    },
+    {
+      "index": 657,
+      "name": "3D_Texture_1_1_1_2_1",
+      "mesh": 545,
+      "children": 0
+    },
+    {
+      "index": 658,
+      "name": "3D_Texture_2_1_1_1",
+      "mesh": 546,
+      "children": 0
+    },
+    {
+      "index": 659,
+      "name": "3D_Texture_3_1_1",
+      "mesh": 547,
+      "children": 0
+    },
+    {
+      "index": 660,
+      "name": "3D_Texture_4_1_1",
+      "mesh": 548,
+      "children": 0
+    },
+    {
+      "index": 661,
+      "name": "3D_Texture_5_1_1",
+      "mesh": 549,
+      "children": 0
+    },
+    {
+      "index": 662,
+      "name": "3D_Texture_6_1_1",
+      "mesh": 550,
+      "children": 0
+    },
+    {
+      "index": 663,
+      "name": "3D_Texture_7_1",
+      "mesh": 551,
+      "children": 0
+    },
+    {
+      "index": 664,
+      "name": "3D_Texture_8",
+      "mesh": 552,
+      "children": 0
+    },
+    {
+      "index": 665,
+      "name": "3D_Texture_9",
+      "mesh": 553,
+      "children": 0
+    },
+    {
+      "index": 666,
+      "name": "3D_Texture_11",
+      "mesh": 554,
+      "children": 0
+    },
+    {
+      "index": 667,
+      "name": "3D_Texture_12",
+      "mesh": 555,
+      "children": 0
+    },
+    {
+      "index": 668,
+      "name": "3D_Texture_13",
+      "mesh": 556,
+      "children": 0
+    },
+    {
+      "index": 669,
+      "name": "整机",
+      "mesh": null,
+      "children": 23
+    },
+    {
+      "index": 670,
+      "name": "无动画组",
+      "mesh": null,
+      "children": 6
+    },
+    {
+      "index": 671,
+      "name": "Root",
+      "mesh": null,
+      "children": 7
+    },
+    {
+      "index": 672,
+      "name": "透视相机",
+      "mesh": null,
+      "children": 0
+    },
+    {
+      "index": 673,
+      "name": "相机轴心",
+      "mesh": null,
+      "children": 1
+    }
+  ]
+}

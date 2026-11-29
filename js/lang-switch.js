@@ -48,7 +48,6 @@
     global.AidcI18n.setLocale(nextLocale, {
       page: i18nPageId(),
       common: true,
-      basePath: 'i18n/',
     });
   }
 

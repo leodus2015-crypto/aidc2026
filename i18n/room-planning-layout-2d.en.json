@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "2D Data-Center Layout · AI Data Center",
+    "description": "2D layout: repeated standard IT floors with IT and MEP on the same floor."
+  },
+  "hero": {
+    "eyebrow": "LAYOUT · 2D DATA CENTER",
+    "title": "2D Data-Center Layout",
+    "subtitle": "Repeated standard IT floors with IT and MEP on the same floor"
+  },
+  "view": {
+    "aria": "Presentation",
+    "plan": "Plan",
+    "model": "3D model"
+  },
+  "plan": {
+    "floorDetail": "Detailed single-floor plan"
+  },
+  "model": {
+    "title": "A02 data center building 3D model"
+  },
+  "paths": {
+    "title": "Same-floor power & cooling",
+    "lead": "In-building distribution stays on this page; campus HV topology is on the Data Hall Power page."
+  },
+  "related": {
+    "title": "Related",
+    "overview": "Campus overview",
+    "layout3d": "3D layout",
+    "clearances": "Clearances"
+  }
+}

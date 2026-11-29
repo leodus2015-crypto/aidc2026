@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "2D数据中心布局 · AI Data Center",
+    "description": "2D 数据中心布局：标准机房层重复部署，IT 与机电同层布置。"
+  },
+  "hero": {
+    "eyebrow": "布局 · 2D 数据中心",
+    "title": "2D 数据中心布局",
+    "subtitle": "标准机房层重复部署，IT 与机电同层布置"
+  },
+  "view": {
+    "aria": "展现形式",
+    "plan": "平面图",
+    "model": "立体模型"
+  },
+  "plan": {
+    "floorDetail": "单层详细平面图"
+  },
+  "model": {
+    "title": "A02 数据中心楼立体模型"
+  },
+  "paths": {
+    "title": "同层供电与供冷路径",
+    "lead": "楼内配电与供冷在同层组织；园区高压拓扑见「机房供电」。"
+  },
+  "related": {
+    "title": "相关入口",
+    "overview": "园区总览",
+    "layout3d": "3D 布局",
+    "clearances": "层高承重"
+  }
+}

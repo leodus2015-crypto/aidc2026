@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="AIDC 园区与 2D/3D 两种数据中心布局总览与选型对比。" />
+  <meta name="theme-color" content="#eef4fb" />
+  <link rel="canonical" href="https://www.aidc2026.cn/room-planning/overview.html" />
+  <title>园区与方案总览 · AI Data Center</title>
+  <script src="../js/aidc-theme.js?v=104"></script>
+  <script src="../js/embed-mode.js?v=104"></script>
+  <script src="../js/theme-switch.js?v=104"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/aidc-asset-version.js?v=104"></script>
+  <script src="../js/aidc-locale-bridge.js?v=104"></script>
+  <link rel="stylesheet" href="../css/theme.css?v=104" />
+  <link rel="stylesheet" href="../css/embed.css?v=104" />
+  <link rel="stylesheet" href="../css/room-planning/shared.css?v=104&amp;rev=shared-sections" />
+  <link rel="stylesheet" href="../css/room-planning/campus.css?v=104&amp;rev=marker-model" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-i18n-page="room-planning-overview">
+  <noscript>
+  <p class="aidc-noscript" role="status">当前浏览器未启用 JavaScript。导航与静态正文仍可阅读；语言切换、主题与互动功能需要启用脚本。 JavaScript is off: navigation and static copy remain readable; language, theme, and interactive tools need scripts.</p>
+</noscript>
+  <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <nav
+      class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6 lg:px-8 xl:max-w-7xl"
+      data-i18n-aria-label="nav.aria"
+      aria-label="主导航"
+    >
+      <a href="../ai-dc-design.html" class="flex min-w-0 shrink-0 items-center" data-i18n-aria-label="nav.homeAria" aria-label="AIDC 2026 · 首页">
+        <img
+          src="../aidc2026-logo.svg"
+          alt="AIDC 2026 · AI Data Center"
+          width="593"
+          height="118"
+          class="h-8 w-auto max-h-10 object-contain object-left sm:h-9 md:h-10"
+        />
+      </a>
+      <div class="ml-auto flex flex-wrap items-center gap-4">
+        <ul class="flex flex-wrap items-center gap-6 text-sm font-semibold">
+          <li>
+            <a
+              href="../ai-dc-design.html"
+              class="inline-block border-b-2 border-blue-600 pb-1 text-blue-700"
+              aria-current="page"
+              data-i18n="nav.aiDcLayout"
+            >AI DC规划</a>
+          </li>
+          <li>
+            <a href="../index.html#inference" class="inline-block border-b-2 border-transparent pb-1 text-slate-600 transition hover:border-slate-300 hover:text-slate-950" data-i18n="nav.inference">Agentic推理</a>
+          </li>
+          <li>
+            <a href="../post-training.html" class="inline-block border-b-2 border-transparent pb-1 text-slate-600 transition hover:border-slate-300 hover:text-slate-950" data-i18n="nav.postTraining">后训练</a>
+          </li>
+          <li>
+            <a href="../topic.html" class="inline-block border-b-2 border-transparent pb-1 text-slate-600 transition hover:border-slate-300 hover:text-slate-950" data-i18n="nav.whitePaper">Topic</a>
+          </li>
+          <li>
+            <a href="../about-us.html" class="inline-block border-b-2 border-transparent pb-1 text-slate-600 transition hover:border-slate-300 hover:text-slate-950" data-i18n="nav.aboutUs">About US</a>
+          </li>
+        </ul>
+        <div id="lang-switch-root" class="shrink-0"></div>
+        <div id="theme-switch-root" class="shrink-0"></div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="rp-waterfall">
+    <section class="rp-section" id="campus">
+      <h1 id="campus-title" class="rp-section__title" data-i18n="campus.title">AI DC示意图</h1>
+      <div
+        id="renderer-campus"
+        class="rp-viewport rp-renderer rp-campus"
+        data-renderer="three-campus"
+        role="group"
+        aria-labelledby="campus-title"
+        aria-describedby="campus-controls"
+      >
+        <div class="rp-placeholder">
+          <a href="https://4bur.cscec.com/xwzx/gsyw/202302/3629919.html" data-i18n="campus.fallback">查看公开园区鸟瞰参考图</a>
+        </div>
+        <a class="rp-campus-marker rp-campus-marker--2d" data-campus-2d href="layout-2d.html#model" data-i18n-aria-label="campus.marker2dAria" aria-label="A01 · 2D 数据中心楼立体模型" hidden>A01 · 2D</a>
+        <a class="rp-campus-marker rp-campus-marker--3d" data-campus-3d href="layout-3d.html#model" data-i18n-aria-label="campus.marker3dAria" aria-label="A02 · 3D 数据中心楼立体模型" hidden>A02 · 3D</a>
+        <div class="rp-campus-tools">
+          <button type="button" data-campus-focus data-i18n="campus.focus" hidden>查看楼栋细节</button>
+          <button type="button" data-campus-reset data-i18n="campus.reset" hidden>重置视角</button>
+        </div>
+      </div>
+      <p class="rp-note" id="campus-controls" data-i18n="campus.controls">拖动旋转，滚轮或双指缩放。点击楼栋标签查看相应布局。</p>
+    </section>
+
+    <section class="rp-section rp-layout-sections" id="sections">
+      <h2 class="rp-section__title" data-i18n="sections.title">两种布局剖面</h2>
+      <p class="rp-section__lead" data-i18n="sections.lead">并排理解布置逻辑差异：同层重复 vs 功能分层。</p>
+      <div class="rp-split rp-section-diagrams">
+        <article class="rp-card">
+          <h3 data-i18n="sections.card2dTitle">2D 数据中心布局</h3>
+          <p data-i18n="sections.card2dBody">标准机房层重复部署，IT 与机电同层布置。</p>
+          <div class="rp-section-diagram" data-floor-stack="2d"></div>
+          <div class="rp-pod-key">
+            <ul aria-label="2D 同层流向图例" data-i18n-aria-label="sections.sameFloorLegend">
+              <li class="rp-pod-flow--power" data-i18n="sections.pod.power">电源流向</li>
+              <li class="rp-pod-flow--cooling" data-i18n="sections.pod.cooling">液冷流向</li>
+            </ul>
+            <p class="rp-note" id="section-2d-flow-description" data-i18n="sections.sameFloorDescription">1F 至 3F 各层的中间配电区向本层两侧机房供电，外侧制冷区向相邻机房供液。</p>
+          </div>
+        </article>
+        <article class="rp-card">
+          <h3 data-i18n="sections.card3dTitle">3D 数据中心布局</h3>
+          <p data-i18n="sections.card3dBody">供冷、IT、供电与备电按功能分层，强调跨层路径。</p>
+          <div class="rp-section-diagram" data-floor-stack="3d"></div>
+          <div class="rp-pod-key">
+            <ul aria-label="3D 跨层流向图例" data-i18n-aria-label="sections.pod.legend">
+              <li class="rp-pod-flow--power" data-i18n="sections.pod.power">电源流向</li>
+              <li class="rp-pod-flow--cooling" data-i18n="sections.pod.cooling">液冷流向</li>
+            </ul>
+            <p class="rp-note" id="section-pod-description" data-i18n="sections.pod.description">3F 配电向上为 RF 电池充电，向下给 2F IT供电。1F 液冷层向上为 2F IT供冷。</p>
+          </div>
+        </article>
+      </div>
+      <p class="rp-note" id="section-height-note" data-i18n="sections.heightNote">层高见各图右侧标注，层间距为示意。</p>
+    </section>
+
+    <section class="rp-section" id="compare">
+      <h2 class="rp-section__title" data-i18n="compare.title">选型对比</h2>
+      <div class="rp-table-wrap">
+        <table class="rp-table">
+          <thead>
+            <tr>
+              <th data-i18n="compare.colItem">对照项</th>
+              <th data-i18n="compare.col2d">2D 布局</th>
+              <th data-i18n="compare.col3d">3D 布局</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="compare.rowLogic">布置逻辑</td>
+              <td data-i18n="compare.val2dLogic">同层 IT + 机电，标准层重复</td>
+              <td data-i18n="compare.val3dLogic">按功能分层，跨层供电路径</td>
+            </tr>
+            <tr>
+              <td data-i18n="compare.rowHeight">层高</td>
+              <td data-i18n="compare.val2dHeight">按典型机房层统一口径</td>
+              <td data-i18n="compare.val3dHeight">按功能层分别定义</td>
+            </tr>
+            <tr>
+              <td data-i18n="compare.rowPower">供电</td>
+              <td colspan="2" data-i18n="compare.valPower">园区共用架构；楼内配电见各自布局页</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rp-actions">
+        <a class="rp-btn rp-btn--primary" href="layout-2d.html" data-i18n="compare.cta2d">查看 2D 布局</a>
+        <a class="rp-btn rp-btn--primary" href="layout-3d.html" data-i18n="compare.cta3d">查看 3D 布局</a>
+        <a class="rp-btn rp-btn--ghost" href="power.html" data-i18n="compare.ctaPower">机房供电</a>
+        <a class="rp-btn rp-btn--ghost" href="clearances.html" data-i18n="compare.ctaClearances">层高承重</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6">
+    <p class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-slate-500">
+      <span><span data-i18n="footer.miit">工信部备案号：</span>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="transition hover:text-slate-700">苏ICP备2026026790号-3</a>
+      </span>
+      <span class="hidden sm:inline" aria-hidden="true">|</span>
+      <span><span data-i18n="footer.publicSecurity">公安备案号：</span>
+        <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=32010602012455" target="_blank" rel="noopener noreferrer" class="transition hover:text-slate-700">苏公网安备32010602012455号</a>
+      </span>
+    </p>
+  </footer>
+
+  <script src="../js/i18n.js?v=104"></script>
+  <script src="../js/lang-switch.js?v=104"></script>
+  <script src="../js/aidc-mega-nav.js?v=104"></script>
+  <script src="../js/i18n-bootstrap.js?v=104"></script>
+  <script src="../js/room-planning/shared/site-prefix.js?v=104"></script>
+  <script src="../js/room-planning/shared/renderer-host.js?v=104"></script>
+
+  <script type="module" src="../js/room-planning/overview-page.js?v=104&amp;rev=marker-model"></script>
+</body>
+</html>
