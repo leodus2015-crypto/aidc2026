@@ -1,7 +1,14 @@
 import { superPodCabinetSize as rack, superPodRowSpec, superPodRowKinds, wuhuStoreyHeights } from '../../js/room-planning/wuhu-floor-layout.js?rev=stack-two-cards';
 
 // Illustrative PoD equipment footprints in metres. +z is the front of the cutaway.
-export const podRouteColors = { powerA: 0xc65335, powerB: 0x6055a5, supply: 0x257fc0, return: 0x268981 };
+export const podRouteColors = {
+  powerA: 0xc65335,
+  powerB: 0x6055a5,
+  tower: 0xe8913a,
+  primary: 0x3a9b5c,
+  supply: 0x257fc0,
+  return: 0xd64545,
+};
 const feedKeys = ['powerA', 'powerB'];
 
 const device = (kind, x, z, width, depth, angle = 0) => ({ kind, x, z, width, depth, angle });
@@ -180,7 +187,8 @@ export const podCabinetRows = rackColumnsX.flatMap((x, column) => rackRowsZ.map(
   superPodRowKinds.map((kind, i) => ({
     ...device(kind, x + i * rackPitch, z, rack.width, rack.depth, cabinetAngle(row, kind)),
     base: raisedFloor, height: rack.height,
-    besideDoor: i === (column === 0 ? 0 : superPodRowKinds.length - 1),
+    // Both aisle ends have sliding doors — suppress rack picks next to either portal.
+    besideDoor: i === 0 || i === superPodRowKinds.length - 1,
   }))));
 
 export const podCapacity = {
@@ -254,11 +262,60 @@ const aisleSections = rackColumnsX.flatMap((x, column) => aisleStarts.map((rowZ)
   x, z: aisleCenter(rowZ), end: column ? x + rowLength : x,
 })));
 
-// Eye-level view from the cross aisle into the front-left micro-module.
+// Close exterior of the front-left micro-module (outside the showcase doorway).
 const aisleViewZ = aisleCenter(aisleStarts.at(-1));
+const showcaseDoorX = rackColumnsX[0] + 0.14;
+// Front pair on the left column: last two rackRowsZ entries share aisleViewZ.
+const showcaseCabinetRowZs = [rackRowsZ.at(-2), rackRowsZ.at(-1)];
+const showcaseX0 = rackColumnsX[0];
+const showcaseX1 = rackColumnsX[0] + rowLength;
+const showcaseZ0 = Math.min(...showcaseCabinetRowZs) - 0.12;
+const showcaseZ1 = Math.max(...showcaseCabinetRowZs) + rack.depth + 0.12;
+
+export const podShowcaseModuleIndex = podModules.findIndex((module) =>
+  module.x === showcaseX0 && module.z === aisleViewZ);
+
+export const podShowcaseModule = {
+  x: showcaseX0,
+  z: aisleViewZ,
+  centerX: showcaseX0 + rowLength / 2,
+  rowLength,
+  rowZs: showcaseCabinetRowZs,
+  doorX: showcaseDoorX,
+  // Outer cold-aisle face of the front (higher-Z) rack row.
+  faceZ: Math.max(...showcaseCabinetRowZs) + rack.depth,
+  deck: box(showcaseX0 - 0.45, showcaseZ0 - 0.35, rowLength + 0.9, showcaseZ1 - showcaseZ0 + 0.7, -0.14, 0.14),
+};
+
+export function podPartInShowcaseModule(part, pad = 0.2) {
+  const width = part.width ?? 0;
+  const depth = part.depth ?? 0;
+  const cx = part.x + width / 2;
+  const cz = part.z + depth / 2;
+  return cx >= showcaseX0 - pad && cx <= showcaseX1 + pad
+    && cz >= showcaseZ0 - pad && cz <= showcaseZ1 + pad;
+}
+
+export function podPartInShowcaseAisle(part, pad = 0.12) {
+  const width = part.width ?? 0;
+  const depth = part.depth ?? 0;
+  const cx = part.x + width / 2;
+  const cz = part.z + depth / 2;
+  return cx >= showcaseX0 - pad && cx <= showcaseX1 + pad
+    && cz >= aisleViewZ - serviceAisle / 2 - pad && cz <= aisleViewZ + serviceAisle / 2 + pad;
+}
+
+export const podShowcaseCabinetRows = podCabinetRows.filter((row) =>
+  row[0].x === showcaseX0 && showcaseCabinetRowZs.includes(row[0].z));
+
 export const podAisleView = {
-  position: [-halfCrossAisle + 0.55, raisedFloor + 1.44, aisleViewZ],
-  target: [-halfCrossAisle - 1.40, raisedFloor + 1.73, aisleViewZ],
+  // Broadside elevation of the solo module (cold-aisle face), matching the reference framing.
+  position: [
+    podShowcaseModule.centerX + 0.25,
+    raisedFloor + 2.4,
+    podShowcaseModule.faceZ + 7.6,
+  ],
+  target: [podShowcaseModule.centerX, raisedFloor + 1.3, aisleViewZ],
 };
 
 const aislePanelWidth = (serviceAisle - 0.09) / 3;
@@ -271,12 +328,18 @@ export const podAisleDetails = {
     ...repeat(Math.ceil(rowLength / 0.28), (i) =>
       box(x + i * 0.28, z - 0.24, 0.024, 0.48, fiberTrayLevel + 0.015, 0.025)),
   ]),
-  doorways: aisleSections.map(({ x, z, end }) => ({
-    x: end + (end === x ? 0.14 : -0.14),
-    z, base: raisedFloor, width: serviceAisle,
-    angle: end === x ? 0 : Math.PI,
-    showcase: x === rackColumnsX[0] && z === aisleViewZ,
-  })),
+  // Both aisle ends get sliding doors (outer plant face + cross-aisle face).
+  doorways: aisleSections.flatMap(({ x, z, end }) => {
+    const isShowcase = x === rackColumnsX[0] && z === aisleViewZ;
+    const outer = end;
+    const inner = end === x ? x + rowLength : x;
+    return [outer, inner].map((doorEnd) => ({
+      x: doorEnd + (doorEnd === x ? 0.14 : -0.14),
+      z, base: raisedFloor, width: serviceAisle,
+      angle: doorEnd === x ? 0 : Math.PI,
+      showcase: isShowcase,
+    }));
+  }),
   lights: aisleSections.flatMap(({ x, z }) => [-0.42, 0.36].flatMap((offset) =>
     repeat(4, (i) => box(x + i * rowLength / 4 + 0.55, z + offset, 1.36, 0.055, fiberTrayLevel - 0.06, 0.03)))),
 };
@@ -464,7 +527,7 @@ export function podRackDrops(it) {
   return drops;
 }
 
-// Larger facility headers run overhead, with the smaller secondary runs under the CDU deck.
+// Facility headers: tower (1F↔RF) and primary chilled (pumps↔CDU). Secondary is podCoolingRoutes.
 function podCoolingMains([base, , , roof], { stagger, portOffset }) {
   const towerY = roof + 0.50 + stagger * 0.615;
   const towerHeaderZ = halfDepth - 1.0 + 2 * stagger;
@@ -475,57 +538,93 @@ function podCoolingMains([base, , , roof], { stagger, portOffset }) {
   const primaryZ = -5.60 - stagger * 2;
   const deckZ = cduBanks[0].z + 0.34 + stagger * 2;
   const portY = base + 0.16 + skidHeight;
-  return [
+  const dropZ = cduBanks[0].z - 0.58 - stagger * 2;
+  const tower = [
     [[mainEndX - 0.8, towerY, towerHeaderZ], [mainX, towerY, towerHeaderZ],
       [mainX, headerY, towerHeaderZ], [mainX, headerY, primaryZ], [mainEndX, headerY, primaryZ]],
     ...roofTowers.map(({ x, z, width, depth }) => {
       const portX = x + width / 2 + portOffset;
       return [[portX, towerY, z + depth], [portX, towerY, towerHeaderZ]];
     }),
-    [[-mainEndX, deckY, deckZ], [mainEndX, deckY, deckZ]],
-    ...pumpSkids.flatMap(({ x, z, width, depth }) => {
+    ...pumpSkids.map(({ x, z, width, depth }) => {
       const portX = x + width / 2 + Math.sign(portOffset) * podHydraulicSkid.portOffset;
-      const centerZ = z + depth / 2;
-      const rear = centerZ - podHydraulicSkid.portZ;
-      const front = centerZ + podHydraulicSkid.portZ;
-      // Cross the service aisle overhead and descend at the rear of the CDU deck.
-      const dropZ = cduBanks[0].z - 0.58 - stagger * 2;
-      return [
-        [[portX, portY, rear], [portX, headerY, rear], [portX, headerY, primaryZ]],
-        [[portX, portY, front], [portX, headerY, front], [portX, headerY, dropZ],
-          [portX, deckY, dropZ], [portX, deckY, deckZ]],
-      ];
+      const rear = z + depth / 2 - podHydraulicSkid.portZ;
+      return [[portX, portY, rear], [portX, headerY, rear], [portX, headerY, primaryZ]];
+    }),
+  ];
+  const primary = [
+    [[-mainEndX, deckY, deckZ], [mainEndX, deckY, deckZ]],
+    ...pumpSkids.map(({ x, z, width, depth }) => {
+      const portX = x + width / 2 + Math.sign(portOffset) * podHydraulicSkid.portOffset;
+      const front = z + depth / 2 + podHydraulicSkid.portZ;
+      return [[portX, portY, front], [portX, headerY, front], [portX, headerY, dropZ],
+        [portX, deckY, dropZ], [portX, deckY, deckZ]];
     }),
     ...cduBanks.flatMap((bank) => repeat(4, (i) => {
       const x = cduCenter(bank, i) + portOffset * 0.52;
       return [[x, deckY, deckZ], [x, base + cduDeckHeight, deckZ]];
     })),
   ];
+  return { tower, primary };
 }
 
-function podCoolingRoutes([base, it], { elevation, stagger, portOffset }) {
+function podModuleCoolingRoutes([base, it], module, index, { elevation, stagger, portOffset }) {
+  const bank = cduBanks[index];
+  const secondaryX = module.cduX - portOffset;
+  const riserX = module.x - 0.43 - stagger + module.pair * 0.81;
+  const riserZ = module.z + stagger;
+  const branchY = base + 0.34 + stagger;
+  const branchZ = bank.z + bank.depth + 0.44 + index * 0.39 + stagger;
+  const upperY = it + elevation;
   return [
-    ...podModules.flatMap((module, index) => {
-      const bank = cduBanks[index];
-      const secondaryX = module.cduX - portOffset;
-      const riserX = module.x - 0.43 - stagger + module.pair * 0.81;
-      const riserZ = module.z + stagger;
-      const branchY = base + 0.34 + stagger;
-      const branchZ = bank.z + bank.depth + 0.44 + index * 0.39 + stagger;
-      const upperY = it + elevation;
-      return [
-        ...repeat(4, (i) => {
-          const x = cduCenter(bank, i) - portOffset * 0.52;
-          const z = bank.z + bank.depth - 0.18;
-          return [[x, base + cduDeckHeight, z], [x, branchY, z], [x, branchY, bank.z + bank.depth]];
-        }),
-        [[cduCenter(bank, 0) - portOffset * 0.52, branchY, bank.z + bank.depth],
-          [cduCenter(bank, 3) - portOffset * 0.52, branchY, bank.z + bank.depth]],
-        [[secondaryX, branchY, bank.z + bank.depth], [secondaryX, branchY, branchZ],
-          [riserX, branchY, branchZ], [riserX, branchY, riserZ], [riserX, upperY, riserZ]],
-        ...underfloorMains(module, riserX, upperY, stagger),
-      ];
+    ...repeat(4, (i) => {
+      const x = cduCenter(bank, i) - portOffset * 0.52;
+      const z = bank.z + bank.depth - 0.18;
+      return [[x, base + cduDeckHeight, z], [x, branchY, z], [x, branchY, bank.z + bank.depth]];
     }),
+    [[cduCenter(bank, 0) - portOffset * 0.52, branchY, bank.z + bank.depth],
+      [cduCenter(bank, 3) - portOffset * 0.52, branchY, bank.z + bank.depth]],
+    [[secondaryX, branchY, bank.z + bank.depth], [secondaryX, branchY, branchZ],
+      [riserX, branchY, branchZ], [riserX, branchY, riserZ], [riserX, upperY, riserZ]],
+    ...underfloorMains(module, riserX, upperY, stagger),
+  ];
+}
+
+function podCoolingRoutes(elevations, coolant) {
+  return podModules.flatMap((module, index) =>
+    podModuleCoolingRoutes(elevations, module, index, coolant));
+}
+
+function podModulePowerRoutes([, it, power, roof], module, index, feed) {
+  const { z: roomZ } = batteryRooms[feed];
+  const exitZ = roomZ - 0.48;
+  const batteryY = roof - 0.66 - feed * 0.28;
+  const { ups, input } = lowVoltage[index][feed];
+  const inX = input.x + 0.22 * input.width;
+  const outX = input.x + 0.76 * input.width;
+  const inputZ = input.z + input.depth / 2;
+  const inputTop = power + powerBase + input.height;
+  const upsX = ups.x + ups.width / 2;
+  const upsTop = power + powerBase + ups.height;
+  const upsZ = ups.z + ups.depth / 2;
+  const batteryZ = upsZ - 0.34;
+  const outputZ = upsZ + 0.32;
+  const bridgeY = power + 3.12;
+  const { z: mainZ, y: mainLevel } = powerMains[feed];
+  const mainY = power + mainLevel;
+  const routeX = feed ? module.x - 0.36 : module.x + rowLength + 0.36;
+  const lower = it + powerTrayLevels[feed];
+  const rows = rackRowsZ.slice(module.row, module.row + 2).map((rowZ) => trayFeedZ(rowZ, feed));
+  const cabinetFarX = feed ? module.x + rowLength : module.x;
+  return [
+    [[inX, mainY, mainZ], [inX, mainY, inputZ], [inX, inputTop, inputZ]],
+    [[outX, inputTop, inputZ], [outX, bridgeY, inputZ], [upsX, bridgeY, inputZ],
+      [upsX, bridgeY, upsZ], [upsX, upsTop, upsZ]],
+    [[upsX, batteryY, exitZ], [upsX, batteryY, batteryZ], [upsX, upsTop, batteryZ]],
+    [[upsX, upsTop, outputZ], [upsX, bridgeY, outputZ], [routeX, bridgeY, outputZ],
+      [routeX, lower, outputZ]],
+    [[routeX, lower, rows[0]], [routeX, lower, rows[1]]],
+    ...rows.map((endZ) => [[routeX, lower, endZ], [cabinetFarX, lower, endZ]]),
   ];
 }
 
@@ -550,38 +649,18 @@ function podPowerRoutes([, it, power, roof], feed) {
       return [[roomX + 0.55, trayY, z], [roomX + width - 0.55, trayY, z]];
     }),
     [[-endX, batteryY, exitZ], [endX, batteryY, exitZ]],
-    ...podModules.flatMap(({ x, row }, index) => {
-      const { ups, input } = lowVoltage[index][feed];
-      const inX = input.x + 0.22 * input.width;
-      const outX = input.x + 0.76 * input.width;
-      const inputZ = input.z + input.depth / 2;
-      const inputTop = power + powerBase + input.height;
-      const upsX = ups.x + ups.width / 2;
-      const upsTop = power + powerBase + ups.height;
-      const upsZ = ups.z + ups.depth / 2;
-      const batteryZ = upsZ - 0.34;
-      const outputZ = upsZ + 0.32;
-      const bridgeY = power + 3.12;
-      const routeX = feed ? x - 0.36 : x + rowLength + 0.36;
-      const lower = it + powerTrayLevels[feed];
-      const rows = rackRowsZ.slice(row, row + 2).map((rowZ) => trayFeedZ(rowZ, feed));
-      const cabinetFarX = feed ? x + rowLength : x;
-      return [
-        [[inX, mainY, mainZ], [inX, mainY, inputZ], [inX, inputTop, inputZ]],
-        [[outX, inputTop, inputZ], [outX, bridgeY, inputZ], [upsX, bridgeY, inputZ],
-          [upsX, bridgeY, upsZ], [upsX, upsTop, upsZ]],
-        [[upsX, batteryY, exitZ], [upsX, batteryY, batteryZ], [upsX, upsTop, batteryZ]],
-        [[upsX, upsTop, outputZ], [upsX, bridgeY, outputZ], [routeX, bridgeY, outputZ],
-          [routeX, lower, outputZ]],
-        [[routeX, lower, rows[0]], [routeX, lower, rows[1]]],
-        ...rows.map((endZ) => [[routeX, lower, endZ], [cabinetFarX, lower, endZ]]),
-      ];
-    }),
+    ...podModules.flatMap((module, index) =>
+      podModulePowerRoutes([, it, power, roof], module, index, feed)),
   ];
 }
 
 export function podFacilityHeaders(elevations) {
-  return { supply: podCoolingMains(elevations, coolantLines.supply), return: podCoolingMains(elevations, coolantLines.return) };
+  const supply = podCoolingMains(elevations, coolantLines.supply);
+  const ret = podCoolingMains(elevations, coolantLines.return);
+  return {
+    tower: [...supply.tower, ...ret.tower],
+    primary: [...supply.primary, ...ret.primary],
+  };
 }
 
 export function podCoolingSupports() {
@@ -609,4 +688,52 @@ export function podConnections(elevations) {
     supply: podCoolingRoutes(elevations, coolantLines.supply),
     return: podCoolingRoutes(elevations, coolantLines.return),
   };
+}
+
+/** Solo micro-module: this module’s 3F power drops, 1F liquid risers, and underfloor mains. */
+export function podShowcaseConnections(elevations) {
+  const module = podModules[podShowcaseModuleIndex];
+  return {
+    powerA: podModulePowerRoutes(elevations, module, podShowcaseModuleIndex, 0),
+    powerB: podModulePowerRoutes(elevations, module, podShowcaseModuleIndex, 1),
+    supply: podModuleCoolingRoutes(elevations, module, podShowcaseModuleIndex, coolantLines.supply),
+    return: podModuleCoolingRoutes(elevations, module, podShowcaseModuleIndex, coolantLines.return),
+  };
+}
+
+export function podShowcaseRackDrops(it) {
+  const cabinets = podShowcaseCabinetRows.flat();
+  const liquidDrops = ({ elevation, stagger }) => cabinets.map((cabinet) => {
+    const z = manifoldZ(cabinet.z, cabinet.angle !== 0, stagger);
+    const x = cabinet.x + rack.width / 2;
+    return [[x, it + elevation, z], [x, it + raisedFloor + 0.14, z]];
+  });
+  const drops = { supply: liquidDrops(coolantLines.supply), return: liquidDrops(coolantLines.return) };
+  feedKeys.forEach((key, feed) => {
+    drops[key] = cabinets.map((cabinet) => {
+      const z = trayFeedZ(cabinet.z, feed);
+      const x = cabinet.x + rack.width * (feed ? 0.7 : 0.3);
+      return [[x, it + powerTrayLevels[feed], z], [x, it + rackTop, z]];
+    });
+  });
+  return drops;
+}
+
+export function podShowcaseOverhead() {
+  const rows = podShowcaseCabinetRows;
+  return {
+    fiberTrays: rows.flatMap(([first]) => ladder(first.x, rowCenterZ(first.z), fiberTrayLevel)),
+    powerTrays: rows.flatMap(([first]) => powerTrayLevels
+      .flatMap((level) => ladder(first.x, rowCenterZ(first.z), level))),
+    supports: rows.flatMap(([first]) => [0.24, rowLength / 2, rowLength - 0.24].map((offset) =>
+      box(first.x + offset, rowCenterZ(first.z) - 0.24, 0.08, 0.08, rackTop, powerTrayLevels[1] - rackTop + 0.02))),
+  };
+}
+
+export function podShowcaseFibers() {
+  return podInstalledFibers().filter((path) => {
+    const [x, , z] = path[0];
+    return x >= showcaseX0 - 0.4 && x <= showcaseX1 + 0.4
+      && z >= showcaseZ0 - 0.6 && z <= showcaseZ1 + 0.6;
+  });
 }

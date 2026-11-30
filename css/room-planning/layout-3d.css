@@ -148,7 +148,13 @@
 
 .rp-plan-outline { fill: none; stroke-width: .78; stroke-dasharray: 2.3 1.3; }
 .rp-plan-outline--hall { stroke: #c75136; }
-.rp-plan-outline--pod { stroke: var(--rp-plan-pod-color); stroke-width: .95; stroke-dasharray: 2.8 1.4; }
+.rp-plan-outline--pod {
+  stroke: var(--rp-plan-pod-color);
+  stroke-width: .95;
+  stroke-dasharray: 2.8 1.4;
+  /* Keep dashed stroke visually outside the skid fill (padding is also applied in layout). */
+  paint-order: stroke;
+}
 html[data-theme='dark'] .rp-plan-outline--hall { stroke: #fc9477; }
 
 .rp-floor-plans { --rp-plan-pod-color: #dc2626; }

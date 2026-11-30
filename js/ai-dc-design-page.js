@@ -37,6 +37,17 @@
     return true;
   }
 
+  /** Bare ai-dc-design.html lands on 数据中心总览; keep ?tab= for compute / cases. */
+  function redirectDefaultHome() {
+    const params = new URLSearchParams(global.location.search);
+    if (params.get('tab') || params.get('embed')) return false;
+    const next = new URL('room-planning/overview.html', global.location.href);
+    const lang = params.get('lang');
+    if (lang === 'en' || lang === 'zh') next.searchParams.set('lang', lang);
+    global.location.replace(`${next.pathname}${next.search}${global.location.hash}`);
+    return true;
+  }
+
   /** iframe cache-bust; synced via data/asset-version.json + bump-asset-version.py */
   const IFRAME_ASSET_VERSION = global.AIDC_ASSET_VERSION || '5';
 
@@ -134,6 +145,7 @@
   global.AidcAiDcDesignPage = {
     init() {
       if (redirectStandaloneTab()) return;
+      if (redirectDefaultHome()) return;
       selectLayoutTabRef = initTabs();
       selectLayoutTabRef(initialTabFromUrl());
       syncIframes();

@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Campus & Scheme Overview · AI Data Center",
-    "description": "Campus overview and comparison of 2D/3D data-center layout schemes."
+    "title": "Data Center Overview · AI Data Center",
+    "description": "Data-center overview and comparison of 2D/3D layout schemes."
   },
   "campus": {
     "title": "AI DC Schematic",
     "fallback": "View the public campus aerial rendering",
     "reset": "Reset view",
-    "controls": "Drag to orbit. Scroll or pinch to zoom. Select a building label to open its 3D model.",
+    "controls": "Drag to orbit. Click the schematic first to scroll or pinch to zoom. Select a building label to open its 3D model. Page scroll is the default wheel action.",
     "focus": "Zoom to buildings",
     "marker2dAria": "A01 · 2D data-center building 3D model",
     "marker3dAria": "A02 · 3D data-center building 3D model"
@@ -49,8 +49,8 @@
     "col2d": "2D layout",
     "col3d": "3D layout",
     "rowLogic": "Organization",
-    "val2dLogic": "IT + MEP on the same floor, repeated",
-    "val3dLogic": "Functional floors with vertical paths",
+    "val2dLogic": "Information technology, refrigeration, and power distribution on the same floor, using a standard layout that is identical on every floor",
+    "val3dLogic": "Organized by function across floors, with cross-floor power and cooling",
     "rowHeight": "Floor height",
     "val2dHeight": "Unified typical IT-floor clearance",
     "val3dHeight": "Defined per functional floor",

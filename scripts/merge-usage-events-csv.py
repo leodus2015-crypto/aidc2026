@@ -29,7 +29,7 @@ TZ_CN = timezone(timedelta(hours=8))
 ROOT = Path(__file__).resolve().parents[1]
 USAGE_PATH = ROOT / "data/ai-usage.json"
 
-SKIP_DIRS = {".git"}
+SKIP_DIRS = {".git", ".cursor", "node_modules", "__pycache__", ".venv", "venv"}
 CODE_EXT = {".html": "HTML", ".js": "JavaScript", ".sh": "Shell", ".svg": "SVG"}
 EXCLUDE_EXT = {".pdf"}
 
@@ -53,17 +53,17 @@ def now_iso() -> str:
 
 
 def period_bounds(d: date) -> tuple[str, str] | None:
-    if date(2026, 4, 25) <= d < date(2026, 5, 25):
-        return ("2026-04-25", "2026-05-25")
-    if date(2026, 5, 25) <= d < date(2026, 6, 25):
-        return ("2026-05-25", "2026-06-25")
-    if date(2026, 6, 25) <= d < date(2026, 7, 25):
-        return ("2026-06-25", "2026-07-25")
-    if date(2026, 7, 25) <= d < date(2026, 8, 25):
-        return ("2026-07-25", "2026-08-25")
-    if date(2026, 8, 25) <= d < date(2026, 9, 25):
-        return ("2026-08-25", "2026-09-25")
-    return None
+    """Cursor Included Usage cycles: [month 25th, next month 25th)."""
+    if d < date(2026, 4, 25):
+        return None
+    if d.day >= 25:
+        start = date(d.year, d.month, 25)
+    else:
+        year, month = (d.year - 1, 12) if d.month == 1 else (d.year, d.month - 1)
+        start = date(year, month, 25)
+    end_year, end_month = (start.year + 1, 1) if start.month == 12 else (start.year, start.month + 1)
+    end = date(end_year, end_month, 25)
+    return (start.isoformat(), end.isoformat())
 
 
 def parse_csv(path: Path) -> list[dict]:

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { COLOR, createPowerEquipment } from './ai-dc-power-equipment.js?rev=shared-models';
+import { bindOrbitControlsGate } from '../room-planning/renderers/orbit-gate.js?rev=orbit-gate-1';
 
 const host = document.getElementById('scene');
 const loading = document.getElementById('loading');
@@ -60,6 +61,7 @@ let labels;
 let scene;
 let camera;
 let controls;
+let orbitGate;
 let grid;
 let clock;
 
@@ -1009,6 +1011,12 @@ function initScene() {
   controls.maxPolarAngle = Math.PI * 0.48;
   controls.minDistance = 18;
   controls.maxDistance = 92;
+  const gateRoot = document.querySelector('.power-viewport') || host;
+  orbitGate?.dispose();
+  orbitGate = bindOrbitControlsGate(controls, gateRoot, {
+    stage: host,
+    ignoreSelector: '.actions, #info, button, a',
+  });
   scene.add(new THREE.HemisphereLight(0xeaf5ff, 0x64748b, 2.5));
   const sun = new THREE.DirectionalLight(0xffffff, 3);
   sun.position.set(20, 35, 15);

@@ -44,7 +44,7 @@ esac
 
 if lsof -nP -iTCP:"${PORT}" -sTCP:LISTEN >/dev/null 2>&1; then
   echo "Preview server already listening on ${BIND}:${PORT}" >&2
-  echo "Open: http://${BIND}:${PORT}/aidc/ai-dc-design.html" >&2
+  echo "Open: http://${BIND}:${PORT}/aidc/room-planning/overview.html" >&2
   echo "停止预览可执行: $(basename "$0") --stop" >&2
   exit 0
 fi
@@ -53,11 +53,30 @@ echo "Starting preview server:" >&2
 echo "  root : ${ROOT_DIR}" >&2
 echo "  bind : ${BIND}" >&2
 echo "  port : ${PORT}" >&2
-echo "  url  : http://${BIND}:${PORT}/aidc/ai-dc-design.html" >&2
+echo "  url  : http://${BIND}:${PORT}/aidc/room-planning/overview.html" >&2
 
 if [[ -f "${AIDC_DIR}/scripts/write-local-dev-admin.py" ]]; then
   python3 "${AIDC_DIR}/scripts/write-local-dev-admin.py" || true
 fi
 
 cd "${ROOT_DIR}"
-exec python3 -m http.server "${PORT}" --bind "${BIND}"
+# HTML 禁用强缓存，避免浏览器继续用旧 ai-dc-design.html / index.html（漏掉 ?v= 升级）。
+exec python3 - "${PORT}" "${BIND}" <<'PY'
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse
+import sys
+
+port = int(sys.argv[1])
+bind = sys.argv[2]
+
+
+class NoStoreHtmlHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        path = urlparse(self.path).path.lower()
+        if path.endswith(".html") or path.endswith("/"):
+            self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+
+ThreadingHTTPServer((bind, port), NoStoreHtmlHandler).serve_forever()
+PY

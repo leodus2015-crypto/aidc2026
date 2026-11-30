@@ -30,7 +30,7 @@
 
   global.AidcI18nBootstrap.bootstrap(source, {
     basePath: '../i18n/',
-    bundleRev: 'liquid-sections',
+    bundleRev: 'pipe-blue-red',
     onReady() {
       const connectDrawing = () => connect(drawings, '.demo-3d-button', '#liquid-3d');
       const connectModel = () => connect(model, '.back-button', '#compare');

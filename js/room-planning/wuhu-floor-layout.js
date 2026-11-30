@@ -411,10 +411,19 @@ export function alignFloorPlan(floor) {
     }
 
     if (floor.id === 'f1') {
+      // Mark the leftmost full PoD hydraulic skid (+ its CDU strip); pad outside so the
+      // dashed stroke does not cover the teal skid fill.
       const cdu = zones.find((zone) => zone.kind === 'cdu' && zone.x === planWings[0] && zone.z > footprint.depth / 2);
-      const skid = adjacentHydraulicBand(cdu, zones).equipment[1];
-      const z = cdu.z + 0.8;
-      return { ...outline, x: skid.x - 1, z, width: skid.width + 2, depth: skid.z + skid.depth + 1 - z };
+      const skid = adjacentHydraulicBand(cdu, zones).equipment[0];
+      const pad = 1.8;
+      const z = cdu.z + 0.35;
+      return {
+        ...outline,
+        x: skid.x - pad,
+        z,
+        width: skid.width + pad * 2,
+        depth: skid.z + skid.depth + pad - z,
+      };
     }
 
     // On 3F, place both sides of the POD outline in the gaps between power modules.

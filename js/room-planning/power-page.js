@@ -1,6 +1,6 @@
 window.AidcI18nBootstrap.bootstrap('room-planning-power', {
   basePath: '../i18n/',
-  bundleRev: 'campus-power',
+  bundleRev: 'orbit-gate-1',
   sharedPage: 'ai-dc-power',
   async onReady() {
     const app = document.getElementById('power-app');

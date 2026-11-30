@@ -29,17 +29,17 @@ GitHub Actions：
 
 ```bash
 ./preview-8011.sh
-# http://127.0.0.1:8011/aidc/ai-dc-design.html
+# http://127.0.0.1:8011/aidc/room-planning/overview.html
 ```
 
 改 UI、i18n、主题、计算器或配置加载后，按下面清单走主路径。未列的 3D 大页以目视为准。
 
 ### 入口与嵌套
 
-- [ ] 打开 `ai-dc-design.html`，默认 Tab 为机房布局，iframe 子页可见。
-- [ ] 规划容器内切换：机房布局、机房布局（立体）、TCP、算力估算、机柜规划、产品协同、案例 A、案例 B、ROI；子页有内容，整站不卸载成空白。
+- [ ] 打开 `ai-dc-design.html`（无 `tab`/`embed`）跳到 **数据中心总览** `room-planning/overview.html`；主导航「机房规划」含总览 / 2D / 3D / 供电 / 液冷机房层高。
+- [ ] 规划容器 `ai-dc-design.html?tab=…` 内切换：机房布局、机房布局（立体）、TCP、算力估算、机柜规划、产品协同、案例 A、案例 B、ROI；子页有内容，整站不卸载成空白。
 - [ ] 直达 `ai-dc-design.html?tab=tcp`、`?tab=computeEst`、`?tab=plan`、`?tab=roomLayout3d`，打开即对应面板。
-- [ ] 旧地址 `?tab=power` / `?tab=liquidRack` / `?tab=liquidRequirements` / `?tab=scheduleBudget` 跳转到对应独立 HTML。
+- [ ] 旧地址 `?tab=power` / `?tab=liquidRack` / `?tab=liquidRequirements` / `?tab=scheduleBudget` 跳转到对应独立 HTML（供电/层高主路径已是 `room-planning/`）。
 - [ ] 打开 `ai-dc-design.html?embed=1`（或仍内嵌的子页 `?embed=1`），站点顶栏/大导航隐藏。
 
 ### 新页：TCP / 算力估算 / 机柜
@@ -71,29 +71,22 @@ GitHub Actions：
 - [ ] 切换建设方案后周期与工作包更新；改卡数或运维费率后造价与回收期更新；非法输入（卡数 0、PUE < 1、运维费率 > 100）显示错误而不是 NaN。
 - [ ] 切中英和 Light/Dark 不整页重载。
 
-### 机房液冷
+### 液冷机房层高（room-planning）
 
-- [ ] 打开 `ai-dc-liquid-rack.html`：液冷机柜剖面可见，不是空白；站点顶栏与大导航可用。
-- [ ] 「返回层高承重」落到 `ai-dc-liquid-requirements.html`。
-- [ ] 切换总览/正视、图层开关后场景仍在；切中英和 Light/Dark 不整页重载。
-- [ ] WebGL 不可用时显示回退说明。
+- [ ] 打开 `room-planning/clearances.html` 或主导航「液冷机房层高」：2D 剖面与液冷微模块立体可见，不是空白。
+- [ ] 立体 iframe「返回」落到本页 `#compare`；侧链 `ai-dc-liquid-rack.html` 仍可直达。
+- [ ] 切中英和 Light/Dark 不整页重载；WebGL 不可用时立体区有回退说明。
 
-### 机房液冷层高承重
+### 机房供电（room-planning）
 
-- [ ] 打开 `ai-dc-liquid-requirements.html` 或主导航「机房液冷层高承重」：层高/承重内容可见，不是空白；站点顶栏与大导航可用。
-- [ ] 「3D演示」落到 `ai-dc-liquid-rack.html`。
-- [ ] 切中英和 Light/Dark 不整页重载。
-
-### 机房供电
-
-- [ ] 打开 `ai-dc-power.html` 或主导航「机房供电」：供电场景可见，不是空白；站点顶栏与大导航可用。
+- [ ] 打开 `room-planning/power.html` 或主导航「机房供电」：供电场景可见，不是空白；站点顶栏与大导航可用。
 - [ ] 「模拟停电」后状态文案变化；「正常供电」可恢复。切中英和 Light/Dark 不整页重载。
-- [ ] WebGL 不可用时显示回退说明。
+- [ ] WebGL 不可用时显示回退说明。旧 `ai-dc-power.html` / `?tab=power` 仍可落到独立页或跳转。
 
-### 机房布局（立体）
+### 3D 数据中心布局
 
-- [ ] `ai-dc-design.html?tab=roomLayout3d` 或主导航「机房布局（立体）」：iframe 内场景可见，不是空白。
-- [ ] 子页 `?embed=1` 时自带顶栏隐藏；切中英和 Light/Dark 后场景仍在，不整页重载。
+- [ ] `room-planning/layout-3d.html` 或主导航「3D数据中心布局」：分层平面与立体模型可见，不是空白。
+- [ ] `ai-dc-design.html?tab=roomLayout3d` 仍可打开容器内立体面板；切中英和 Light/Dark 后场景仍在。
 - [ ] WebGL 不可用时显示回退说明，而不是空白或脚本报错裸奔。
 
 ### Topic
@@ -131,7 +124,7 @@ GitHub Actions：
 - [ ] `https://www.aidc2026.cn/i18n/common.zh.json` HTTP 200
 - [ ] `https://aidc2026.cn/favicon.ico` 与 `https://www.aidc2026.cn/favicon.ico` HTTP 200
 - [ ] `https://www.aidc2026.cn/robots.txt` HTTP 200，含 `User-agent: *` 与 `Allow: /`
-- [ ] `https://www.aidc2026.cn/sitemap.xml` HTTP 200，`Content-Type` 含 xml，含 9 个核心页
+- [ ] `https://www.aidc2026.cn/sitemap.xml` HTTP 200，`Content-Type` 含 xml，含 **14** 个 `<loc>`（含 5 个 `room-planning/*`）
 - [ ] `curl -sI http://aidc2026.cn/` 的 `Location` 为 `https://…`
 - [ ] 浏览器禁用 JS 后，主导航页可见 `<noscript>` 提示与静态正文，不是白屏
 

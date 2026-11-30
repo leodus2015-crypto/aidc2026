@@ -21,6 +21,8 @@
     "displayAria": "Model layer controls",
     "display": "Layers",
     "shell": "Clear Shell",
+    "openDoors": "Open Doors",
+    "closeDoors": "Close Doors",
     "water": "Water Flow",
     "power": "Power Flow",
     "dimensions": "Dimensions",
@@ -36,7 +38,7 @@
     "power": "Overhead Power",
     "powerSub": "Busway · power trays · fiber tray",
     "rack": "Liquid Micro Module",
-    "rackSub": "Dual-row cold aisle · cold-plate servers",
+    "rackSub": "Dual rows 4+2+4 · Atlas / SDEC doors",
     "water": "Underfloor Water",
     "waterSub": "Supply / return mains · DN125–200",
     "datum": "Structural slab ±0.000"
@@ -61,12 +63,12 @@
   },
   "legend": {
     "aria": "Legend and interaction guidance",
-    "supply": "Green cold fluid",
-    "return": "Red hot fluid",
+    "supply": "Blue cold fluid",
+    "return": "Red return fluid",
     "power": "A/B power feeds"
   },
   "hint": {
-    "drag": "Drag to orbit · right-drag to pan · scroll to zoom · select a component for details"
+    "drag": "Drag to orbit · right-drag to pan · click the scene first to scroll-zoom · click doors to open/close · select a component for details"
   },
   "fallback": {
     "title": "3D rendering is unavailable",
@@ -75,9 +77,21 @@
   "objects": {
     "rack": {
       "title": "Liquid-Cooled Micro Module",
-      "copy": "Fourteen liquid-cooled racks face an enclosed cold aisle with transparent roof panels, sliding end doors, in-row cooling and a monitoring screen. Every rack connects to underfloor supply/return piping and overhead A/B power.",
+      "copy": "Uses the same Atlas 950 cabinets and SDEC sliding doors as the 12 MW PoD card. Dual rows face a cold aisle; each row is 4 compute + 2 interconnect + 4 compute. Click a door leaf or use Open/Close Doors to operate the sliding doors.",
       "type": "Dual-row liquid-cooled micro module",
-      "level": "+1.000m — +3.300m"
+      "level": "+1.000m — +3.250m"
+    },
+    "compute": {
+      "title": "Atlas 950 Compute Cabinet",
+      "copy": "Same compute cabinet asset as the 12 MW PoD model; sixteen units across two rows (8 + 8).",
+      "type": "Atlas 950 SuperPoD · compute",
+      "level": "+1.000m — +3.250m"
+    },
+    "interconnect": {
+      "title": "LingQu Interconnect Cabinet",
+      "copy": "Same interconnect cabinet asset as the 12 MW PoD model; four units total (two at the center of each row).",
+      "type": "Atlas 950 SuperPoD · interconnect",
+      "level": "+1.000m — +3.250m"
     },
     "servers": {
       "title": "Liquid-Cooled Compute Nodes",
@@ -87,19 +101,19 @@
     },
     "manifold": {
       "title": "Rack Supply / Return Manifolds",
-      "copy": "Green carries cold fluid; red carries heated return fluid. Quick-connect branches serve every cold plate.",
+      "copy": "Blue carries cold fluid; red carries heated return fluid. Quick-connect branches serve every cold plate.",
       "type": "Rack-level supply / return manifolds",
       "level": "+1.100m — +3.100m"
     },
     "supply": {
-      "title": "Green Cold-Fluid Main",
-      "copy": "The green cold-fluid main enters beneath the raised floor, rises through the rack base and feeds the supply manifold.",
+      "title": "Blue Cold-Fluid Main",
+      "copy": "The blue cold-fluid main enters beneath the raised floor, rises through the rack base and feeds the supply manifold.",
       "type": "Secondary cold fluid · DN125–200",
       "level": "+0.250m — +1.100m"
     },
     "return": {
-      "title": "Red Hot-Fluid Main",
-      "copy": "Red heated fluid drops through the rack base and returns below the floor to the CDU or heat exchanger.",
+      "title": "Red Return-Fluid Main",
+      "copy": "Red return fluid drops through the rack base and returns below the floor to the CDU or heat exchanger.",
       "type": "Secondary hot fluid · DN125–200",
       "level": "+0.450m — +1.100m"
     },

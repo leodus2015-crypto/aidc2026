@@ -55,6 +55,8 @@ function initIndexPage() {
     const kvcResultGb = document.getElementById('kvcResultGb');
     const kvcResultMiB = document.getElementById('kvcResultMiB');
     const kvcResultError = document.getElementById('kvcResultError');
+    const kvcBatchError = document.getElementById('kvcBatchError');
+    const kvcSeqError = document.getElementById('kvcSeqError');
     const kvcResultFormula = document.getElementById('kvcResultFormula');
 
     const TAB_ACTIVE_CLASS =
@@ -422,6 +424,12 @@ function initIndexPage() {
       kvcHeadDimRo.value = String(prof.headDim);
     }
 
+    function setKvFieldError(el, message) {
+      if (!el) return;
+      el.hidden = !message;
+      el.textContent = message || '';
+    }
+
     function showKvInputError(message, invalidInput) {
       kvcResultGb.textContent = '--';
       kvcResultMiB.textContent = '';
@@ -430,8 +438,16 @@ function initIndexPage() {
         kvcResultError.hidden = false;
         kvcResultError.textContent = message;
       }
-      kvcBatchSize.setAttribute('aria-invalid', invalidInput === kvcBatchSize ? 'true' : 'false');
-      kvcTokenCount.setAttribute('aria-invalid', invalidInput === kvcTokenCount ? 'true' : 'false');
+      const batchInvalid = invalidInput === kvcBatchSize;
+      const seqInvalid = invalidInput === kvcTokenCount;
+      setKvFieldError(kvcBatchError, batchInvalid ? message : '');
+      setKvFieldError(kvcSeqError, seqInvalid ? message : '');
+      kvcBatchSize.setAttribute('aria-invalid', batchInvalid ? 'true' : 'false');
+      kvcTokenCount.setAttribute('aria-invalid', seqInvalid ? 'true' : 'false');
+      if (batchInvalid) kvcBatchSize.setAttribute('aria-describedby', 'kvcBatchError');
+      else kvcBatchSize.removeAttribute('aria-describedby');
+      if (seqInvalid) kvcTokenCount.setAttribute('aria-describedby', 'kvcSeqError');
+      else kvcTokenCount.removeAttribute('aria-describedby');
     }
 
     function clearKvInputError() {
@@ -439,8 +455,12 @@ function initIndexPage() {
         kvcResultError.hidden = true;
         kvcResultError.textContent = '';
       }
+      setKvFieldError(kvcBatchError, '');
+      setKvFieldError(kvcSeqError, '');
       kvcBatchSize.removeAttribute('aria-invalid');
       kvcTokenCount.removeAttribute('aria-invalid');
+      kvcBatchSize.removeAttribute('aria-describedby');
+      kvcTokenCount.removeAttribute('aria-describedby');
     }
 
     function updateKvCacheEstimate() {

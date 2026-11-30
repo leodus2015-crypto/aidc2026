@@ -1,5 +1,5 @@
-import { floors } from './wuhu-floor-layout.js?rev=stack-two-cards';
-import { drawFloor } from './wuhu-floor-diagrams.js?rev=stack-two-cards';
+import { floors } from './wuhu-floor-layout.js?rev=f1-pod-left';
+import { drawFloor } from './wuhu-floor-diagrams.js?rev=f1-pod-left';
 
 function init() {
   const root = document.querySelector('[data-rp-layout-root]');
@@ -58,7 +58,7 @@ function init() {
 let refresh;
 window.AidcI18nBootstrap.bootstrap('room-planning-layout-3d', {
   basePath: '../i18n/',
-  bundleRev: 'building-reveal-11',
+  bundleRev: '3d-audit',
   onReady() { refresh = init(); },
   onLocaleChange() { refresh?.(); },
 });

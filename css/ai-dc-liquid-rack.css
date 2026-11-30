@@ -6,9 +6,9 @@
   --panel-strong: rgba(8, 20, 32, .94);
   --line: rgba(144, 181, 203, .2);
   --cyan: #20d9ff;
-  --supply: #2ed47a;
+  --supply: #257fc0;
   --blue: #218cff;
-  --return: #ff795f;
+  --return: #d64545;
   --power-a: #ffd34e;
   --power-b: #ff6b48;
   --green: #42dda3;
@@ -295,8 +295,8 @@ html[data-theme="light"] .view-actions .back-button:focus-visible { border-color
   will-change: transform, opacity;
 }
 .scene-label.water-label { border-color: rgba(32, 217, 255, .52); color: #83efff; }
-.scene-label.supply-label { border-color: rgba(46, 212, 122, .58); color: #7bf0af; }
-.scene-label.return-label { border-color: rgba(255, 121, 95, .58); color: #ffab9a; }
+.scene-label.supply-label { border-color: rgba(37, 127, 192, .58); color: #7ec4ef; }
+.scene-label.return-label { border-color: rgba(214, 69, 69, .58); color: #f0a0a0; }
 .scene-label[hidden] { display: none; }
 .scene-label.power-label { border-color: rgba(255, 197, 65, .52); color: #ffe285; }
 .dimension-label {
@@ -391,8 +391,8 @@ html[data-theme="light"] .scene-label {
   box-shadow: 0 5px 15px rgba(56, 82, 98, .17);
 }
 html[data-theme="light"] .scene-label.water-label { color: #086a83; background: rgba(238, 253, 255, .82); }
-html[data-theme="light"] .scene-label.supply-label { color: #087a43; background: rgba(238, 255, 246, .84); }
-html[data-theme="light"] .scene-label.return-label { color: #a63725; background: rgba(255, 243, 239, .84); }
+html[data-theme="light"] .scene-label.supply-label { color: #1a6a9e; background: rgba(236, 246, 252, .84); }
+html[data-theme="light"] .scene-label.return-label { color: #a82828; background: rgba(255, 241, 241, .84); }
 html[data-theme="light"] .scene-label.power-label { color: #8a5700; background: rgba(255, 250, 230, .84); }
 html[data-theme="light"] .dimension-label { color: #b13b32; border-color: rgba(203, 68, 57, .42); background: rgba(255, 246, 244, .92); }
 html[data-theme="light"] .dimension-label small { color: #91534d; }

@@ -12,4 +12,6 @@
 | `a02-palette` | 与园区 campus A02 一致的色板 |
 | `rack-42u` / `atlas950-superpod` / `sdec-micro-module-door` | 产品 GLB，详见 `assets/mdes-3d/catalog.json` |
 
+产品 GLB 经 `scripts/stamp-mdes-3d.py` 写入溯源元数据与亚视觉几何指纹；台账见 `data/mdes-3d-fingerprints.json`，说明见 [`assets/mdes-3d/README.md`](../../assets/mdes-3d/README.md)。
+
 渲染入口仍在 `room-planning/renderers/`（按 `data-renderer` 懒加载）；零件模块只提供几何/材质，不挂页面生命周期。

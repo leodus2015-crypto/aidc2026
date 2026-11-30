@@ -258,6 +258,35 @@ html[data-theme='dark'] .rp-layout-sections {
   overflow: hidden;
 }
 
+/* Click-to-activate: wheel zooms 3D only while the viewer card is focused */
+.rp-renderer.is-orbit-active,
+.rp-viewport.is-orbit-active,
+.power-viewport.is-orbit-active {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.rp-viewport[data-orbit-iframe-gate]:not(.is-orbit-active) {
+  cursor: pointer;
+}
+
+.rp-viewport[data-orbit-iframe-gate]:not(.is-orbit-active)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.rp-renderer:not(.is-orbit-active) canvas,
+.power-viewport:not(.is-orbit-active) canvas {
+  touch-action: pan-y;
+}
+
+.rp-renderer.is-orbit-active canvas,
+.power-viewport.is-orbit-active canvas {
+  touch-action: none;
+}
+
 .rp-viewport[hidden] {
   display: none !important;
 }

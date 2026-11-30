@@ -22,7 +22,7 @@
     "showVoltages": "Show Voltages",
     "hideVoltages": "Hide Voltages",
     "reset": "Reset View",
-    "hint": "Drag to rotate · Scroll to zoom · Click equipment for details"
+    "hint": "Drag to rotate · Click the scene first to scroll-zoom · Click equipment for details"
   },
   "info": {
     "title": "Power System Overview",

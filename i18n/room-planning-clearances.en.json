@@ -1,15 +1,10 @@
 {
   "meta": {
-    "title": "Clearances & Loads · AI Data Center",
+    "title": "Liquid Hall Height · AI Data Center",
     "description": "Current and future liquid-cooled data hall height and slab load requirements, with an interactive 3D module."
   },
-  "hero": {
-    "eyebrow": "CLEARANCES · LOADS",
-    "title": "Clearances & Loads",
-    "lead": "Compare current and future floor-to-floor height, clearance below beams and slab load. Explore piping, racks and cable trays in the 3D module."
-  },
   "drawings": {
-    "title": "Liquid Cooling Height & Load (2D)",
+    "title": "Liquid Cooling Height & Load",
     "lead": "Compare current deployment requirements with space and load reserves for future hardware."
   },
   "model": {
@@ -17,7 +12,7 @@
   },
   "related": {
     "title": "Related",
-    "overview": "Campus overview",
+    "overview": "Data Center Overview",
     "layout2d": "2D layout",
     "layout3d": "3D layout"
   }

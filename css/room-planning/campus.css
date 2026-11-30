@@ -26,6 +26,21 @@
   cursor: grabbing;
 }
 
+/* Click-to-activate: wheel zooms only while the schematic is focused */
+.rp-campus.is-campus-active {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.rp-campus:not(.is-campus-active) .rp-campus-stage canvas {
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.rp-campus.is-campus-active .rp-campus-stage canvas {
+  touch-action: none;
+}
+
 .rp-campus .rp-placeholder {
   height: 100%;
   align-content: center;

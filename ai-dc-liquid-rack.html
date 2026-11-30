@@ -9,15 +9,15 @@
   <meta name="theme-color" content="#07111d" />
   <link rel="canonical" href="https://www.aidc2026.cn/ai-dc-liquid-rack.html" />
   <title>机房液冷（立体） · AI Data Center</title>
-  <script src="js/aidc-theme.js?v=105"></script>
-  <script src="js/embed-mode.js?v=105"></script>
-  <script src="js/theme-switch.js?v=105"></script>
+  <script src="js/aidc-theme.js?v=106"></script>
+  <script src="js/embed-mode.js?v=106"></script>
+  <script src="js/theme-switch.js?v=106"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="js/aidc-asset-version.js?v=105"></script>
-  <script src="js/aidc-locale-bridge.js?v=105"></script>
-  <link rel="stylesheet" href="css/theme.css?v=105" />
-  <link rel="stylesheet" href="css/embed.css?v=105" />
-  <link rel="stylesheet" href="css/ai-dc-liquid-rack.css?v=105" />
+  <script src="js/aidc-asset-version.js?v=106"></script>
+  <script src="js/aidc-locale-bridge.js?v=106"></script>
+  <link rel="stylesheet" href="css/theme.css?v=106" />
+  <link rel="stylesheet" href="css/embed.css?v=106" />
+  <link rel="stylesheet" href="css/ai-dc-liquid-rack.css?v=106&amp;rev=pipe-blue-red" />
 </head>
 <body data-i18n-page="ai-dc-liquid-rack">
   <noscript>
@@ -29,7 +29,7 @@
       data-i18n-aria-label="nav.aria"
       aria-label="主导航"
     >
-      <a href="ai-dc-design.html" class="flex min-w-0 shrink-0 items-center" data-i18n-aria-label="nav.homeAria" aria-label="AIDC 2026 · 首页">
+      <a href="room-planning/overview.html" class="flex min-w-0 shrink-0 items-center" data-i18n-aria-label="nav.homeAria" aria-label="AIDC 2026 · 首页">
         <img
           src="aidc2026-logo.svg"
           alt="AIDC 2026 · AI Data Center"
@@ -42,7 +42,7 @@
         <ul class="flex flex-wrap items-center gap-6 text-sm font-semibold">
           <li>
             <a
-              href="ai-dc-design.html"
+              href="room-planning/overview.html"
               class="inline-block border-b-2 border-blue-600 pb-1 text-blue-700"
               aria-current="page"
               data-i18n="nav.aiDcLayout"
@@ -113,6 +113,7 @@
       <div class="card-body">
         <div class="display-grid">
           <button type="button" id="toggle-shell" class="active" aria-pressed="true" data-i18n="controls.shell">透明外壳</button>
+          <button type="button" id="toggle-doors" aria-pressed="false" data-i18n="controls.openDoors" disabled>打开滑门</button>
           <button type="button" id="toggle-water" class="active" aria-pressed="true" data-i18n="controls.water">动态水路</button>
           <button type="button" id="toggle-power" class="active" aria-pressed="true" data-i18n="controls.power">动态电路</button>
           <button type="button" id="toggle-dimensions" class="active" aria-pressed="true" data-i18n="controls.dimensions">尺寸标注</button>
@@ -138,8 +139,8 @@
 
     <section class="glass bottom-bar" data-i18n-aria-label="legend.aria" aria-label="图例与操作提示">
       <div class="legend">
-        <span><i class="supply"></i><b data-i18n="legend.supply">绿色冷液</b></span>
-        <span><i class="return"></i><b data-i18n="legend.return">红色热液</b></span>
+        <span><i class="supply"></i><b data-i18n="legend.supply">蓝色冷液</b></span>
+        <span><i class="return"></i><b data-i18n="legend.return">红色回液</b></span>
         <span><i class="electric"></i><b data-i18n="legend.power">A/B 路供电</b></span>
       </div>
       <p data-i18n="hint.drag">左键拖动旋转 · 右键平移 · 滚轮缩放 · 点击组件查看详情</p>
@@ -172,10 +173,10 @@
       }
     }
   </script>
-  <script src="js/i18n.js?v=105"></script>
-  <script src="js/lang-switch.js?v=105"></script>
-  <script src="js/aidc-mega-nav.js?v=105"></script>
-  <script src="js/i18n-bootstrap.js?v=105"></script>
+  <script src="js/i18n.js?v=106"></script>
+  <script src="js/lang-switch.js?v=106"></script>
+  <script src="js/aidc-mega-nav.js?v=106&rev=liquid-hall-height"></script>
+  <script src="js/i18n-bootstrap.js?v=106"></script>
   <script>
     (() => {
       const revealFallback = () => {
@@ -193,7 +194,7 @@
       window.setTimeout(revealFallback, 12000);
     })();
   </script>
-  <script type="module" src="js/ai-dc-liquid-rack.js?v=105&amp;rev=liquid-sections"></script>
+  <script type="module" src="js/ai-dc-liquid-rack.js?v=106&amp;rev=pipe-blue-red"></script>
 </body>
 </html>
 

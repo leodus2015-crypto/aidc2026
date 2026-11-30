@@ -12,7 +12,7 @@ function refreshLocale() {
 
 window.AidcI18nBootstrap.bootstrap('room-planning-overview', {
   basePath: '../i18n/',
-  bundleRev: 'marker-model',
+  bundleRev: 'compare-logic-copy',
   onReady() {
     refreshLocale();
     window.AidcRpRendererHost?.ensureVisibleRenderers(document);

@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "园区与方案总览 · AI Data Center",
-    "description": "AIDC 园区与 2D/3D 两种数据中心布局总览与选型对比。"
+    "title": "数据中心总览 · AI Data Center",
+    "description": "AIDC 数据中心总览与 2D/3D 两种布局选型对比。"
   },
   "campus": {
     "title": "AI DC示意图",
     "fallback": "查看公开园区鸟瞰参考图",
     "reset": "重置视角",
-    "controls": "拖动旋转，滚轮或双指缩放。点击楼栋标签进入对应立体模型。",
+    "controls": "拖动旋转；点击示意图后可用滚轮或双指缩放。点击楼栋标签进入对应立体模型。页面滚轮默认滚动整页。",
     "focus": "查看楼栋细节",
     "marker2dAria": "A01 · 2D 数据中心楼立体模型",
     "marker3dAria": "A02 · 3D 数据中心楼立体模型"
@@ -49,8 +49,8 @@
     "col2d": "2D 布局",
     "col3d": "3D 布局",
     "rowLogic": "布置逻辑",
-    "val2dLogic": "同层 IT + 机电，标准层重复",
-    "val3dLogic": "按功能分层，跨层供电路径",
+    "val2dLogic": "同层 IT + 制冷 + 配电，采用标准布局，每层一致",
+    "val3dLogic": "按功能分层，跨层供电、供冷",
     "rowHeight": "层高",
     "val2dHeight": "按典型机房层统一口径",
     "val3dHeight": "按功能层分别定义",

@@ -4,16 +4,18 @@
   const MENUS = {
     'ai-dc-design.html': {
       id: 'ai-dc',
+      // Home / AI DC规划 now lands on 数据中心总览; keep design page for ?tab= tools.
+      triggerEndsWith: ['ai-dc-design.html', '/room-planning/overview.html', '/overview.html'],
       columns: [
         {
           titleKey: 'nav.menu.roomPlanning',
           title: '机房规划',
           links: [
-            ['nav.menu.campusOverview', '园区与方案总览', 'room-planning/overview.html'],
+            ['nav.menu.campusOverview', '数据中心总览', 'room-planning/overview.html'],
             ['nav.menu.layout2d', '2D数据中心布局', 'room-planning/layout-2d.html'],
             ['nav.menu.layout3d', '3D数据中心布局', 'room-planning/layout-3d.html'],
             ['nav.menu.campusPower', '机房供电', 'room-planning/power.html'],
-            ['nav.menu.clearances', '机房层高承重', 'room-planning/clearances.html'],
+            ['nav.menu.clearances', '液冷机房层高', 'room-planning/clearances.html'],
           ],
         },
         {
@@ -255,9 +257,10 @@
     }
 
     Object.entries(MENUS).forEach(([href, menu]) => {
+      const ends = menu.triggerEndsWith || [`/${href}`, href];
       const trigger = Array.from(primary.querySelectorAll(':scope > li > a')).find((link) => {
-        const url = new URL(link.href, global.location.href);
-        return url.pathname.endsWith(`/${href}`);
+        const path = new URL(link.href, global.location.href).pathname;
+        return ends.some((suffix) => path.endsWith(suffix) || path.endsWith(`/${href}`));
       });
       const item = trigger?.closest('li');
       if (!trigger || !item) return;

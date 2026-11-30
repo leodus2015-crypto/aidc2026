@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-30T11:59:34+08:00",
+  "owner": "AIDC 2026",
+  "site": "https://www.aidc2026.cn",
+  "license": "Internal / site display on aidc2026.cn. Redistribution, sublicensing, or use in third-party products requires written permission.",
+  "amplitude_m": 2e-05,
+  "assets": [
+    {
+      "path": "assets/mdes-3d/atlas850e/atlas850e-rack.gltf",
+      "assetId": "atlas850e.atlas850e-rack",
+      "sha256": "2e4e7cd461bcf09b69ae256f0857f4b4afc2b5e26d87f2833596a445bd8bd9c0",
+      "bytes": 7263,
+      "fingerprintId": "6b2208138723ee82",
+      "fingerprintApplied": false,
+      "fingerprintVertices": 0
+    },
+    {
+      "path": "assets/mdes-3d/atlas950-superpod/atlas950-compute.glb",
+      "assetId": "atlas950-superpod.atlas950-compute",
+      "sha256": "2aa3a019bb1236f64d2eaca21eb8b850fcaaccc74f96521620dc77456377dff9",
+      "bytes": 1326212,
+      "fingerprintId": "3550f5b0ba4f4c4b",
+      "fingerprintApplied": true,
+      "fingerprintVertices": 43840
+    },
+    {
+      "path": "assets/mdes-3d/atlas950-superpod/atlas950-interconnect.glb",
+      "assetId": "atlas950-superpod.atlas950-interconnect",
+      "sha256": "4ccd2dab4a81d4798b92a48b45c664ea5ea1eac38e9058ed596e7723e24ed44e",
+      "bytes": 763560,
+      "fingerprintId": "f5b392e63ae73f24",
+      "fingerprintApplied": true,
+      "fingerprintVertices": 24768
+    },
+    {
+      "path": "assets/mdes-3d/ce8865/CE8865-4C_Web_AR.glb",
+      "assetId": "ce8865.CE8865-4C_Web_AR",
+      "sha256": "2647acc821480cffdd6739f91d949af22ebe2308458e34148e405a678582075e",
+      "bytes": 28278472,
+      "fingerprintId": "1b933c5a753fe839",
+      "fingerprintApplied": true,
+      "fingerprintVertices": 405430
+    },
+    {
+      "path": "assets/mdes-3d/oceanstor-a600/oceanstor-a600-rack.gltf",
+      "assetId": "oceanstor-a600.oceanstor-a600-rack",
+      "sha256": "d268ea13e7807ded29e54f5d7e44783c79e5dd1be21f142310e88b61ee38d2bf",
+      "bytes": 124238,
+      "fingerprintId": "36d9237456b74781",
+      "fingerprintApplied": false,
+      "fingerprintVertices": 0
+    },
+    {
+      "path": "assets/mdes-3d/rack-42u/rack-42u-open-lod.glb",
+      "assetId": "rack-42u.rack-42u-open-lod",
+      "sha256": "8b0e8d9dbc098753031502a7756540e74b102a0035953b526903e59ef5da5948",
+      "bytes": 67136,
+      "fingerprintId": "e931eb313c66a0ea",
+      "fingerprintApplied": true,
+      "fingerprintVertices": 3996
+    },
+    {
+      "path": "assets/mdes-3d/rack-42u/rack-42u-open.glb",
+      "assetId": "rack-42u.rack-42u-open",
+      "sha256": "bdcaa623e09b7cfb9ba280acfdcce82c2cccf2737b47922c6c67b2d484eddac5",
+      "bytes": 281464,
+      "fingerprintId": "e1ea18195403355e",
+      "fingerprintApplied": true,
+      "fingerprintVertices": 17400
+    },
+    {
+      "path": "assets/mdes-3d/sdec/micro-module-sliding-door.glb",
+      "assetId": "sdec.micro-module-sliding-door",
+      "sha256": "f863958a57fc4d0a0e214ed71dae0b254e819dd06511c1937c6343875d43b6bb",
+      "bytes": 52604,
+      "fingerprintId": "f8fc86edd581fe27",
+      "fingerprintApplied": true,
+      "fingerprintVertices": 1536
+    }
+  ]
+}

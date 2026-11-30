@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
+import { bindOrbitControlsGate } from '../room-planning/renderers/orbit-gate.js?rev=orbit-gate-1';
 
 const host = document.getElementById('scene-host');
 const loading = document.getElementById('loading');
@@ -56,6 +57,7 @@ let labelRenderer;
 let scene;
 let camera;
 let controls;
+let orbitGate;
 let modelRoot;
 let hemisphereLight;
 let sunLight;
@@ -1519,6 +1521,10 @@ function initScene() {
   controls.addEventListener('start', () => {
     cameraAnimating = false;
     tooltipEl.hidden = true;
+  });
+  orbitGate?.dispose();
+  orbitGate = bindOrbitControlsGate(controls, host, {
+    ignoreSelector: '#scene-actions, button, a, .reference-image',
   });
 
   hemisphereLight = new THREE.HemisphereLight(0xb9e6ff, 0x0f241e, 2.15);

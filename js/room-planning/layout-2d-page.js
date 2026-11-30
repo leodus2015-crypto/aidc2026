@@ -13,6 +13,7 @@
     root.querySelectorAll('iframe').forEach((frame) => {
       frame.addEventListener('load', syncLocale);
     });
+    global.AidcOrbitIframeGate?.bindAll?.(root);
     syncLocale();
   }
 

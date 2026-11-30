@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { buildCampus, hallMarkers } from './campus-model.js?rev=marker-model';
+import { bindOrbitControlsGate } from './orbit-gate.js?rev=orbit-gate-1';
 
 export function mount(el) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -47,6 +48,15 @@ export function mount(el) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   el.append(stage);
 
+  const orbitGate = bindOrbitControlsGate(controls, el, {
+    stage,
+    activeClass: 'is-campus-active',
+    ignoreSelector: '.rp-campus-tools, .rp-campus-marker',
+    onChange(on) {
+      stage.classList.toggle('is-campus-active', on);
+    },
+  });
+
   function draw() {
     renderer.render(scene, camera);
     markers.forEach(({ x, z, h, label }) => {
@@ -74,10 +84,6 @@ export function mount(el) {
     positionCamera([57, 3, 61], [0, 62, 145], 1.18);
   }
 
-  function focusHalls() {
-    positionCamera([57, 3, 63], [48, 47, 78], 1.25);
-  }
-
   function resize(resetCamera = false) {
     camera.aspect = stage.clientWidth / Math.max(stage.clientHeight, 1);
     camera.updateProjectionMatrix();
@@ -87,9 +93,6 @@ export function mount(el) {
   }
 
   const resetButton = el.querySelector('[data-campus-reset]');
-  const focusButton = el.querySelector('[data-campus-focus]');
-  focusButton.hidden = false;
-  focusButton.addEventListener('click', focusHalls);
   resetButton.hidden = false;
   resetButton.addEventListener('click', reset);
   controls.addEventListener('change', draw);
@@ -101,10 +104,9 @@ export function mount(el) {
     resize: () => resize(),
     unmount() {
       observer.disconnect();
+      orbitGate.dispose();
       resetButton.removeEventListener('click', reset);
       resetButton.hidden = true;
-      focusButton.hidden = true;
-      focusButton.removeEventListener('click', focusHalls);
       markers.forEach(({ label }) => { label.hidden = true; });
       controls.dispose();
       const geometries = new Set();

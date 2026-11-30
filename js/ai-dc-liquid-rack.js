@@ -1,6 +1,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
+import { bindOrbitControlsGate } from '../room-planning/renderers/orbit-gate.js?rev=orbit-gate-1';
+import {
+  liquidModuleMetrics,
+  mountLiquidModuleAtlas,
+} from '../room-planning/renderers/liquid-module-atlas.js?rev=liquid-atlas-3';
 
 const root = document.getElementById('scene');
 const loading = document.getElementById('loading');
@@ -8,6 +13,7 @@ const fallback = document.getElementById('fallback');
 
 let renderer;
 const localeReady = window.AidcI18nBootstrap.bootstrap('ai-dc-liquid-rack', {
+  bundleRev: 'pipe-blue-red',
   onReady() {
     if (!renderer) return;
     applyCanvasAria();
@@ -30,6 +36,7 @@ const localeReady = window.AidcI18nBootstrap.bootstrap('ai-dc-liquid-rack', {
     updateCardsButton();
     updateIndividualCardButtons();
     updateDimensionLabels();
+    refreshDoorButton();
   },
 });
 
@@ -94,6 +101,11 @@ controls.target.set(0, 2.3, 0);
 controls.minDistance = 4.4;
 controls.maxDistance = 24;
 controls.maxPolarAngle = Math.PI * 0.62;
+const orbitGateRoot = document.querySelector('.viewer') || root.parentElement || root;
+bindOrbitControlsGate(controls, orbitGateRoot, {
+  stage: root,
+  ignoreSelector: 'button, a, .panel, .cards, aside, nav',
+});
 
 const hemisphereLight = new THREE.HemisphereLight(0xdff7ff, 0x07101a, 2.25);
 scene.add(hemisphereLight);
@@ -128,8 +140,8 @@ const materials = {
     color: 0x8bdff1, transparent: true, opacity: .16, roughness: .12, metalness: .05,
     transmission: .12, side: THREE.DoubleSide, depthWrite: false
   }),
-  supply: new THREE.MeshStandardMaterial({ color: 0x36e98a, emissive: 0x078a49, emissiveIntensity: 1.35, roughness: .22, metalness: .3 }),
-  return: new THREE.MeshStandardMaterial({ color: 0xff795f, emissive: 0xb43724, emissiveIntensity: .9, roughness: .27, metalness: .28 }),
+  supply: new THREE.MeshStandardMaterial({ color: 0x257fc0, emissive: 0x0d4f80, emissiveIntensity: 1.1, roughness: .22, metalness: .3 }),
+  return: new THREE.MeshStandardMaterial({ color: 0xd64545, emissive: 0x8a1c1c, emissiveIntensity: .95, roughness: .27, metalness: .28 }),
   powerA: new THREE.MeshStandardMaterial({ color: 0xffd34e, emissive: 0xa66b00, emissiveIntensity: .8, roughness: .3, metalness: .42 }),
   powerB: new THREE.MeshStandardMaterial({ color: 0xff6b48, emissive: 0x9c2415, emissiveIntensity: .8, roughness: .3, metalness: .42 }),
   fiber: new THREE.MeshStandardMaterial({ color: 0x44e09a, emissive: 0x087342, emissiveIntensity: .72, roughness: .38, metalness: .32 }),
@@ -249,157 +261,13 @@ for (const x of [-4.5, -3, -1.5, 0, 1.5, 3, 4.5]) {
 }
 addSceneLabel(floorComponent, 'objects.floor.title', '', new THREE.Vector3(-3.7, 1.15, 2.4), 'water');
 
-// Rack frame, transparent enclosure and detailed compute nodes.
-const rack = component('rack');
-const rackW = .82;
-const rackD = 1.28;
-const rackBottom = 1;
-const rackTop = 3.3;
-for (const x of [-rackW / 2, rackW / 2]) {
-  for (const z of [-rackD / 2, rackD / 2]) {
-    meshBox(.055, 2.16, .055, materials.darkSteel, new THREE.Vector3(x, 1.925, z), rack);
-  }
-}
-meshBox(rackW + .08, .09, rackD + .08, materials.steel, new THREE.Vector3(0, .845, 0), rack);
-meshBox(rackW + .08, .09, rackD + .08, materials.steel, new THREE.Vector3(0, 3.005, 0), rack);
-for (const [w, h, d, x, y, z] of [
-  [rackW, 2.07, .018, 0, 1.925, -rackD / 2],
-  [.018, 2.07, rackD, -rackW / 2, 1.925, 0],
-  [.018, 2.07, rackD, rackW / 2, 1.925, 0],
-]) {
-  const shell = meshBox(w, h, d, materials.glass.clone(), new THREE.Vector3(x, y, z), rack);
-  shell.raycast = () => {};
-  shell.userData.shellPart = true;
-  shellParts.push(shell);
-}
-const frontDoor = meshBox(rackW, 2.07, .018, materials.glass.clone(), new THREE.Vector3(0, 1.925, rackD / 2), rack);
-frontDoor.raycast = () => {};
-frontDoor.userData.shellPart = true;
-shellParts.push(frontDoor);
-const doorGrid = new THREE.GridHelper(2.02, 18, 0x6e8796, 0x304b5b);
-doorGrid.scale.set(.42, 1, .64);
-doorGrid.rotation.x = Math.PI / 2;
-doorGrid.rotation.z = Math.PI / 2;
-doorGrid.position.set(0, 1.925, rackD / 2 + .012);
-doorGrid.material.transparent = true;
-doorGrid.material.opacity = .42;
-doorGrid.raycast = () => {};
-doorGrid.userData.shellPart = true;
-rack.add(doorGrid);
-shellParts.push(doorGrid);
-
-const servers = component('servers');
-const nodeCount = 10;
-for (let index = 0; index < nodeCount; index += 1) {
-  const y = 1.05 + index * .176;
-  const chassis = meshBox(.68, .135, 1.03, materials.server.clone(), new THREE.Vector3(0, y, 0), servers);
-  const face = meshBox(.62, .092, .018, materials.black.clone(), new THREE.Vector3(0, y, .525), servers);
-  for (let led = 0; led < 4; led += 1) {
-    const ledMat = new THREE.MeshBasicMaterial({ color: led % 2 ? 0x20d9ff : 0x55e39e });
-    meshBox(.018, .018, .014, ledMat, new THREE.Vector3(-.25 + led * .055, y, .54), servers);
-  }
-  chassis.userData.nodeIndex = index;
-  chassis.userData.serverBody = true;
-  face.userData.nodeIndex = index;
-  face.userData.serverFace = true;
-}
-
-// Internal rack manifolds, cold-plate branches and quick-connects.
-const manifold = component('manifold', waterGroup);
-makeCylinderBetween(new THREE.Vector3(.3, .9, -.48), new THREE.Vector3(.3, 2.9, -.48), .035, materials.supply, manifold);
-makeCylinderBetween(new THREE.Vector3(-.3, .9, -.48), new THREE.Vector3(-.3, 2.9, -.48), .035, materials.return, manifold);
-for (let index = 0; index < nodeCount; index += 1) {
-  const y = 1.05 + index * .176;
-  makeStaticTube([
-    new THREE.Vector3(.3, y, -.48), new THREE.Vector3(.12, y, -.48), new THREE.Vector3(.12, y, -.18)
-  ], .012, materials.supply, manifold);
-  makeStaticTube([
-    new THREE.Vector3(-.12, y, -.18), new THREE.Vector3(-.12, y + .035, -.48), new THREE.Vector3(-.3, y + .035, -.48)
-  ], .012, materials.return, manifold);
-  const coldPlate = meshBox(.25, .025, .3, materials.supply.clone(), new THREE.Vector3(0, y, -.05), manifold);
-  coldPlate.material.emissiveIntensity = .4;
-}
-addSceneLabel(manifold, 'objects.manifold.title', 'water-label', new THREE.Vector3(.58, 2.55, -.48), 'water');
-
-// Underfloor supply and return mains rise vertically through the rack base.
-const supplyRoute = makeFlowRoute({
-  key: 'supply', color: 0x36e98a, radius: .105, parent: waterGroup,
-  points: [
-    new THREE.Vector3(-5.1, .27, .34), new THREE.Vector3(3.1, .27, .34)
-  ]
-});
-const returnRoute = makeFlowRoute({
-  key: 'return', color: 0xff5548, radius: .095, parent: waterGroup, direction: -1,
-  points: [
-    new THREE.Vector3(-5.1, .52, -.18), new THREE.Vector3(3.1, .52, -.18)
-  ]
-});
-for (const x of [-3.9, -2.2, -.8]) {
-  const valve = new THREE.Mesh(new THREE.TorusGeometry(.135, .025, 8, 18), materials.steel);
-  valve.position.set(x, .27, .34);
-  valve.rotation.y = Math.PI / 2;
-  supplyRoute.add(valve);
-}
-addSceneLabel(supplyRoute, 'objects.supply.title', 'water-label supply-label', new THREE.Vector3(-3.7, .1, .34), 'water');
-addSceneLabel(returnRoute, 'objects.return.title', 'water-label return-label', new THREE.Vector3(-3.7, .72, -.18), 'water');
-
-// Dual vertical PDUs inside the rack.
-const rackPower = component('busway', powerGroup);
-meshBox(.055, 1.82, .055, materials.powerA, new THREE.Vector3(-.34, 1.96, -.54), rackPower);
-meshBox(.055, 1.82, .055, materials.powerB, new THREE.Vector3(.34, 1.96, -.54), rackPower);
-for (let index = 0; index < nodeCount; index += 1) {
-  const y = 1.05 + index * .176;
-  makeStaticTube([new THREE.Vector3(-.34, y, -.54), new THREE.Vector3(-.27, y, -.28)], .008, materials.powerA, rackPower);
-  makeStaticTube([new THREE.Vector3(.34, y, -.54), new THREE.Vector3(.27, y, -.28)], .008, materials.powerB, rackPower);
-}
-
-// Dual rows face a shared enclosed aisle. Every rack retains its liquid nodes,
-// manifolds and A/B PDUs; layer controls apply to all copies.
-const rackXs = [-2.7, -1.8, -.9, 0, .9, 1.8, 2.7];
+// Atlas 950 cabinets + SDEC sliding doors (same assets as 12 MW PoD): dual rows, each 4C+2I+4C.
+const atlasMetrics = liquidModuleMetrics();
+const rackBottom = atlasMetrics.raisedFloor;
+const rackTop = atlasMetrics.rackTop;
 const rackCells = [];
-const serverAssemblies = [servers];
-const prototypes = [rack, servers, manifold, rackPower];
-for (const [rowIndex, z] of [-1.45, 1.45].entries()) {
-  for (const x of rackXs) {
-    const rotation = rowIndex === 0 ? 0 : Math.PI;
-    const cell = { x, z, rotation };
-    rackCells.push(cell);
-    const first = rackCells.length === 1;
-    prototypes.forEach((source, index) => {
-      const assembly = first ? source : source.clone(true);
-      if (!first) {
-        const labels = [];
-        assembly.traverse((object) => { if (object.isCSS2DObject) labels.push(object); });
-        labels.forEach((label) => label.removeFromParent());
-        assembly.traverse((object) => {
-          if (object.userData.shellPart) {
-            object.raycast = () => {};
-            shellParts.push(object);
-          }
-        });
-        source.parent.add(assembly);
-        selectable.push(assembly);
-        if (index === 1) serverAssemblies.push(assembly);
-      }
-      assembly.position.set(x, .2, z);
-      assembly.rotation.y = rotation;
-    });
-  }
-}
-function cellPoint(cell, x, y, z) {
-  const sign = cell.rotation === 0 ? 1 : -1;
-  return new THREE.Vector3(cell.x + sign * x, y, cell.z + sign * z);
-}
-for (const cell of rackCells) {
-  const inlet = cellPoint(cell, .3, 1.1, -.48);
-  const outlet = cellPoint(cell, -.3, 1.1, -.48);
-  makeFlowRoute({ key: 'supply', color: 0x36e98a, radius: .035, parent: waterGroup, particles: 3,
-    points: [new THREE.Vector3(inlet.x, .27, .34), new THREE.Vector3(inlet.x, .27, inlet.z), inlet] });
-  makeFlowRoute({ key: 'return', color: 0xff5548, radius: .032, parent: waterGroup, particles: 3, direction: -1,
-    points: [new THREE.Vector3(outlet.x, .52, -.18), new THREE.Vector3(outlet.x, .52, outlet.z), outlet] });
-}
+const serverAssemblies = [];
 const microModule = component('rack');
-microModule.position.y = .2;
 const enclosureGlass = materials.glass.clone();
 enclosureGlass.opacity = .3;
 function enclosurePanel(w, h, d, position) {
@@ -408,63 +276,94 @@ function enclosurePanel(w, h, d, position) {
   shellParts.push(panel);
   return panel;
 }
-meshBox(6.6, .06, 1.55, materials.tile, new THREE.Vector3(0, .81, 0), microModule);
-for (const z of [-.79, .79]) {
-  meshBox(6.8, .08, .08, materials.darkSteel, new THREE.Vector3(0, 3.13, z), microModule);
+const moduleWidth = atlasMetrics.moduleHalfWidth * 2;
+const moduleDepth = atlasMetrics.aisleClear + atlasMetrics.rack.depth * 2 + 0.16;
+meshBox(moduleWidth, .06, moduleDepth, materials.tile, new THREE.Vector3(0, rackBottom - .19, 0), microModule);
+for (const z of [-moduleDepth / 2 + .08, moduleDepth / 2 - .08]) {
+  meshBox(moduleWidth + .2, .08, .08, materials.darkSteel, new THREE.Vector3(0, rackTop + .08, z), microModule);
 }
-for (const x of rackXs) {
-  enclosurePanel(.86, .025, 1.55, new THREE.Vector3(x, 3.13, 0));
-  meshBox(.04, .04, 1.6, materials.steel, new THREE.Vector3(x + .44, 3.15, 0), microModule);
-}
-for (const x of [-3.3, 3.3]) {
-  for (const z of [-.79, 0, .79]) {
-    meshBox(.055, 2.32, .055, materials.darkSteel, new THREE.Vector3(x, 1.97, z), microModule);
+enclosurePanel(moduleWidth, .025, moduleDepth - .12, new THREE.Vector3(0, rackTop + .08, 0));
+for (const x of [-atlasMetrics.moduleHalfWidth, atlasMetrics.moduleHalfWidth]) {
+  for (const z of [-moduleDepth / 2 + .08, 0, moduleDepth / 2 - .08]) {
+    meshBox(.055, atlasMetrics.rack.height + .1, .055, materials.darkSteel, new THREE.Vector3(x, rackBottom + atlasMetrics.rack.height / 2, z), microModule);
   }
-  for (const z of [-.4, .4]) enclosurePanel(.025, 2.22, .73, new THREE.Vector3(x, 1.96, z));
-  meshBox(.08, .32, .035, materials.steel, new THREE.Vector3(x + .04, 1.92, .1), microModule);
-  meshBox(.09, .1, 1.75, materials.steel, new THREE.Vector3(x, 3.17, 0), microModule);
+  enclosurePanel(.025, atlasMetrics.rack.height, moduleDepth * .42, new THREE.Vector3(x, rackBottom + atlasMetrics.rack.height / 2, -moduleDepth * .22));
+  enclosurePanel(.025, atlasMetrics.rack.height, moduleDepth * .42, new THREE.Vector3(x, rackBottom + atlasMetrics.rack.height / 2, moduleDepth * .22));
 }
-// Integrated row-end cooling and monitoring give the module its familiar form.
-for (const x of [-3.75, 3.75]) {
-  for (const z of [-1.45, 1.45]) {
-    meshBox(.72, 2.25, 1.28, materials.darkSteel, new THREE.Vector3(x, 1.925, z), microModule);
-    const faceZ = z + (z < 0 ? .65 : -.65);
-    for (let y = 1; y < 2.9; y += .12) meshBox(.6, .035, .025, materials.black, new THREE.Vector3(x, y, faceZ), microModule);
-    meshBox(.48, .028, .028, materials.fiber, new THREE.Vector3(x, 2.92, faceZ), microModule);
+addSceneLabel(microModule, 'objects.rack.title', '', new THREE.Vector3(0, rackTop + .2, .2));
+
+// Underfloor supply and return mains; per-cabinet risers attach after Atlas cabinets load.
+const supplyRoute = makeFlowRoute({
+  key: 'supply', color: 0x257fc0, radius: .105, parent: waterGroup,
+  points: [
+    new THREE.Vector3(-3.2, .27, .34), new THREE.Vector3(2.2, .27, .34)
+  ]
+});
+const returnRoute = makeFlowRoute({
+  key: 'return', color: 0xd64545, radius: .095, parent: waterGroup, direction: -1,
+  points: [
+    new THREE.Vector3(-3.2, .52, -.18), new THREE.Vector3(2.2, .52, -.18)
+  ]
+});
+for (const x of [-2.2, -1.1, 0]) {
+  const valve = new THREE.Mesh(new THREE.TorusGeometry(.135, .025, 8, 18), materials.steel);
+  valve.position.set(x, .27, .34);
+  valve.rotation.y = Math.PI / 2;
+  supplyRoute.add(valve);
+}
+addSceneLabel(supplyRoute, 'objects.supply.title', 'water-label supply-label', new THREE.Vector3(-2.4, .1, .34), 'water');
+addSceneLabel(returnRoute, 'objects.return.title', 'water-label return-label', new THREE.Vector3(-2.4, .72, -.18), 'water');
+
+function cellPoint(cell, x, y, z) {
+  const sign = Math.abs(cell.rotation) < 0.01 ? 1 : -1;
+  return new THREE.Vector3(cell.x + sign * x, y, cell.z + sign * z);
+}
+
+function attachCabinetUtilities(cells) {
+  rackCells.length = 0;
+  rackCells.push(...cells);
+  for (const cell of cells) {
+    const inlet = cellPoint(cell, .22, rackBottom + .12, -atlasMetrics.rack.depth * .32);
+    const outlet = cellPoint(cell, -.22, rackBottom + .12, -atlasMetrics.rack.depth * .32);
+    makeFlowRoute({ key: 'supply', color: 0x257fc0, radius: .035, parent: waterGroup, particles: 3,
+      points: [new THREE.Vector3(inlet.x, .27, .34), new THREE.Vector3(inlet.x, .27, inlet.z), inlet] });
+    makeFlowRoute({ key: 'return', color: 0xd64545, radius: .032, parent: waterGroup, particles: 3, direction: -1,
+      points: [new THREE.Vector3(outlet.x, .52, -.18), new THREE.Vector3(outlet.x, .52, outlet.z), outlet] });
   }
-}
-meshBox(.07, 1.4, .07, materials.steel, new THREE.Vector3(4.35, 1.5, 2.65), microModule);
-meshBox(.08, .55, .72, materials.black, new THREE.Vector3(4.35, 2.38, 2.65), microModule);
-meshBox(.015, .43, .59, new THREE.MeshBasicMaterial({ color: 0x08304b }), new THREE.Vector3(4.4, 2.38, 2.65), microModule);
-for (let index = 0; index < 4; index += 1) {
-  meshBox(.02, .05 + index * .065, .055, materials.fiber, new THREE.Vector3(4.415, 2.28 + index * .0325, 2.45 + index * .12), microModule);
-}
-addSceneLabel(microModule, 'objects.rack.title', '', new THREE.Vector3(0, 3.3, .6));
-
-// Overhead A/B busways and straight vertical drops.
-const busway = component('busway', powerGroup);
-meshBox(8.2, .19, .16, materials.powerA, new THREE.Vector3(0, 4.15, -.34), busway);
-meshBox(8.2, .19, .16, materials.powerB, new THREE.Vector3(0, 4.15, .34), busway);
-for (const z of [-.34, .34]) {
-  for (let x = -3.7; x <= 3.7; x += .55) meshBox(.035, .215, .18, materials.darkSteel, new THREE.Vector3(x, 4.15, z), busway);
-}
-addSceneLabel(busway, 'objects.busway.title', 'power-label', new THREE.Vector3(2.8, 4.28, 0), 'power-detail');
-
-
-// Row distribution rails and individual A/B drops above every rack.
-for (const rowZ of [-1.45, 1.45]) {
-  for (const [offset, material, color] of [[-.12, materials.powerA, 0xffd34e], [.12, materials.powerB, 0xff6b48]]) {
-    meshBox(6.5, .09, .08, material, new THREE.Vector3(0, 4.05, rowZ + offset), busway);
-    makeStaticTube([new THREE.Vector3(-3.15, 4.15, offset < 0 ? -.34 : .34), new THREE.Vector3(-3.15, 4.05, rowZ + offset)], .024, material, busway);
-    for (const cell of rackCells.filter((item) => item.z === rowZ)) {
-      const pdu = cellPoint(cell, offset < 0 ? -.34 : .34, 3.08, -.54);
-      makeFlowRoute({ key: 'busway', color, radius: .016, parent: powerGroup, particles: 3,
-        points: [new THREE.Vector3(cell.x, 4.05, rowZ + offset), new THREE.Vector3(pdu.x, 4.05, rowZ + offset), pdu] });
+  for (const rowZ of atlasMetrics.rowZs) {
+    for (const [offset, material, color] of [[-.12, materials.powerA, 0xffd34e], [.12, materials.powerB, 0xff6b48]]) {
+      for (const cell of cells.filter((item) => Math.abs(item.z - rowZ) < 0.01)) {
+        const pdu = cellPoint(cell, offset < 0 ? -.2 : .2, rackTop - .08, -atlasMetrics.rack.depth * .28);
+        makeFlowRoute({ key: 'busway', color, radius: .016, parent: powerGroup, particles: 3,
+          points: [new THREE.Vector3(cell.x, 4.05, rowZ + offset), new THREE.Vector3(pdu.x, 4.05, rowZ + offset), pdu] });
+      }
     }
   }
 }
 
-function cableTray(key, y, z, material, width = 7.2, depth = .46) {
+// Overhead A/B busways and straight vertical drops.
+const busway = component('busway', powerGroup);
+const busSpan = moduleWidth + 1.2;
+meshBox(busSpan, .19, .16, materials.powerA, new THREE.Vector3(0, 4.15, -.34), busway);
+meshBox(busSpan, .19, .16, materials.powerB, new THREE.Vector3(0, 4.15, .34), busway);
+for (const z of [-.34, .34]) {
+  for (let x = -busSpan / 2 + .2; x <= busSpan / 2 - .2; x += .55) {
+    meshBox(.035, .215, .18, materials.darkSteel, new THREE.Vector3(x, 4.15, z), busway);
+  }
+}
+addSceneLabel(busway, 'objects.busway.title', 'power-label', new THREE.Vector3(busSpan * .28, 4.28, 0), 'power-detail');
+
+for (const rowZ of atlasMetrics.rowZs) {
+  for (const [offset, material] of [[-.12, materials.powerA], [.12, materials.powerB]]) {
+    meshBox(moduleWidth + .4, .09, .08, material, new THREE.Vector3(0, 4.05, rowZ + offset), busway);
+    makeStaticTube([
+      new THREE.Vector3(-moduleWidth / 2, 4.15, offset < 0 ? -.34 : .34),
+      new THREE.Vector3(-moduleWidth / 2, 4.05, rowZ + offset),
+    ], .024, material, busway);
+  }
+}
+
+function cableTray(key, y, z, material, width = moduleWidth + .8, depth = .46) {
   const tray = component(key, powerGroup);
   meshBox(width, .055, .055, material, new THREE.Vector3(0, y, z - depth / 2), tray);
   meshBox(width, .055, .055, material, new THREE.Vector3(0, y, z + depth / 2), tray);
@@ -473,11 +372,12 @@ function cableTray(key, y, z, material, width = 7.2, depth = .46) {
   }
   return tray;
 }
-const powerTrayA = cableTray('powerBridge', 3.76, -1.35, materials.powerA, 7.4, .42);
-const powerTrayB = cableTray('powerBridge', 3.93, -1.35, materials.powerB, 7.4, .42);
-const fiberTray = cableTray('fiber', 3.54, -1.35, materials.fiber, 7.4, .38);
-addSceneLabel(powerTrayB, 'objects.powerBridge.title', 'power-label', new THREE.Vector3(-2.7, 4.07, -1.35), 'power');
-addSceneLabel(fiberTray, 'objects.fiber.title', '', new THREE.Vector3(2.7, 3.68, -1.35), 'power');
+const trayZ = atlasMetrics.rowZs[0];
+const powerTrayA = cableTray('powerBridge', 3.76, trayZ, materials.powerA, moduleWidth + 1, .42);
+const powerTrayB = cableTray('powerBridge', 3.93, trayZ, materials.powerB, moduleWidth + 1, .42);
+const fiberTray = cableTray('fiber', 3.54, trayZ, materials.fiber, moduleWidth + 1, .38);
+addSceneLabel(powerTrayB, 'objects.powerBridge.title', 'power-label', new THREE.Vector3(-moduleWidth * .35, 4.07, trayZ), 'power');
+addSceneLabel(fiberTray, 'objects.fiber.title', '', new THREE.Vector3(moduleWidth * .35, 3.68, trayZ), 'power');
 
 // Beam, ceiling return-air plane, and fire protection main from the reference section.
 const fire = component('fire');
@@ -534,9 +434,9 @@ function dimension(x, y1, y2, label, descriptionKey, category = 'detail') {
   group.add(object);
   dimensionEntries.push({ group, category, descriptionNode });
 }
-dimension(1.15, 0, 1, '1000 mm', 'dimensions.floor', 'water');
-dimension(1.48, 1, 3.3, '2300 mm', 'dimensions.rack', 'rack');
-dimension(1.81, 3.3, 5.1, '1800 mm', 'dimensions.rackToPower', 'power');
+dimension(1.15, 0, rackBottom, '1000 mm', 'dimensions.floor', 'water');
+dimension(1.48, rackBottom, rackTop, '2250 mm', 'dimensions.rack', 'rack');
+dimension(1.81, rackTop, 5.1, '1800 mm', 'dimensions.rackToPower', 'power');
 dimension(2.18, 0, 5.1, '≥ 5100 mm', 'dimensions.beamDatum', 'overall');
 dimension(2.55, 0, 6.5, '≥ 6500 mm', 'dimensions.roomHeight', 'overview');
 dimension(-2.68, 5.1, 6.5, '1400 mm', 'dimensions.returnPlenum', 'power');
@@ -583,11 +483,6 @@ function applySceneTheme() {
   floorComponent.traverse((object) => {
     if (object.userData.surfaceTile && object.material?.color) object.material.color.setHex(palette.tile);
   });
-  serverAssemblies.forEach((assembly) => assembly.traverse((object) => {
-    if (!object.isMesh || !object.material?.color) return;
-    if (object.userData.serverBody) object.material.color.setHex(palette.server);
-    if (object.userData.serverFace) object.material.color.setHex(palette.black);
-  }));
   ceiling.material.color.setHex(palette.beam);
   ceiling.material.opacity = dark ? .12 : .1;
   datumWall.material.color.setHex(palette.beam);
@@ -599,11 +494,11 @@ applySceneTheme();
 window.addEventListener('aidc-theme-change', applySceneTheme);
 
 const views = {
-  overview: [new THREE.Vector3(10.8, 7.2, 12.2), new THREE.Vector3(0, 2.45, -.05)],
-  front: [new THREE.Vector3(12.8, 3.5, 0), new THREE.Vector3(0, 2.05, 0)],
-  rack: [new THREE.Vector3(8.7, 4.9, 8.2), new THREE.Vector3(0, 1.95, 0)],
-  water: [new THREE.Vector3(5.9, 1.55, 6.2), new THREE.Vector3(-.8, .55, -.1)],
-  power: [new THREE.Vector3(5.8, 5.5, 6.5), new THREE.Vector3(0, 3.82, -.35)],
+  overview: [new THREE.Vector3(11.5, 7.4, 9.8), new THREE.Vector3(0, 2.35, -.2)],
+  front: [new THREE.Vector3(0, 3.4, 11.2), new THREE.Vector3(0, 2.05, -.4)],
+  rack: [new THREE.Vector3(9.2, 4.6, 7.4), new THREE.Vector3(0, 1.95, -.3)],
+  water: [new THREE.Vector3(6.2, 1.55, 5.8), new THREE.Vector3(0, .55, -.2)],
+  power: [new THREE.Vector3(6.4, 5.5, 6.2), new THREE.Vector3(0, 3.82, -.35)],
 };
 let cameraTween = null;
 let activeView = 'overview';
@@ -701,6 +596,25 @@ document.getElementById('toggle-shell').addEventListener('click', (event) => {
   shellParts.forEach((part) => { part.visible = active; });
   setToggle(event.currentTarget, active);
 });
+
+const doorButton = document.getElementById('toggle-doors');
+let aisleDoors = null;
+function refreshDoorButton() {
+  if (!doorButton) return;
+  const ready = Boolean(aisleDoors?.ready);
+  doorButton.disabled = !ready;
+  const open = Boolean(aisleDoors?.open);
+  const key = open ? 'controls.closeDoors' : 'controls.openDoors';
+  const fallback = open ? '关闭滑门' : '打开滑门';
+  doorButton.textContent = t(key, fallback);
+  doorButton.dataset.i18n = key;
+  setToggle(doorButton, open);
+}
+doorButton?.addEventListener('click', () => {
+  aisleDoors?.toggleShowcase();
+  refreshDoorButton();
+});
+
 document.getElementById('toggle-water').addEventListener('click', (event) => {
   const active = event.currentTarget.getAttribute('aria-pressed') !== 'true';
   waterGroup.visible = active;
@@ -806,7 +720,7 @@ function showComponent(key) {
   document.getElementById('info-level').textContent = t(`objects.${key}.level`);
 }
 
-const selectionBox = new THREE.BoxHelper(rack, 0x5ee5ff);
+const selectionBox = new THREE.BoxHelper(microModule, 0x5ee5ff);
 selectionBox.material.transparent = true;
 selectionBox.material.opacity = .82;
 selectionBox.visible = false;
@@ -824,6 +738,15 @@ renderer.domElement.addEventListener('pointerup', (event) => {
   pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
   pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
+
+  const doorHit = aisleDoors?.pick(raycaster, Number.POSITIVE_INFINITY);
+  if (doorHit) {
+    aisleDoors.toggleLeaf(doorHit);
+    refreshDoorButton();
+    selectionBox.visible = false;
+    return;
+  }
+
   const hits = raycaster.intersectObjects(selectable, true);
   if (!hits.length) {
     selectionBox.visible = false;
@@ -902,6 +825,27 @@ document.addEventListener('visibilitychange', () => {
 
 window.addEventListener('message', (event) => {
   if (event.data?.type === 'aidc-visibility') setSceneVisibility(event.data.visible !== false);
+});
+
+mountLiquidModuleAtlas(microModule, {
+  selectable,
+  render: () => {
+    if (renderer) renderer.render(scene, camera);
+  },
+  onDoorsChange: refreshDoorButton,
+}).then((atlas) => {
+  aisleDoors = atlas.doors;
+  attachCabinetUtilities(atlas.cells);
+  showComponent('rack');
+  refreshDoorButton();
+  globalThis.__aidcLiquidAtlas = {
+    cabinets: atlas.cabinets.map(({ kind, x, z }) => ({ kind, x, z })),
+    doorsReady: atlas.doors.ready,
+  };
+}).catch((error) => {
+  console.warn('[AIDC] Could not load Atlas liquid-module cabinets', error);
+  globalThis.__aidcLiquidAtlas = { error: String(error) };
+  refreshDoorButton();
 });
 
 startRendering();

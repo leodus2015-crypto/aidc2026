@@ -1,4 +1,4 @@
-import { floors, footprint, zoneColors, alignFloorPlan, superPodCabinetColors, superPodCabinetRows, wuhuFloorSize, wuhuStoreyHeights } from './wuhu-floor-layout.js?rev=stack-two-cards';
+import { floors, footprint, zoneColors, alignFloorPlan, superPodCabinetColors, superPodCabinetRows, wuhuFloorSize, wuhuStoreyHeights } from './wuhu-floor-layout.js?rev=f1-pod-left';
 import { projectSection, wideSection as section } from './section-projection.js?rev=wide';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';

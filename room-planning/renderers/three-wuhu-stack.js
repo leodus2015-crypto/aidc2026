@@ -5,11 +5,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { deinterleaveGeometry, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { floors, footprint, zoneColors, alignFloorPlan, superPodCabinetSize, wuhuFloorSize, wuhuStoreyHeights, buildingCapacity, buildingPodPlacements } from '../../js/room-planning/wuhu-floor-layout.js?rev=stack-two-cards';
 import { createWuhuEquipment } from './wuhu-equipment.js?rev=stack-two-cards';
-import { podFootprint, podAirFloorFootprint, podTop, podLayers, podLayersForFanWalls, podPowerTrays, podCabinetRows, podCapacity, podRaisedFloor, podOverhead, podHotAisle, podAirCycle, podItServices, podRouteColors, podCoolingSupports, podFacilityHeaders, podConnections, podRackDrops, podAisleView, podAisleDetails, podInstalledFibers } from './wuhu-pod-layout.js?rev=stack-two-cards';
-import { createAtlasRackInspector } from './atlas-rack-inspector.js?rev=atlas-rack-inspector';
-import { createPodAirCycle } from './pod-air-cycle.js?rev=pod-air-cycle';
-import { createPodAisleDoors } from './pod-aisle-doors.js?rev=pod-door-picking';
-import { createPodItDimensions, updatePodItDimensions } from './pod-it-dimensions.js?rev=stack-two-cards';
+import { podFootprint, podAirFloorFootprint, podTop, podLayers, podLayersForFanWalls, podPowerTrays, podCabinetRows, podCapacity, podRaisedFloor, podOverhead, podHotAisle, podItServices, podRouteColors, podCoolingSupports, podFacilityHeaders, podConnections, podRackDrops, podAisleView, podAisleDetails, podInstalledFibers, podShowcaseModule, podShowcaseCabinetRows, podPartInShowcaseModule, podPartInShowcaseAisle, podShowcaseConnections, podShowcaseRackDrops, podShowcaseOverhead, podShowcaseFibers } from './wuhu-pod-layout.js?rev=3d-audit';import { createAtlasRackInspector } from './atlas-rack-inspector.js?rev=atlas-rack-inspector';
+import { bindOrbitControlsGate } from './orbit-gate.js?rev=orbit-gate-1';
+import { createPodAisleDoors } from './pod-aisle-doors.js?rev=3d-audit';
+import { createPodItDimensions } from './pod-it-dimensions.js?rev=stack-two-cards';
 import { buildA02FacadeShell } from '../3d/a02-facade.js?rev=building-reveal-11';
 
 const metre = 0.1;
@@ -93,14 +92,9 @@ export function mount(el) {
   const buttons = el.querySelector('[data-model-floors]');
   const reset = el.querySelector('[data-stack-reset]');
   const aisleButton = el.querySelector('[data-pod-aisle]');
-  const airButton = el.querySelector('[data-pod-air-cycle]');
-  const airCaption = el.querySelector('[data-pod-air-phase]');
-  let playingAir = false;
-  const doorButton = el.querySelector('[data-pod-door]');
+  const podViewButton = el.querySelector('[data-pod-overview]');
   const podKey = el.querySelector('[data-stack-pod-key]');
   const podSummary = podKey?.querySelector('[data-pod-capacity]');
-  const itSummary = podKey?.querySelector('[data-pod-it-summary]');
-  const itLevelNote = podKey?.querySelector('[data-pod-it-levels]');
   const buildingSummary = el.querySelector('[data-building-capacity]');
   const hint = el.querySelector('[data-stack-hint]');
   const buildingCopy = {
@@ -110,7 +104,7 @@ export function mount(el) {
     f3: wuhuStoreyHeights[2],
   };
   podKey?.querySelectorAll('[data-pod-route]').forEach((item) => {
-    item.style.setProperty('--rp-pod-route', `#${podRouteColors[item.dataset.podRoute].toString(16)}`);
+    item.style.setProperty('--rp-pod-route', `#${podRouteColors[item.dataset.podRoute].toString(16).padStart(6, '0')}`);
   });
   stage.append(renderer.domElement, labels.domElement);
   toolbar.hidden = false;
@@ -132,9 +126,14 @@ export function mount(el) {
   // Building reveal opens at ~⅓ card (zoom ≈ 0.3); keep the floor open for that pose.
   controls.minZoom = lockedBuilding ? 0.22 : 0.64;
   controls.maxZoom = 8;
-  const aisleCamera = new THREE.PerspectiveCamera(66, 1, 0.009, 8);
+  const aisleCamera = new THREE.PerspectiveCamera(52, 1, 0.02, 12);
   let aisleControls;
   let insideAisle = false;
+  const orbitGate = bindOrbitControlsGate(controls, el, {
+    stage,
+    ignoreSelector: '[data-stack-toolbar], [data-stack-pod-key], dialog, button, a, [data-rack-dialog]',
+    getExtraControls: () => (aisleControls ? [aisleControls] : []),
+  });
 
   const box = new THREE.BoxGeometry(1, 1, 1);
   const airflowArrowhead = new THREE.ConeGeometry(0.5, 1, 10);
@@ -375,7 +374,6 @@ export function mount(el) {
     interactive = false,
     showLabels = false,
     includeDoors = false,
-    includeAirflow = false,
     includeDimensions = false,
     useAtlasRacks = false,
     deferRacks = false,
@@ -385,13 +383,17 @@ export function mount(el) {
   } = {}) {
     const group = new THREE.Group();
     parent.add(group);
-    let racks;
+    let racks = [];
     let cabinetRows;
     const connections = new THREE.Group();
     group.add(connections);
-    let airflow;
     let itDimensions;
     let doors;
+    let moduleContext;
+    let moduleFocus;
+    const moduleServices = new THREE.Group();
+    moduleServices.visible = false;
+    if (interactive && includeDoors) group.add(moduleServices);
     const cabinetTargets = [];
     const mapPart = (part) => podPart(part, originX, originZ);
     const toPlan = (paths) => paths.map((path) => path.map(([x, y, z]) =>
@@ -409,8 +411,15 @@ export function mount(el) {
       const plate = new THREE.Group();
       plate.position.y = elevations[index];
       group.add(plate);
-      addBoxes(plate, [{ ...podSlab, base: -slabThickness, height: slabThickness }], deck);
-      addBoxes(plate, [{ ...podSlab, depth: 0.11 * metre / planScaleZ, z: podSlab.z + podSlab.depth,
+      const soloIt = interactive && includeDoors && floor.id === 'f2';
+      if (soloIt) {
+        moduleContext = new THREE.Group();
+        moduleFocus = new THREE.Group();
+        plate.add(moduleContext, moduleFocus);
+      }
+      const structureHost = soloIt ? moduleContext : plate;
+      addBoxes(structureHost, [{ ...podSlab, base: -slabThickness, height: slabThickness }], deck);
+      addBoxes(structureHost, [{ ...podSlab, depth: 0.11 * metre / planScaleZ, z: podSlab.z + podSlab.depth,
         base: -slabThickness, height: 0.14 }], fascia);
       // Campus RF: towers/batteries sit on the building roof plate (附图 2), not per-PoD slabs.
       if (campusLod && floor.id === 'rf') {
@@ -420,7 +429,7 @@ export function mount(el) {
         return entry;
       }
       plinths.forEach((part) => {
-        addBoxes(plate, [{ ...mapPart(part), base: part.base ?? 0, height: part.height ?? equipmentBase }],
+        addBoxes(structureHost, [{ ...mapPart(part), base: part.base ?? 0, height: part.height ?? equipmentBase }],
           zoneSurface(part.kind));
       });
       const byKind = new Map();
@@ -431,58 +440,159 @@ export function mount(el) {
           base: part.base ?? equipmentBase });
         byKind.set(kind, items);
       }
-      byKind.forEach((parts, kind) => assignDevice(plate, kind, parts));
+      byKind.forEach((parts, kind) => assignDevice(structureHost, kind, parts));
       if (floor.id === 'f1' && !campusLod) addBoxes(plate, podCoolingSupports().map(mapPart), trayFrame);
       // Power-floor tray ladders are in-floor cabling — cutaway only.
       if (floor.id === 'f3' && !campusLod) addBoxes(plate, podPowerTrays.map(mapPart), trayFrame);
       if (floor.id === 'f2') {
+        const solo = soloIt;
+        if (!solo) {
+          moduleContext = plate;
+          moduleFocus = plate;
+        }
+
         if (!campusLod) {
-          addBoxes(plate, podRaisedFloor.tiles.map(mapPart), deck);
-          addBoxes(plate, podRaisedFloor.pedestals.map(mapPart), trayFrame);
+          const focusTiles = podRaisedFloor.tiles.filter((tile) => podPartInShowcaseModule(tile));
+          const contextTiles = solo
+            ? podRaisedFloor.tiles.filter((tile) => !podPartInShowcaseModule(tile))
+            : podRaisedFloor.tiles;
+          const focusPedestals = podRaisedFloor.pedestals.filter((tile) => podPartInShowcaseModule(tile));
+          const contextPedestals = solo
+            ? podRaisedFloor.pedestals.filter((tile) => !podPartInShowcaseModule(tile))
+            : podRaisedFloor.pedestals;
+          if (solo) addBoxes(moduleFocus, [mapPart(podShowcaseModule.deck)], deck);
+          addBoxes(moduleFocus, focusTiles.map(mapPart), deck);
+          addBoxes(moduleFocus, focusPedestals.map(mapPart), trayFrame);
+          addBoxes(moduleContext, contextTiles.map(mapPart), deck);
+          addBoxes(moduleContext, contextPedestals.map(mapPart), trayFrame);
         }
         const rows = podCabinetRows.map((row) => row.map(mapPart));
         cabinetRows = rows;
-        if (!deferRacks) racks = createRackLayout(plate, rows, useAtlasRacks);
+        if (!deferRacks) {
+          if (solo) {
+            const focusRows = podShowcaseCabinetRows.map((row) => row.map(mapPart));
+            const focusKeys = new Set(focusRows.map((row) => `${row[0].x}:${row[0].z}`));
+            const contextRows = rows.filter((row) => !focusKeys.has(`${row[0].x}:${row[0].z}`));
+            racks = [
+              createRackLayout(moduleFocus, focusRows, useAtlasRacks),
+              createRackLayout(moduleContext, contextRows, useAtlasRacks),
+            ];
+          } else {
+            racks = [createRackLayout(plate, rows, useAtlasRacks)];
+          }
+        }
         if (interactive) {
           const rackBounds = new THREE.Box3(new THREE.Vector3(-0.5, 0, -0.5), new THREE.Vector3(0.5, 1, 0.5));
-          rows.forEach((row, i) => row.forEach((cabinet, j) => {
-            const bounds = rackBounds.clone().applyMatrix4(place(cabinet, true)).translate(plate.position);
-            cabinetTargets.push({ bounds, kind: cabinet.kind, row: i + 1, column: j + 1,
-              besideDoor: cabinet.besideDoor });
-          }));
+          const showcaseKeys = new Set(podShowcaseCabinetRows.map((row) =>
+            `${row[0].x.toFixed(3)}:${row[0].z.toFixed(3)}`));
+          rows.forEach((row, i) => {
+            const source = podCabinetRows[i][0];
+            const showcase = showcaseKeys.has(`${source.x.toFixed(3)}:${source.z.toFixed(3)}`);
+            row.forEach((cabinet, j) => {
+              const bounds = rackBounds.clone().applyMatrix4(place(cabinet, true)).translate(plate.position);
+              cabinetTargets.push({
+                bounds, kind: cabinet.kind, row: i + 1, column: j + 1,
+                besideDoor: cabinet.besideDoor, showcase,
+              });
+            });
+          });
         }
         // IT overhead trays / fibers are in-floor — omit on campus; keep aisle silhouette.
         if (!campusLod) {
-          addBoxes(plate, podOverhead.powerTrays.concat(podOverhead.supports).map(mapPart), trayFrame);
-          addBoxes(plate, podOverhead.fiberTrays.map(mapPart), fiberFrame);
+          const focusOverhead = solo ? podShowcaseOverhead() : null;
+          const focusTrayKeys = focusOverhead
+            ? new Set(focusOverhead.powerTrays.concat(focusOverhead.fiberTrays, focusOverhead.supports)
+              .map((part) => `${part.x}:${part.z}:${part.base}`))
+            : null;
+          const contextPower = focusTrayKeys
+            ? podOverhead.powerTrays.concat(podOverhead.supports)
+              .filter((part) => !focusTrayKeys.has(`${part.x}:${part.z}:${part.base}`))
+            : podOverhead.powerTrays.concat(podOverhead.supports);
+          const contextFiber = focusTrayKeys
+            ? podOverhead.fiberTrays.filter((part) => !focusTrayKeys.has(`${part.x}:${part.z}:${part.base}`))
+            : podOverhead.fiberTrays;
+          if (focusOverhead) {
+            addBoxes(moduleFocus, focusOverhead.powerTrays.concat(focusOverhead.supports).map(mapPart), trayFrame);
+            addBoxes(moduleFocus, focusOverhead.fiberTrays.map(mapPart), fiberFrame);
+          }
+          addBoxes(moduleContext, contextPower.map(mapPart), trayFrame);
+          addBoxes(moduleContext, contextFiber.map(mapPart), fiberFrame);
         }
-        addBoxes(plate, podAisleDetails.panels.map(mapPart), aislePanel);
-        addBoxes(plate, podAisleDetails.frames.concat(podHotAisle.frames).map(mapPart), aisleFrame);
-        if (!campusLod) addBoxes(plate, podHotAisle.glazing.map(mapPart), aisleGlazing);
-        addBoxes(plate, podHotAisle.risers.map(mapPart), returnRiser);
+        const focusPanels = podAisleDetails.panels.filter((part) => podPartInShowcaseAisle(part));
+        const contextPanels = solo
+          ? podAisleDetails.panels.filter((part) => !podPartInShowcaseAisle(part))
+          : podAisleDetails.panels;
+        const focusFrames = podAisleDetails.frames.filter((part) => podPartInShowcaseAisle(part))
+          .concat(podHotAisle.frames.filter((part) => podPartInShowcaseAisle(part)));
+        const contextFrames = solo
+          ? podAisleDetails.frames.filter((part) => !podPartInShowcaseAisle(part))
+            .concat(podHotAisle.frames.filter((part) => !podPartInShowcaseAisle(part)))
+          : podAisleDetails.frames.concat(podHotAisle.frames);
+        addBoxes(moduleFocus, focusPanels.map(mapPart), aislePanel);
+        addBoxes(moduleContext, contextPanels.map(mapPart), aislePanel);
+        addBoxes(moduleFocus, focusFrames.map(mapPart), aisleFrame);
+        addBoxes(moduleContext, contextFrames.map(mapPart), aisleFrame);
+        if (!campusLod) {
+          const focusGlazing = podHotAisle.glazing.filter((part) => podPartInShowcaseAisle(part));
+          const contextGlazing = solo
+            ? podHotAisle.glazing.filter((part) => !podPartInShowcaseAisle(part))
+            : podHotAisle.glazing;
+          addBoxes(moduleFocus, focusGlazing.map(mapPart), aisleGlazing);
+          addBoxes(moduleContext, contextGlazing.map(mapPart), aisleGlazing);
+        }
+        const focusRisers = podHotAisle.risers.filter((part) => podPartInShowcaseAisle(part));
+        const contextRisers = solo
+          ? podHotAisle.risers.filter((part) => !podPartInShowcaseAisle(part))
+          : podHotAisle.risers;
+        addBoxes(moduleFocus, focusRisers.map(mapPart), returnRiser);
+        addBoxes(moduleContext, contextRisers.map(mapPart), returnRiser);
         if (!campusLod) {
           const arrowHeight = 0.23;
-          addConnections(plate, toPlan(podHotAisle.flow.map(({ x, z, bottom, tip }) =>
+          const focusFlow = podHotAisle.flow.filter(({ x, z }) => podPartInShowcaseAisle({ x, z, width: 0, depth: 0 }));
+          const contextFlow = solo
+            ? podHotAisle.flow.filter(({ x, z }) => !podPartInShowcaseAisle({ x, z, width: 0, depth: 0 }))
+            : podHotAisle.flow;
+          addConnections(moduleFocus, toPlan(focusFlow.map(({ x, z, bottom, tip }) =>
             [[x, bottom, z], [x, tip - arrowHeight, z]])), hotAir, 0.026);
-          makeInstances(plate, airflowArrowhead, hotAir, podHotAisle.flow.map(({ x, z, tip }) =>
+          makeInstances(moduleFocus, airflowArrowhead, hotAir, focusFlow.map(({ x, z, tip }) =>
             place(mapPart({ x: x - 0.085, z: z - 0.085, width: 0.17, depth: 0.17,
               base: tip - arrowHeight, height: arrowHeight }))));
-          addBoxes(plate, podAisleDetails.lights.map(mapPart), aisleLight);
-          addConnections(plate, toPlan(podInstalledFibers()), installedFiber, 0.014);
+          if (contextFlow.length) {
+            addConnections(moduleContext, toPlan(contextFlow.map(({ x, z, bottom, tip }) =>
+              [[x, bottom, z], [x, tip - arrowHeight, z]])), hotAir, 0.026);
+            makeInstances(moduleContext, airflowArrowhead, hotAir, contextFlow.map(({ x, z, tip }) =>
+              place(mapPart({ x: x - 0.085, z: z - 0.085, width: 0.17, depth: 0.17,
+                base: tip - arrowHeight, height: arrowHeight }))));
+          }
+          const focusLights = podAisleDetails.lights.filter((part) => podPartInShowcaseAisle(part));
+          const contextLights = solo
+            ? podAisleDetails.lights.filter((part) => !podPartInShowcaseAisle(part))
+            : podAisleDetails.lights;
+          addBoxes(moduleFocus, focusLights.map(mapPart), aisleLight);
+          addBoxes(moduleContext, contextLights.map(mapPart), aisleLight);
+          if (solo) {
+            addConnections(moduleFocus, toPlan(podShowcaseFibers()), installedFiber, 0.014);
+            const contextFibers = podInstalledFibers().filter((path) => {
+              const [x, , z] = path[0];
+              return !(x >= podShowcaseModule.x - 0.4 && x <= podShowcaseModule.x + podShowcaseModule.rowLength + 0.4
+                && z >= Math.min(...podShowcaseModule.rowZs) - 0.6
+                && z <= Math.max(...podShowcaseModule.rowZs) + superPodCabinetSize.depth + 0.6);
+            });
+            addConnections(moduleContext, toPlan(contextFibers), installedFiber, 0.014);
+          } else {
+            addConnections(moduleContext, toPlan(podInstalledFibers()), installedFiber, 0.014);
+          }
         }
         const { beams, returnDucts, fireRuns } = podItServices(slabThickness);
-        addBoxes(plate, beams.map(mapPart), fascia);
-        addBoxes(plate, returnDucts.map(mapPart), trim);
-        if (!campusLod) addConnections(plate, toPlan(fireRuns), firePipe, 0.043);
+        addBoxes(moduleContext, beams.map(mapPart), fascia);
+        addBoxes(moduleContext, returnDucts.map(mapPart), trim);
+        if (!campusLod) addConnections(moduleContext, toPlan(fireRuns), firePipe, 0.043);
         if (includeDoors) {
-          doors = createPodAisleDoors(plate, podAisleDetails.doorways, metre, draw,
-            interactive ? updateDoorButton : () => {});
-        }
-        if (includeAirflow) {
-          airflow = createPodAirCycle(plate, podAirCycle, metre, draw, showAirPhase);
+          // Keep door portals on the plate so setSolo can hide non-showcase leaves.
+          doors = createPodAisleDoors(plate, podAisleDetails.doorways, metre, draw, () => {});
         }
         if (includeDimensions) {
-          itDimensions = createPodItDimensions(plate, metre, slab);
+          itDimensions = createPodItDimensions(moduleContext, metre, slab);
           itDimensions.setDark(window.AidcTheme?.getTheme() === 'dark');
         }
       }
@@ -506,14 +616,24 @@ export function mount(el) {
         const isPower = kind === 'powerA' || kind === 'powerB';
         addConnections(connections, toPlan(paths), routeMaterials[kind], isPower ? 0.024 : 0.034);
       }
+      if (interactive && includeDoors) {
+        for (const [kind, paths] of Object.entries(podShowcaseConnections(storeyElevations))) {
+          const isPower = kind === 'powerA' || kind === 'powerB';
+          addConnections(moduleServices, toPlan(paths), routeMaterials[kind], isPower ? 0.052 : 0.09);
+        }
+        for (const [kind, paths] of Object.entries(podShowcaseRackDrops(storeyElevations[1]))) {
+          const isPower = kind === 'powerA' || kind === 'powerB';
+          addConnections(moduleServices, toPlan(paths), routeMaterials[kind], isPower ? 0.024 : 0.034);
+        }
+      }
     }
     const slabs = layers.map(({ slab = podFootprint }, index) => new THREE.Box3(
       new THREE.Vector3(slab.x * metre, elevations[index] - slabThickness * metre, slab.z * metre),
       new THREE.Vector3((slab.x + slab.width) * metre, elevations[index], (slab.z + slab.depth) * metre),
     ));
     return {
-      group, racks, airflow, connections, plates: podPlates, cabinetTargets, slabs, itDimensions, doors,
-      cabinetRows,
+      group, racks, connections, plates: podPlates, cabinetTargets, slabs, itDimensions, doors,
+      cabinetRows, moduleContext, moduleFocus, moduleServices,
     };
   }
 
@@ -522,7 +642,6 @@ export function mount(el) {
       interactive: true,
       showLabels: true,
       includeDoors: true,
-      includeAirflow: true,
       includeDimensions: true,
       useAtlasRacks: true,
     });
@@ -745,7 +864,7 @@ export function mount(el) {
   }
 
   function podTargetAt(event) {
-    if (active !== 'pod' || playingAir) return undefined;
+    if (active !== 'pod') return undefined;
     const rect = renderer.domElement.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width;
     const y = (event.clientY - rect.top) / rect.height;
@@ -760,6 +879,8 @@ export function mount(el) {
     }
     let doorLimit = closest;
     for (const cabinet of pod.cabinetTargets) {
+      // Solo micro-module: ignore hidden neighbour racks so they cannot steal door picks.
+      if (insideAisle && !cabinet.showcase) continue;
       if (!ray.intersectBox(cabinet.bounds, hitPoint)) continue;
       const distance = ray.origin.distanceToSquared(hitPoint);
       if (!cabinet.besideDoor) doorLimit = Math.min(doorLimit, distance);
@@ -767,7 +888,7 @@ export function mount(el) {
       closest = distance;
       result = cabinet;
     }
-    return pod.doors.pick(raycaster, doorLimit) ?? (result?.besideDoor ? undefined : result);
+    return pod.doors?.pick(raycaster, doorLimit) ?? (result?.besideDoor ? undefined : result);
   }
 
   function setRackHover(target) {
@@ -813,7 +934,8 @@ export function mount(el) {
 
   function openRackFromButton(event) {
     const button = event.currentTarget;
-    const cabinet = pod?.cabinetTargets.find(({ kind, besideDoor }) => !besideDoor && kind === button.dataset.inspectRack);
+    const cabinet = pod?.cabinetTargets.find(({ kind, besideDoor, showcase }) =>
+      !besideDoor && kind === button.dataset.inspectRack && (!insideAisle || showcase));
     if (cabinet) rackInspector.open(cabinet, button);
   }
 
@@ -907,7 +1029,7 @@ export function mount(el) {
 
   function updateRackVisibility() {
     const layouts = active === 'pod'
-      ? (pod?.racks ? [pod.racks] : [])
+      ? (Array.isArray(pod?.racks) ? pod.racks : (pod?.racks ? [pod.racks] : []))
       : campusRacks;
     for (const layout of layouts) {
       if (!layout) continue;
@@ -941,7 +1063,7 @@ export function mount(el) {
     const compactDimensions = width < 740;
     el.classList.toggle('rp-pod-dimensions-compact', compactDimensions);
     if (pod) {
-      pod.itDimensions.group.visible = !compactDimensions && !insideAisle && !playingAir;
+      pod.itDimensions.group.visible = !compactDimensions && !insideAisle;
       const itLabel = pod.plates.find(({ floor }) => floor.id === 'f2').label;
       if (compactDimensions) itLabel.position.set((podFootprint.width / 2 + 0.1) * metre, 0, -4.15 * metre);
       else itLabel.position.copy(pod.itDimensions.floorLabelPosition);
@@ -980,15 +1102,6 @@ export function mount(el) {
       aisleCamera.position.y += elevations[1];
       aisleControls.target.y += elevations[1];
       aisleControls.update();
-      resize();
-      return;
-    }
-    if (playingAir) {
-      // Frame the front-left rack row, the fan outlet and the return inlet together.
-      controls.target.set(-0.71, elevations[1] + 0.35, 0.12);
-      camera.position.set(0.7, 2.15, 3.65).add(controls.target);
-      camera.zoom = stage.clientWidth < 740 ? 1.40 : 1.85;
-      controls.update();
       resize();
       return;
     }
@@ -1044,71 +1157,54 @@ export function mount(el) {
     controls.enabled = !enabled;
     if (enabled && !aisleControls) {
       aisleControls = new OrbitControls(aisleCamera, renderer.domElement);
-      aisleControls.enablePan = false;
-      aisleControls.minDistance = 0.05;
-      aisleControls.maxDistance = 0.36;
-      aisleControls.minPolarAngle = Math.PI * 0.34;
-      aisleControls.maxPolarAngle = Math.PI * 0.64;
+      aisleControls.enablePan = true;
+      aisleControls.enableZoom = controls.enableZoom;
+      // Scene units (layout metres × 0.1): broadside framing of one module.
+      aisleControls.minDistance = 0.45;
+      aisleControls.maxDistance = 1.65;
+      aisleControls.minPolarAngle = Math.PI * 0.18;
+      aisleControls.maxPolarAngle = Math.PI * 0.56;
       aisleControls.addEventListener('change', draw);
     }
-    if (aisleControls) aisleControls.enabled = enabled;
+    if (aisleControls) {
+      aisleControls.minDistance = 0.45;
+      aisleControls.maxDistance = 1.65;
+      aisleControls.enabled = enabled;
+    }
+    if (pod) {
+      // Solo micro-module: hide fan walls / neighbours; show this module’s service risers only here.
+      pod.connections.visible = !enabled;
+      if (pod.moduleContext) pod.moduleContext.visible = !enabled;
+      if (pod.moduleServices) pod.moduleServices.visible = enabled;
+      pod.plates.forEach(({ floor, group, label }) => {
+        const show = !enabled || floor.id === 'f2';
+        group.visible = show;
+        if (label) label.visible = !enabled && show;
+      });
+      pod.doors?.setSolo?.(enabled);
+    }
     stage.classList.toggle('rp-pod-aisle-active', enabled);
+    podViewButton?.setAttribute('aria-pressed', String(!enabled));
     aisleButton?.setAttribute('aria-pressed', String(enabled));
   }
 
-  function showAirPhase(phase) {
-    if (airCaption) airCaption.textContent = t(`model.airCycle.${phase}`);
-  }
-
-  function setAirPlayback(enabled) {
-    if (enabled === playingAir || !pod) return;
-    playingAir = enabled;
-    if (enabled) {
-      cancelRackPress();
-      controls.saveState();
-    } else {
-      pod.airflow.stop();
-    }
-    pod.plates.forEach(({ floor, group }) => { group.visible = !enabled || floor.id === 'f2'; });
-    pod.connections.visible = !enabled;
-    if (airCaption) airCaption.hidden = !enabled;
-    if (enabled) {
-      resetView();
-      pod.airflow.start();
-    } else {
-      controls.reset();
-      resize();
-    }
-    setLocale();
-  }
-
-  function toggleAirPlayback() { setAirPlayback(!playingAir); }
-  function onPageViewChange(event) {
-    if (event.detail.view !== 'model') setAirPlayback(false);
-  }
-
-  function toggleAisleView() {
-    setAirPlayback(false);
-    setAisleView(!insideAisle);
+  function showPodOverview() {
+    setAisleView(false);
     setLocale();
     resetView();
   }
 
-  function updateDoorButton() {
-    if (!doorButton) return;
-    doorButton.hidden = !insideAisle || !pod?.doors.ready;
-    doorButton.textContent = t(pod?.doors.open ? 'model.closeAisleDoor' : 'model.openAisleDoor');
-  }
-
-  function toggleAisleDoor() {
-    pod?.doors.toggleShowcase();
+  function showModuleView() {
+    setAisleView(true);
+    setLocale();
+    resetView();
   }
 
   function selectView(id) {
-    setAirPlayback(false);
     if (id === 'pod') pod ??= buildPod();
     active = id;
     setAisleView(false);
+    if (podViewButton) podViewButton.hidden = active !== 'pod';
     if (aisleButton) aisleButton.hidden = active !== 'pod';
     cancelRackPress();
     building.visible = active !== 'pod';
@@ -1155,25 +1251,22 @@ export function mount(el) {
     if (podSummary) podSummary.textContent = t('model.podCapacity', capacity);
     if (buildingSummary) buildingSummary.hidden = active === 'pod';
     if (buildingSummary) buildingSummary.textContent = t('model.buildingCapacity', buildingCopy);
-    if (itSummary && itLevelNote) {
-      updatePodItDimensions(pod?.itDimensions?.labels, itSummary, itLevelNote, t, formatHeight);
-    }
-    stage.setAttribute('aria-label', t(playingAir ? 'model.airCycle.hint' : insideAisle ? 'model.podAisleAria'
+    stage.setAttribute('aria-label', t(insideAisle ? 'model.podAisleAria'
       : active === 'pod' ? 'model.podAria' : 'model.aria', active === 'pod' ? capacity : buildingCopy));
-    if (active === 'pod' && itSummary && itLevelNote) {
-      stage.setAttribute('aria-describedby', `rp-pod-topology ${itSummary.id} ${itLevelNote.id}`);
-    } else stage.removeAttribute('aria-describedby');
-    if (airButton) {
-      airButton.hidden = active !== 'pod' || insideAisle;
-      airButton.textContent = t(playingAir ? 'model.airCycle.stop' : 'model.airCycle.start');
-      airButton.setAttribute('aria-pressed', String(playingAir));
+    stage.removeAttribute('aria-describedby');
+    if (podViewButton) {
+      podViewButton.hidden = active !== 'pod';
+      podViewButton.textContent = t('model.podView');
+      podViewButton.setAttribute('aria-pressed', String(active === 'pod' && !insideAisle));
     }
-    if (playingAir && pod?.airflow) showAirPhase(pod.airflow.phase);
+    if (aisleButton) {
+      aisleButton.hidden = active !== 'pod';
+      aisleButton.setAttribute('aria-pressed', String(insideAisle));
+    }
     if (hint) {
-      hint.textContent = t(playingAir ? 'model.airCycle.hint' : insideAisle ? 'model.podAisleHint'
+      hint.textContent = t(insideAisle ? 'model.podAisleHint'
         : active === 'pod' ? 'model.podHint' : 'model.buildingHint', buildingCopy);
     }
-    updateDoorButton();
     rackInspector.setLocale();
   }
 
@@ -1194,10 +1287,8 @@ export function mount(el) {
   observer.observe(stage);
   controls.addEventListener('change', draw);
   reset?.addEventListener('click', resetView);
-  aisleButton?.addEventListener('click', toggleAisleView);
-  doorButton?.addEventListener('click', toggleAisleDoor);
-  airButton?.addEventListener('click', toggleAirPlayback);
-  window.addEventListener('aidc-rp-view-change', onPageViewChange);
+  podViewButton?.addEventListener('click', showPodOverview);
+  aisleButton?.addEventListener('click', showModuleView);
   const rackEvents = {
     pointerdown: startRackPress, pointermove: moveOverRacks, pointerup: finishRackPress,
     pointercancel: cancelRackPress, pointerleave: cancelRackPress,
@@ -1211,6 +1302,11 @@ export function mount(el) {
       : (floorCode === 'pod' ? 'pod' : null);
   if (lockedBuilding) el.classList.add('rp-stack-building-card');
   selectView(initialView);
+  if (lockedPod && new URLSearchParams(window.location.search).get('solo') === '1') {
+    setAisleView(true);
+    setLocale();
+    resetView();
+  }
   let revealObserver;
   if (lockedBuilding) {
     applyRevealPose();
@@ -1231,15 +1327,12 @@ export function mount(el) {
       disposed = true;
       revealObserver?.disconnect();
       observer.disconnect();
+      orbitGate.dispose();
       reset?.removeEventListener('click', resetView);
-      aisleButton?.removeEventListener('click', toggleAisleView);
-      doorButton?.removeEventListener('click', toggleAisleDoor);
+      podViewButton?.removeEventListener('click', showPodOverview);
+      aisleButton?.removeEventListener('click', showModuleView);
       Object.entries(rackEvents).forEach(([event, handler]) => renderer.domElement.removeEventListener(event, handler));
       inspectButtons.forEach((button) => button.removeEventListener('click', openRackFromButton));
-      airButton?.removeEventListener('click', toggleAirPlayback);
-      window.removeEventListener('aidc-rp-view-change', onPageViewChange);
-      pod?.airflow?.dispose();
-      if (airCaption) airCaption.hidden = true;
       rackInspector.dispose();
       pod?.itDimensions?.dispose();
       pod?.doors?.dispose();

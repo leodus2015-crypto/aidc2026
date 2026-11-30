@@ -143,7 +143,7 @@
     {
       "path": "room-planning/overview.html",
       "id": "room-planning-overview",
-      "title": "园区与方案总览",
+      "title": "数据中心总览",
       "kind": "entry",
       "visibility": "public",
       "parents": [],
@@ -240,7 +240,7 @@
     {
       "path": "room-planning/clearances.html",
       "id": "room-planning-clearances",
-      "title": "机房层高承重",
+      "title": "液冷机房层高",
       "kind": "entry",
       "visibility": "public",
       "parents": [],
@@ -782,11 +782,14 @@
         "js/about-us-page.js",
         "i18n/about-us.zh.json",
         "i18n/about-us.en.json",
+        "assets/Shawn.jpg",
         "data/ai-usage.json",
+        "data/usage-events-2026-11-30.csv",
         "data/site-release.json"
       ],
       "dataSources": [
         "data/ai-usage.json",
+        "data/usage-events-2026-11-30.csv",
         "data/site-release.json"
       ]
     },

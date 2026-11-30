@@ -1,6 +1,17 @@
 aidc 静态站点归档
 版本：见 data/site-release.json（本机最新；部署到腾讯云时 bump）
-日期：2026-11-08
+日期：2026-11-30
+
+本版要点（v2026.11.30）
+──────────────
+  · 机房规划正式切到 room-planning/：总览 / 2D / 3D / 供电 / 液冷层高；
+    裸开 ai-dc-design.html 跳转 overview；旧 ?tab=power|liquid*|scheduleBudget 仍跳独立页
+  · 3D 布局：PoD 视角、单微模块隔离（微模块）、两端可点击门扇、模块服务管线保留
+  · KV batch=0 / seq 非法：输入旁独立错误句 + 结果区提示，结果为 --，无 NaN
+  · 本地 preview-8011.sh：HTML / 目录响应 Cache-Control: no-store，避免旧 HTML 卡住 ?v=
+  · About US：usage-events-2026-11-30 刷新；团队头像 Shawn.jpg
+  · mdes-3d：指纹与 provenance 校验脚本；液冷模块 atlas / orbit-gate
+  · 华为 3D 数据中心页仍仅留本机，不进 GitHub / 腾讯云
 
 本版要点（v2026.11.08）
 ──────────────

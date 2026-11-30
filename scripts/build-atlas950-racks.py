@@ -347,6 +347,13 @@ def main():
     write_glb(interconnect, OUTPUT/'atlas950-interconnect.glb', 'Atlas 950 LingQu interconnect cabinet')
     if args.preview:
         write_preview(compute, interconnect, OUTPUT/'atlas-950-superpod-rack-render.png')
+    # Re-apply AIDC provenance + geometric fingerprint after rebuild.
+    import subprocess
+    import sys
+    stamp = Path(__file__).resolve().parent / 'stamp-mdes-3d.py'
+    subprocess.check_call([sys.executable, str(stamp),
+                           str(OUTPUT / 'atlas950-compute.glb'),
+                           str(OUTPUT / 'atlas950-interconnect.glb')])
 
 if __name__ == '__main__':
     main()

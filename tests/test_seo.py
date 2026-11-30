@@ -14,6 +14,11 @@ def test_favicon_robots_sitemap_exist():
     assert 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"' in sitemap
     locs = [
         "https://www.aidc2026.cn/ai-dc-design.html",
+        "https://www.aidc2026.cn/room-planning/overview.html",
+        "https://www.aidc2026.cn/room-planning/layout-2d.html",
+        "https://www.aidc2026.cn/room-planning/layout-3d.html",
+        "https://www.aidc2026.cn/room-planning/power.html",
+        "https://www.aidc2026.cn/room-planning/clearances.html",
         "https://www.aidc2026.cn/index.html",
         "https://www.aidc2026.cn/post-training.html",
         "https://www.aidc2026.cn/topic.html",
@@ -23,7 +28,7 @@ def test_favicon_robots_sitemap_exist():
         "https://www.aidc2026.cn/topic-sovereign-ai.html",
         "https://www.aidc2026.cn/topic-swarmtraces.html",
     ]
-    assert sitemap.count("<loc>") == 9
+    assert sitemap.count("<loc>") == 14
     for loc in locs:
         assert loc in sitemap
 

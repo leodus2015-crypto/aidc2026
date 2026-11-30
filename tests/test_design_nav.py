@@ -43,10 +43,16 @@ def test_design_tabs_match_registry_and_markup():
     assert set(child_tabs.values()) == set(valid_tabs)
 
     mega = (ROOT / "js" / "aidc-mega-nav.js").read_text(encoding="utf-8")
-    assert "ai-dc-power.html" in mega
-    assert "ai-dc-liquid-rack.html" in mega
-    assert "ai-dc-liquid-requirements.html" in mega
+    assert "room-planning/overview.html" in mega
+    assert "room-planning/layout-2d.html" in mega
+    assert "room-planning/layout-3d.html" in mega
+    assert "room-planning/power.html" in mega
+    assert "room-planning/clearances.html" in mega
     assert "ai-dc-schedule-budget.html" in mega
+    # Legacy standalone pages stay reachable via ?tab= redirects, not mega-nav.
+    assert "ai-dc-power.html" not in mega
+    assert "ai-dc-liquid-rack.html" not in mega
+    assert "ai-dc-liquid-requirements.html" not in mega
     assert "ai-dc-design.html?tab=power" not in mega
     assert "ai-dc-design.html?tab=liquidRack" not in mega
     assert "ai-dc-design.html?tab=liquidRequirements" not in mega

@@ -70,7 +70,7 @@ ai-dc-design.html
 
 机房规划（主导航「机房规划」列；与 design Tab 解耦）
 room-planning/
-├── overview.html      园区与方案总览（默认）
+├── overview.html      数据中心总览（站点默认入口）
 ├── layout-2d.html     2D数据中心布局（页内平面图|立体模型）
 ├── layout-3d.html     3D数据中心布局（分层平面图与立体堆叠）
 ├── power.html         机房供电

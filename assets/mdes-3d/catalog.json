@@ -1,6 +1,6 @@
 {
   "source": "AIDC-MDES-demo-v1.0-win-x64.zip",
-  "note": "3D 数据中心布局的全部楼层视图和 2F IT 层默认使用 42U 开架机柜的轻量版，放大 2F 可查看原始模型。3MW PoD 的 IT 层使用 Atlas 950 SuperPoD 计算柜和灵衢互联柜。glTF/GLB 可直接给 Three.js 加载。source/objN.bin 是原查看器的逐部件网格，柜内 glTF 没有收进全部部件。",
+  "note": "3D 数据中心布局的全部楼层视图和 2F IT 层默认使用 42U 开架机柜的轻量版，放大 2F 可查看原始模型。3MW PoD 的 IT 层使用 Atlas 950 SuperPoD 计算柜和灵衢互联柜。glTF/GLB 可直接给 Three.js 加载。source/objN.bin 是原查看器的逐部件网格，柜内 glTF 没有收进全部部件。 素材含 AIDC 溯源标记（extras.aidcProvenance + 亚视觉几何指纹），详见 data/mdes-3d-fingerprints.json。",
   "products": [
     {
       "id": "rack-42u",
@@ -32,17 +32,42 @@
       "files": [
         {
           "path": "rack-42u-open.glb",
-          "bytes": 280876
+          "bytes": 281464,
+          "sha256": "bdcaa623e09b7cfb9ba280acfdcce82c2cccf2737b47922c6c67b2d484eddac5",
+          "fingerprintId": "e1ea18195403355e"
         },
         {
           "path": "rack-42u-open-lod.glb",
-          "bytes": 66544
+          "bytes": 67136,
+          "sha256": "8b0e8d9dbc098753031502a7756540e74b102a0035953b526903e59ef5da5948",
+          "fingerprintId": "e931eb313c66a0ea"
         },
         {
           "path": "rack-42u-open-top.png",
           "bytes": 1239
         }
-      ]
+      ],
+      "provenance": {
+        "fingerprintId": "e1ea18195403355e",
+        "sha256": "bdcaa623e09b7cfb9ba280acfdcce82c2cccf2737b47922c6c67b2d484eddac5",
+        "fingerprintApplied": true,
+        "files": {
+          "file": {
+            "path": "rack-42u/rack-42u-open.glb",
+            "fingerprintId": "e1ea18195403355e",
+            "sha256": "bdcaa623e09b7cfb9ba280acfdcce82c2cccf2737b47922c6c67b2d484eddac5",
+            "fingerprintApplied": true,
+            "bytes": 281464
+          },
+          "overviewFile": {
+            "path": "rack-42u/rack-42u-open-lod.glb",
+            "fingerprintId": "e931eb313c66a0ea",
+            "sha256": "8b0e8d9dbc098753031502a7756540e74b102a0035953b526903e59ef5da5948",
+            "fingerprintApplied": true,
+            "bytes": 67136
+          }
+        }
+      }
     },
     {
       "id": "atlas950-superpod",
@@ -52,9 +77,34 @@
       "file": "atlas950-superpod/atlas950-compute.glb",
       "interconnectFile": "atlas950-superpod/atlas950-interconnect.glb",
       "preview": "atlas950-superpod/atlas-950-superpod-rack-render.png",
-      "dimensionsM": { "width": 0.60, "height": 2.25, "depth": 1.40 },
+      "dimensionsM": {
+        "width": 0.6,
+        "height": 2.25,
+        "depth": 1.4
+      },
       "referenceVideo": "https://www.youtube.com/watch?v=qrm55a1Gq6Q",
-      "note": "基于 WAIC 2026 展示样机的外观重建。计算柜含 CPU/NPU 托盘、灵衢刀片及光纤束，互联柜含侧面液冷冷板剖视。接口与管路位置为示意。"
+      "note": "基于 WAIC 2026 展示样机的外观重建。计算柜含 CPU/NPU 托盘、灵衢刀片及光纤束，互联柜含侧面液冷冷板剖视。接口与管路位置为示意。",
+      "provenance": {
+        "fingerprintId": "3550f5b0ba4f4c4b",
+        "sha256": "2aa3a019bb1236f64d2eaca21eb8b850fcaaccc74f96521620dc77456377dff9",
+        "fingerprintApplied": true,
+        "files": {
+          "file": {
+            "path": "atlas950-superpod/atlas950-compute.glb",
+            "fingerprintId": "3550f5b0ba4f4c4b",
+            "sha256": "2aa3a019bb1236f64d2eaca21eb8b850fcaaccc74f96521620dc77456377dff9",
+            "fingerprintApplied": true,
+            "bytes": 1326212
+          },
+          "interconnectFile": {
+            "path": "atlas950-superpod/atlas950-interconnect.glb",
+            "fingerprintId": "f5b392e63ae73f24",
+            "sha256": "4ccd2dab4a81d4798b92a48b45c664ea5ea1eac38e9058ed596e7723e24ed44e",
+            "fingerprintApplied": true,
+            "bytes": 763560
+          }
+        }
+      }
     },
     {
       "id": "sdec-micro-module-door",
@@ -63,7 +113,21 @@
       "format": "glb",
       "file": "sdec/micro-module-sliding-door.glb",
       "source": "SDEC-Intelligence-Hub/dist/models/racks.glb · MODULE 1 left portal",
-      "note": "沿用源模型的门扇、门框、通风门楣和滑轨。门扇原始行程为每侧 0.60 m，装配时横向适配当前 PoD 通道。"
+      "note": "沿用源模型的门扇、门框、通风门楣和滑轨。门扇原始行程为每侧 0.60 m，装配时横向适配当前 PoD 通道。",
+      "provenance": {
+        "fingerprintId": "f8fc86edd581fe27",
+        "sha256": "f863958a57fc4d0a0e214ed71dae0b254e819dd06511c1937c6343875d43b6bb",
+        "fingerprintApplied": true,
+        "files": {
+          "file": {
+            "path": "sdec/micro-module-sliding-door.glb",
+            "fingerprintId": "f8fc86edd581fe27",
+            "sha256": "f863958a57fc4d0a0e214ed71dae0b254e819dd06511c1937c6343875d43b6bb",
+            "fingerprintApplied": true,
+            "bytes": 52604
+          }
+        }
+      }
     },
     {
       "id": "atlas850e",
@@ -180,7 +244,9 @@
         },
         {
           "path": "atlas850e-rack.gltf",
-          "bytes": 3825
+          "bytes": 7263,
+          "sha256": "2e4e7cd461bcf09b69ae256f0857f4b4afc2b5e26d87f2833596a445bd8bd9c0",
+          "fingerprintId": "6b2208138723ee82"
         },
         {
           "path": "zhengjijixiang.jpg",
@@ -250,7 +316,21 @@
           "kind": "markup",
           "note": "原模型里的部件热点，几何挂在 Disc 标记网格上，没有单独机身网格"
         }
-      ]
+      ],
+      "provenance": {
+        "fingerprintId": "6b2208138723ee82",
+        "sha256": "2e4e7cd461bcf09b69ae256f0857f4b4afc2b5e26d87f2833596a445bd8bd9c0",
+        "fingerprintApplied": false,
+        "files": {
+          "rackFile": {
+            "path": "atlas850e/atlas850e-rack.gltf",
+            "fingerprintId": "6b2208138723ee82",
+            "sha256": "2e4e7cd461bcf09b69ae256f0857f4b4afc2b5e26d87f2833596a445bd8bd9c0",
+            "fingerprintApplied": false,
+            "bytes": 7263
+          }
+        }
+      }
     },
     {
       "id": "ce8865",
@@ -719,10 +799,26 @@
       "files": [
         {
           "path": "CE8865-4C_Web_AR.glb",
-          "bytes": 28252468
+          "bytes": 28278472,
+          "sha256": "2647acc821480cffdd6739f91d949af22ebe2308458e34148e405a678582075e",
+          "fingerprintId": "1b933c5a753fe839"
         }
       ],
-      "nodeList": "ce8865/nodes.json"
+      "nodeList": "ce8865/nodes.json",
+      "provenance": {
+        "fingerprintId": "1b933c5a753fe839",
+        "sha256": "2647acc821480cffdd6739f91d949af22ebe2308458e34148e405a678582075e",
+        "fingerprintApplied": true,
+        "files": {
+          "file": {
+            "path": "ce8865/CE8865-4C_Web_AR.glb",
+            "fingerprintId": "1b933c5a753fe839",
+            "sha256": "2647acc821480cffdd6739f91d949af22ebe2308458e34148e405a678582075e",
+            "fingerprintApplied": true,
+            "bytes": 28278472
+          }
+        }
+      }
     },
     {
       "id": "oceanstor-a600",
@@ -1147,7 +1243,9 @@
         },
         {
           "path": "oceanstor-a600-rack.gltf",
-          "bytes": 70965
+          "bytes": 124238,
+          "sha256": "d268ea13e7807ded29e54f5d7e44783c79e5dd1be21f142310e88b61ee38d2bf",
+          "fingerprintId": "36d9237456b74781"
         },
         {
           "path": "palm_disk.jpg",
@@ -1533,7 +1631,29 @@
           "path": "source/tree.json",
           "bytes": 20933
         }
-      ]
+      ],
+      "provenance": {
+        "fingerprintId": "36d9237456b74781",
+        "sha256": "d268ea13e7807ded29e54f5d7e44783c79e5dd1be21f142310e88b61ee38d2bf",
+        "fingerprintApplied": false,
+        "files": {
+          "rackFile": {
+            "path": "oceanstor-a600/oceanstor-a600-rack.gltf",
+            "fingerprintId": "36d9237456b74781",
+            "sha256": "d268ea13e7807ded29e54f5d7e44783c79e5dd1be21f142310e88b61ee38d2bf",
+            "fingerprintApplied": false,
+            "bytes": 124238
+          }
+        }
+      }
     }
-  ]
+  ],
+  "provenance": {
+    "schema": "aidc.mdes3d.provenance/v1",
+    "owner": "AIDC 2026",
+    "site": "https://www.aidc2026.cn",
+    "license": "Internal / site display on aidc2026.cn. Redistribution, sublicensing, or use in third-party products requires written permission.",
+    "updatedAt": "2026-11-30T11:59:34+08:00",
+    "stampScript": "scripts/stamp-mdes-3d.py"
+  }
 }

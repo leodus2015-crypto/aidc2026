@@ -20,7 +20,7 @@
     const rel = global.AidcRpPath?.fromSiteRoot?.('room-planning/renderers/registry.js')
       || 'room-planning/renderers/registry.js';
     const url = new URL(rel, global.location.href);
-    url.searchParams.set('rev', 'building-reveal-11');
+    url.searchParams.set('rev', '3d-audit');
     return url.href;
   }
 

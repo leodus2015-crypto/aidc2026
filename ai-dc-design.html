@@ -8,12 +8,12 @@
   <meta name="theme-color" content="#f8fafc" />
   <link rel="canonical" href="https://www.aidc2026.cn/ai-dc-design.html" />
   <title>AI DC布局 · AI Data Center</title>
-  <script src="js/aidc-theme.js?v=105"></script>
-  <script src="js/embed-mode.js?v=105"></script>
-  <script src="js/theme-switch.js?v=105"></script>
+  <script src="js/aidc-theme.js?v=106"></script>
+  <script src="js/embed-mode.js?v=106"></script>
+  <script src="js/theme-switch.js?v=106"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="css/theme.css?v=105" />
-  <link rel="stylesheet" href="css/embed.css?v=105" />
+  <link rel="stylesheet" href="css/theme.css?v=106" />
+  <link rel="stylesheet" href="css/embed.css?v=106" />
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900" data-i18n-page="ai-dc-design">
   <noscript>
@@ -25,7 +25,7 @@
       data-i18n-aria-label="nav.aria"
       aria-label="主导航"
     >
-      <a href="ai-dc-design.html" class="flex min-w-0 shrink-0 items-center" data-i18n-aria-label="nav.homeAria" aria-label="AIDC 2026 · 首页">
+      <a href="room-planning/overview.html" class="flex min-w-0 shrink-0 items-center" data-i18n-aria-label="nav.homeAria" aria-label="AIDC 2026 · 首页">
         <img
           src="aidc2026-logo.svg"
           alt="AIDC 2026 · AI Data Center"
@@ -39,7 +39,7 @@
         <ul class="flex flex-wrap items-center gap-6 text-sm font-semibold">
           <li>
             <a
-              href="ai-dc-design.html"
+              href="room-planning/overview.html"
               class="inline-block border-b-2 border-blue-600 pb-1 text-blue-700"
               aria-current="page"
               data-i18n="nav.aiDcLayout"
@@ -203,7 +203,7 @@
       </div>
 
       <div id="panel-room-layout-3d" role="tabpanel" aria-labelledby="tab-room-layout-3d" aria-hidden="true" class="hidden min-w-0 w-full">
-        <div class="min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/70">
+        <div class="min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/70" data-orbit-iframe-gate>
           <iframe
             data-iframe-key="roomLayout3d"
             data-i18n-title="iframe.roomLayout3d"
@@ -239,7 +239,7 @@
       </div>
 
       <div id="panel-case-a" role="tabpanel" aria-labelledby="tab-case-a" aria-hidden="true" class="hidden min-w-0 w-full">
-        <div class="min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/70">
+        <div class="min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/70" data-orbit-iframe-gate>
           <iframe
             data-iframe-key="caseA"
             data-i18n-title="iframe.caseA"
@@ -250,7 +250,7 @@
       </div>
 
       <div id="panel-case-b" role="tabpanel" aria-labelledby="tab-case-b" aria-hidden="true" class="hidden min-w-0 w-full">
-        <div class="min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/70">
+        <div class="min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/70" data-orbit-iframe-gate>
           <iframe
             data-iframe-key="caseB"
             data-i18n-title="iframe.caseB"
@@ -311,18 +311,20 @@
     </p>
   </footer>
 
-    <script src="js/aidc-asset-version.js?v=105"></script>
-<script src="js/aidc-locale-bridge.js?v=105"></script>
-  <script src="js/i18n.js?v=105"></script>
-  <script src="js/lang-switch.js?v=105"></script>
-  <script src="js/aidc-refresh-flash.js?v=105"></script>
-<script src="js/aidc-mega-nav.js?v=105"></script>
-  <script src="js/i18n-bootstrap.js?v=105"></script>
-  <script src="js/ai-dc-design-page.js?v=105&rev=facade-10"></script>
+    <script src="js/aidc-asset-version.js?v=106"></script>
+<script src="js/aidc-locale-bridge.js?v=106"></script>
+  <script src="js/i18n.js?v=106"></script>
+  <script src="js/lang-switch.js?v=106"></script>
+  <script src="js/aidc-refresh-flash.js?v=106"></script>
+<script src="js/aidc-mega-nav.js?v=106&rev=liquid-hall-height"></script>
+  <script src="js/i18n-bootstrap.js?v=106"></script>
+  <script src="js/room-planning/shared/orbit-iframe-gate.js?v=106&rev=orbit-gate-1"></script>
+  <script src="js/ai-dc-design-page.js?v=106&rev=orbit-gate-1"></script>
   <script>
     AidcI18nBootstrap.bootstrap('ai-dc-design', {
       onReady: function () {
         AidcAiDcDesignPage.init();
+        AidcOrbitIframeGate?.bindAll?.();
       },
       onLocaleChange: function () {
         AidcAiDcDesignPage.syncIframes({ reload: true });

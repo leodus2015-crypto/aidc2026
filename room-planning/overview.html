@@ -8,17 +8,17 @@
   <meta name="description" content="AIDC 园区与 2D/3D 两种数据中心布局总览与选型对比。" />
   <meta name="theme-color" content="#eef4fb" />
   <link rel="canonical" href="https://www.aidc2026.cn/room-planning/overview.html" />
-  <title>园区与方案总览 · AI Data Center</title>
-  <script src="../js/aidc-theme.js?v=105"></script>
-  <script src="../js/embed-mode.js?v=105"></script>
-  <script src="../js/theme-switch.js?v=105"></script>
+  <title>数据中心总览 · AI Data Center</title>
+  <script src="../js/aidc-theme.js?v=106"></script>
+  <script src="../js/embed-mode.js?v=106"></script>
+  <script src="../js/theme-switch.js?v=106"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="../js/aidc-asset-version.js?v=105"></script>
-  <script src="../js/aidc-locale-bridge.js?v=105"></script>
-  <link rel="stylesheet" href="../css/theme.css?v=105" />
-  <link rel="stylesheet" href="../css/embed.css?v=105" />
-  <link rel="stylesheet" href="../css/room-planning/shared.css?v=105&amp;rev=shared-sections" />
-  <link rel="stylesheet" href="../css/room-planning/campus.css?v=105&amp;rev=marker-model" />
+  <script src="../js/aidc-asset-version.js?v=106"></script>
+  <script src="../js/aidc-locale-bridge.js?v=106"></script>
+  <link rel="stylesheet" href="../css/theme.css?v=106" />
+  <link rel="stylesheet" href="../css/embed.css?v=106" />
+  <link rel="stylesheet" href="../css/room-planning/shared.css?v=106&amp;rev=orbit-gate-1" />
+  <link rel="stylesheet" href="../css/room-planning/campus.css?v=106&amp;rev=orbit-gate-1" />
   <script type="importmap">
     {
       "imports": {
@@ -38,7 +38,7 @@
       data-i18n-aria-label="nav.aria"
       aria-label="主导航"
     >
-      <a href="../ai-dc-design.html" class="flex min-w-0 shrink-0 items-center" data-i18n-aria-label="nav.homeAria" aria-label="AIDC 2026 · 首页">
+      <a href="overview.html" class="flex min-w-0 shrink-0 items-center" data-i18n-aria-label="nav.homeAria" aria-label="AIDC 2026 · 首页">
         <img
           src="../aidc2026-logo.svg"
           alt="AIDC 2026 · AI Data Center"
@@ -51,7 +51,7 @@
         <ul class="flex flex-wrap items-center gap-6 text-sm font-semibold">
           <li>
             <a
-              href="../ai-dc-design.html"
+              href="overview.html"
               class="inline-block border-b-2 border-blue-600 pb-1 text-blue-700"
               aria-current="page"
               data-i18n="nav.aiDcLayout"
@@ -93,7 +93,6 @@
         <a class="rp-campus-marker rp-campus-marker--2d" data-campus-2d href="layout-2d.html#model" data-i18n-aria-label="campus.marker2dAria" aria-label="A01 · 2D 数据中心楼立体模型" hidden>A01 · 2D</a>
         <a class="rp-campus-marker rp-campus-marker--3d" data-campus-3d href="layout-3d.html#model" data-i18n-aria-label="campus.marker3dAria" aria-label="A02 · 3D 数据中心楼立体模型" hidden>A02 · 3D</a>
         <div class="rp-campus-tools">
-          <button type="button" data-campus-focus data-i18n="campus.focus" hidden>查看楼栋细节</button>
           <button type="button" data-campus-reset data-i18n="campus.reset" hidden>重置视角</button>
         </div>
       </div>
@@ -146,8 +145,8 @@
           <tbody>
             <tr>
               <td data-i18n="compare.rowLogic">布置逻辑</td>
-              <td data-i18n="compare.val2dLogic">同层 IT + 机电，标准层重复</td>
-              <td data-i18n="compare.val3dLogic">按功能分层，跨层供电路径</td>
+              <td data-i18n="compare.val2dLogic">同层 IT + 制冷 + 配电，采用标准布局，每层一致</td>
+              <td data-i18n="compare.val3dLogic">按功能分层，跨层供电、供冷</td>
             </tr>
             <tr>
               <td data-i18n="compare.rowHeight">层高</td>
@@ -164,8 +163,8 @@
       <div class="rp-actions">
         <a class="rp-btn rp-btn--primary" href="layout-2d.html" data-i18n="compare.cta2d">查看 2D 布局</a>
         <a class="rp-btn rp-btn--primary" href="layout-3d.html" data-i18n="compare.cta3d">查看 3D 布局</a>
-        <a class="rp-btn rp-btn--ghost" href="power.html" data-i18n="compare.ctaPower">机房供电</a>
-        <a class="rp-btn rp-btn--ghost" href="clearances.html" data-i18n="compare.ctaClearances">层高承重</a>
+        <a class="rp-btn rp-btn--primary" href="power.html" data-i18n="compare.ctaPower">机房供电</a>
+        <a class="rp-btn rp-btn--primary" href="clearances.html" data-i18n="compare.ctaClearances">层高承重</a>
       </div>
     </section>
 
@@ -183,13 +182,13 @@
     </p>
   </footer>
 
-  <script src="../js/i18n.js?v=105"></script>
-  <script src="../js/lang-switch.js?v=105"></script>
-  <script src="../js/aidc-mega-nav.js?v=105"></script>
-  <script src="../js/i18n-bootstrap.js?v=105"></script>
-  <script src="../js/room-planning/shared/site-prefix.js?v=105"></script>
-  <script src="../js/room-planning/shared/renderer-host.js?v=105"></script>
+  <script src="../js/i18n.js?v=106"></script>
+  <script src="../js/lang-switch.js?v=106"></script>
+  <script src="../js/aidc-mega-nav.js?v=106&rev=liquid-hall-height"></script>
+  <script src="../js/i18n-bootstrap.js?v=106"></script>
+  <script src="../js/room-planning/shared/site-prefix.js?v=106"></script>
+  <script src="../js/room-planning/shared/renderer-host.js?v=106&amp;rev=orbit-gate-1"></script>
 
-  <script type="module" src="../js/room-planning/overview-page.js?v=105&amp;rev=marker-model"></script>
+  <script type="module" src="../js/room-planning/overview-page.js?v=106&amp;rev=compare-logic-copy"></script>
 </body>
 </html>

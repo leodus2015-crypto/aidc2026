@@ -45,6 +45,7 @@ export function createPodAisleDoors(parent, doorways, metre, render, onChange) {
     }
     for (const doorway of doorways) {
       const portal = model.clone(true);
+      portal.userData.showcase = !!doorway.showcase;
       portal.position.set(doorway.x * metre, doorway.base * metre, doorway.z * metre);
       portal.rotation.y = doorway.angle;
       portal.scale.set(metre, metre, metre * doorway.width / sourceWidth);
@@ -55,6 +56,7 @@ export function createPodAisleDoors(parent, doorways, metre, render, onChange) {
         if (!Number.isFinite(travel)) continue;
         const leaf = {
           kind: 'door', node, travel, start: node.position.z, progress: 0, target: 0,
+          showcase: !!doorway.showcase,
           closedBounds: new THREE.Box3().setFromObject(node),
         };
         leaves.push(leaf);
@@ -106,21 +108,28 @@ export function createPodAisleDoors(parent, doorways, metre, render, onChange) {
   }
 
   return {
-    get ready() { return showcase.length === 2; },
+    get ready() { return showcase.length >= 2; },
     get open() { return showcase.some((leaf) => leaf.target === 1); },
     pick(raycaster, maxDistanceSquared) {
-      const [hit] = raycaster.intersectObjects(hitMeshes, false);
+      const visible = (leaf) => leaf.node.parent?.visible !== false;
+      // Prefer the nearest visible leaf; skip portals hidden in solo micro-module view.
+      const hits = raycaster.intersectObjects(hitMeshes, false);
       let closest = maxDistanceSquared;
       let target;
-      if (hit && hit.distance ** 2 < closest) {
+      for (const hit of hits) {
+        if (hit.distance ** 2 >= closest) continue;
+        const leaf = leafByMesh.get(hit.object);
+        if (!leaf || !visible(leaf)) continue;
         closest = hit.distance ** 2;
-        target = leafByMesh.get(hit.object);
+        target = leaf;
+        break;
       }
 
       // The open leaf can disappear behind an end cabinet. Its half of the
       // opening remains clickable so it can be brought back into view.
       for (const leaf of leaves) {
-        if (leaf.target !== 1 || !raycaster.ray.intersectBox(leaf.closedBounds, hitPoint)) continue;
+        if (!visible(leaf) || leaf.target !== 1
+          || !raycaster.ray.intersectBox(leaf.closedBounds, hitPoint)) continue;
         const distance = raycaster.ray.origin.distanceToSquared(hitPoint);
         if (distance >= closest) continue;
         closest = distance;
@@ -128,8 +137,18 @@ export function createPodAisleDoors(parent, doorways, metre, render, onChange) {
       }
       return target;
     },
-    toggleLeaf(leaf) { toggle([leaf]); },
+    toggleLeaf(leaf) {
+      // Open/close both leaves of the same portal (same as the opposite-end doors).
+      const portal = leaf.node.parent;
+      toggle(leaves.filter((item) => item.node.parent === portal));
+    },
     toggleShowcase() { toggle(showcase); },
+    setSolo(enabled) {
+      for (const leaf of leaves) {
+        const portal = leaf.node.parent;
+        if (portal) portal.visible = !enabled || leaf.showcase;
+      }
+    },
     dispose() {
       disposed = true;
       cancelAnimationFrame(frame);

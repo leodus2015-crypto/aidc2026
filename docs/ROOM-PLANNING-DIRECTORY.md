@@ -19,7 +19,7 @@
 ```text
 aidc/
 ├── room-planning/
-│   ├── overview.html              # 1 园区与方案总览（默认入口）
+│   ├── overview.html              # 1 数据中心总览（站点默认入口）
 │   ├── layout-2d.html             # 2 2D数据中心布局
 │   ├── layout-3d.html             # 3 3D数据中心布局
 │   ├── power.html                 # 4 机房供电
